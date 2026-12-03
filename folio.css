@@ -124,6 +124,24 @@ body::after {
 .caption .sep { color: var(--ink-25); }
 .caption .meta { color: var(--ink-45); }
 
+/* The cookie bar from /posthog-init.js, set in the folio's own type: a small paper card at the bottom
+   left, under the grain like everything else, its two answers in equal weight. :root lifts these over
+   the bar's own injected styles, which the old pages keep. */
+:root .consent {
+  z-index: 55; left: var(--edge); bottom: var(--edge); width: min(320px, calc(100% - 2 * var(--edge)));
+  gap: 10px; padding: 14px 16px 12px;
+  font: 400 13px/1.45 var(--sans); letter-spacing: 0.002em; text-transform: none;
+  color: var(--ink-62); background: var(--paper);
+  border-radius: 2px; box-shadow: 0 0 0 1px var(--ink-10), 0 6px 24px rgb(44 55 67 / 0.06);
+}
+:root .consent-actions { gap: 16px; }
+:root .consent button {
+  color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s ease;
+}
+:root .consent button:hover { opacity: 1; text-decoration-color: currentColor; }
+:root .consent button::before, :root .consent button::after { content: none; }
+
 /* The pointer over a card: a small label that follows it. */
 .pointer {
   position: fixed; z-index: 50; left: 0; top: 0; pointer-events: none;

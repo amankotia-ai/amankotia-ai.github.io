@@ -41,6 +41,8 @@
         padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
         font: inherit; text-transform: inherit; transition: opacity 0.2s;
       }
+      .consent button::before { content: "( "; }
+      .consent button::after { content: " )"; }
       .consent button:hover { opacity: 0.5; }
       .consent button:focus-visible { outline: 1px solid; outline-offset: 3px; }
       @keyframes consent-in { from { opacity: 0; transform: translateY(6px); } }
@@ -52,8 +54,8 @@
     bar.innerHTML = `
       <p>Cookies help me see which work gets opened. Decline and I only count anonymous visits.</p>
       <div class="consent-actions">
-        <button type="button" data-choice="accepted">( Accept )</button>
-        <button type="button" data-choice="declined">( Decline )</button>
+        <button type="button" data-choice="accepted">Accept</button>
+        <button type="button" data-choice="declined">Decline</button>
       </div>`;
     bar.addEventListener('click', event => {
       const choice = event.target.closest('button')?.dataset.choice;
