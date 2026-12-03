@@ -1,82 +1,40 @@
 <!doctype html>
-<html lang="en" class="dt">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <script src="/posthog-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Archive · Abhishek Mankotia</title>
+<title>Archive | Abhishek Mankotia</title>
 <meta name="description" content="The archive of Abhishek Mankotia, an independent designer and engineer: every board, film and screen from seven projects on one field to drag through, or sorted by project.">
-<meta name="theme-color" content="#000000">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="theme-color" content="#f4f4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/folio.css?v=7">
 <style>
-  /* Navigating between this page and the homepage or a case study is a view transition, as there. */
-  @view-transition { navigation: auto; }
-  /* Archive: every piece from the case studies on one endless field that wraps in both directions,
-     dragged, flung, scrolled or pinched around, with the projects' own collages one switch away and
-     a project or a single piece opened beside its notes. The pieces fly between the three: there is
-     one print per piece, and it travels. The shell is the contact page's: the same nav and the same
-     dark finish, and the controls sit at the bottom so the nav keeps the top. */
+  /* The archive in the folio's finish (3 Dec 2026): the paper ground and grain, the small name and the
+     side index come from /folio.css; names are set in Instrument Serif and everything else in Geist.
+     Every piece from the case studies lies on one endless field that wraps in both directions, dragged,
+     flung, scrolled or pinched around, with the projects' collages one switch away and a project or a
+     single piece opened beside its notes. There is one print per piece, and it travels between the three. */
   :root {
-    --margin: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
-    --nav-top: max(28px, env(safe-area-inset-top));   /* the nav sits a little higher than the side margins */
-    --bar-bottom: max(24px, env(safe-area-inset-bottom));
-    --gap: 25px;
-    --grotesk: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --display: "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --serif: "PP Editorial New", "Instrument Serif", "Times New Roman", serif;
-    --mono: "GT America Mono", "DM Mono", ui-monospace, Menlo, monospace;
-    --bg: #000; --fg: #fff;
-    --fg-64: rgba(255, 255, 255, 0.64); --fg-40: rgba(255, 255, 255, 0.4); --line: rgba(255, 255, 255, 0.16);
+    --margin: 40px;
+    --bar-bottom: max(20px, env(safe-area-inset-bottom));
     --out: cubic-bezier(.22, 1, .36, 1);
   }
-
-  * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { background: var(--bg); }
-  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
-  body { background: var(--bg); color: var(--fg); font: 400 14px/1.5 var(--grotesk); -webkit-tap-highlight-color: transparent; }
-  a { color: inherit; text-decoration: none; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  html { scroll-behavior: auto; }
+  body { -webkit-tap-highlight-color: transparent; }
   button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
   img { display: block; }
-  .page { position: fixed; inset: 0; z-index: 1; opacity: 0; transition: opacity .4s ease; }   /* above the finish */
-  .page.in { opacity: 1; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* lightweight.info's page-background finish, as on the contact page. */
-  .finish { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-  .finish i {
-    position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
-    left: calc(50% + var(--x) / 1080 * 100lvh); top: calc(50% + var(--y) / 1080 * 100lvh);
-    width: calc(var(--size) / 1080 * 100lvh); height: calc(var(--size) / 1080 * 100lvh);
-  }
-  .finish .light { --x: -900; --y: -350; --size: 1650; opacity: 0.15; background: radial-gradient(50% 50% at 50% 50%, #fff 0, rgba(255, 255, 255, 0) 100%); }
-  .finish .shade { --x: 1020; --y: 699; --size: 1880; opacity: 0.5; background: radial-gradient(50% 50% at 50% 50%, #000 0, rgba(0, 0, 0, 0) 100%); }
-  .finish canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; }
-  .cover { position: fixed; inset: 0; background: #000; z-index: 99; opacity: 0; pointer-events: none; transition: opacity .6s cubic-bezier(.45, 0, .55, 1); }
-  .cover.on { opacity: 1; pointer-events: auto; }
-  .fx { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-  /* Top bar, as on the contact page, held at the top and difference blended over the pieces. */
-  .top {
-    position: fixed; left: var(--margin); right: var(--margin); top: var(--nav-top); z-index: 20;
-    display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; column-gap: var(--gap); align-items: start;
-    text-transform: uppercase; color: #fff; mix-blend-mode: difference;
-  }
-  .top-menu { display: contents; }
-  .name { position: relative; margin: 0 8px; font: 400 17px/0.86 var(--serif); text-align: center; white-space: nowrap; text-transform: uppercase; }
-  .name b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  .item {
-    position: relative; display: flex; align-items: center; gap: 8px; padding: 0 0 10px;
-    font: 300 12px/1 var(--mono); color: inherit; text-transform: uppercase; background: none; border: 0; cursor: pointer; white-space: nowrap;
-  }
-  .item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; }
-  .item .dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .top .item, .bar .item { opacity: 1; transition: opacity .5s ease; }
-  .top:hover .item, .bar:hover .item { opacity: 0.4; }
-  .top .item:hover, .bar .item:hover { opacity: 1; }
-  .item:focus-visible, .print:focus-visible, .plabel:focus-visible, .panel a:focus-visible, .panel button:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  /* The name and the index sit over the field, so each wears a small paper tag. */
+  .corner a, .index a { display: inline-block; padding: 2px 6px; margin: -2px -6px; border-radius: 2px; background: var(--paper); }
+  .index a::before { left: -5px; }
+  .item:focus-visible, .print:focus-visible, .plabel:focus-visible, .panel a:focus-visible, .panel button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
   .field:focus-visible { outline: none; }
 
   /* The field. The world layer carries the camera; cells are made as they come into view and let go
@@ -88,18 +46,17 @@
   .cell { position: absolute; left: 0; top: 0; display: block; opacity: 0; transition: opacity .9s var(--out); -webkit-user-drag: none; user-select: none; }
   .field.ready .cell { opacity: 1; }
   .field.settled .cell { transition: none; }
-  .pic { position: absolute; inset: 0; display: block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .5s ease; }
-  .pic img, .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
-  .pic::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); pointer-events: none; }
+  .pic { position: absolute; inset: 0; display: block; background: var(--plate); transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .5s ease; }
+  .pic img, .pic video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+  .pic::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--ink-10); pointer-events: none; }
   .cell.hover .pic { transform: scale(1.04); }
   .field.dim .cell:not(.lit) .pic { opacity: 0.32; }
   .field.grabbing .cell .pic { transition: none; }
 
-  /* The lockup in the field's centre cell: the nav's name style, at the size of a piece. */
-  .lockup { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; pointer-events: none; }
-  .lockup .lk { font: 400 44px/0.86 var(--serif); text-transform: uppercase; white-space: nowrap; filter: url(#bleed); }
-  .lockup .lk b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  .lockup .sub { font: 300 11px/1.5 var(--mono); text-transform: uppercase; color: var(--fg-40); }
+  /* The word in the field's centre cell. */
+  .lockup { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; pointer-events: none; }
+  .lockup .lk { font: 400 48px/1 var(--serif); letter-spacing: -0.012em; color: var(--ink); white-space: nowrap; }
+  .lockup .sub { font-size: 13px; line-height: 1.45; color: var(--ink-45); }
 
   /* Prints: one per piece, flown between the field, the collages and the detail views. */
   .prints, .labels { position: fixed; inset: 0; pointer-events: none; }
@@ -107,28 +64,28 @@
   .labels { z-index: 3; }
   .print { position: absolute; left: 0; top: 0; display: block; visibility: hidden; pointer-events: auto; transform-origin: 50% 50%; -webkit-user-drag: none; user-select: none; }
   .print.shown { visibility: visible; }
-  .print .pic { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 40px -14px rgba(0, 0, 0, 0.7); }
+  .print .pic { box-shadow: 0 1px 2px rgb(44 55 67 / 0.12), 0 18px 40px -18px rgb(44 55 67 / 0.34); }
   .print .hi, .print video { opacity: 0; transition: opacity .6s ease; }
   .print .hi.on, .print video.on { opacity: 1; }
   .print.hover .pic { transform: scale(1.035); }
   .archive.dim .print:not(.lit) .pic { opacity: 0.32; }
   .v-piece .print.main { cursor: default; }
   .v-piece .print.main .pic { transform: none; }
-  .marker { position: absolute; left: 0; top: 0; border: 1px solid var(--fg-64); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  .marker { position: absolute; left: 0; top: 0; border: 1px solid var(--ink-25); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
   .marker.on { opacity: 1; transition-delay: .5s; }
-  .marker::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--fg); }
+  .marker::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
 
   /* Project names under the collages. */
   .plabel {
-    position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; pointer-events: auto;
+    position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; pointer-events: auto;
     opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s;
   }
   .labels.on .plabel { opacity: 1; visibility: visible; transition: opacity .7s var(--out), visibility 0s; transition-delay: calc(var(--i) * 60ms); }
   .labels.on.dim .plabel:not(.lit) { opacity: 0.32; transition-delay: 0s; }
-  .plabel .n { font: 300 11px/1 var(--mono); color: var(--fg-40); }
-  .plabel .t { font: 400 22px/0.9 var(--serif); text-transform: uppercase; }
+  .plabel .n { font-size: 13px; line-height: 1; color: var(--ink-45); font-variant-numeric: tabular-nums; }
+  .plabel .t { font: 400 24px/1 var(--serif); color: var(--ink); }
 
-  /* Notes beside a project or a piece. Its blocks rise in one after another, as on the contact page. */
+  /* Notes beside a project or a piece. Its blocks rise in one after another. */
   .panel {
     position: fixed; z-index: 4; top: 104px; bottom: 92px; right: var(--margin); width: clamp(300px, 28vw, 420px);
     overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; visibility: hidden;
@@ -138,50 +95,56 @@
   .panel > * { opacity: 0; transform: translateY(12px); transition: opacity .7s var(--out), transform .7s var(--out); transition-delay: calc(var(--i, 0) * 60ms + 180ms); }
   .panel.in > * { opacity: 1; transform: none; }
   .panel.out > * { opacity: 0; transform: translateY(-6px); transition-duration: .25s; transition-delay: 0s; }
-  .p-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); font: 300 12px/1 var(--mono); text-transform: uppercase; color: var(--fg-64); font-variant-numeric: tabular-nums; }
+  .p-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--ink-10); font-size: 13px; line-height: 1; color: var(--ink-45); font-variant-numeric: tabular-nums; }
   .p-step { display: flex; gap: 6px; }
-  .p-step button { width: 30px; height: 30px; border: 1px solid var(--line); font: 300 13px/1 var(--mono); transition: border-color .3s ease, background-color .3s ease; }
-  .p-step button:hover { border-color: var(--fg-64); background: rgba(255, 255, 255, 0.06); }
-  .p-title { margin: 30px 0 0; font: 400 46px/0.9 var(--serif); text-transform: uppercase; text-wrap: balance; filter: url(#bleed); }
-  .p-title b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  .p-tags { margin: 16px 0 0; font: 300 12px/1.4 var(--mono); text-transform: uppercase; color: var(--fg-40); }
-  .p-text { margin: 28px 0 0; max-width: 32em; font-size: 15px; line-height: 1.5; color: var(--fg-64); text-wrap: pretty; }
-  .p-list { margin: 34px 0 0; padding: 0; list-style: none; font: 300 12px/1.3 var(--mono); text-transform: uppercase; }
-  .p-list a { display: grid; grid-template-columns: 3.2em 1fr auto; padding: 11px 0; border-top: 1px solid var(--line); color: var(--fg-64); transition: color .3s ease; }
-  .p-list li:last-child a { border-bottom: 1px solid var(--line); }
-  .p-list a:hover, .p-list a.lit { color: var(--fg); }
-  .p-list .k { color: var(--fg-40); }
-  .p-part { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 34px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .p-part span { font: 300 12px/1 var(--mono); text-transform: uppercase; color: var(--fg-40); }
-  .p-part a { font: 400 22px/0.9 var(--serif); text-transform: uppercase; }
-  .p-cta { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 34px 0 0; }
-  .p-cta .item { display: inline-flex; }
+  .p-step button { width: 28px; height: 28px; border: 1px solid var(--ink-10); border-radius: 2px; font-size: 13px; color: var(--ink-62); transition: border-color .3s ease, color .3s ease; }
+  .p-step button:hover { border-color: var(--ink-25); color: var(--ink); }
+  .p-title { margin: 28px 0 0; font: 400 40px/1.04 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  .p-tags { margin: 12px 0 0; font-size: 13px; color: var(--ink-45); }
+  .p-text { margin: 22px 0 0; max-width: 32em; font-size: 15px; line-height: 1.5; color: var(--ink-80); text-wrap: pretty; }
+  .p-list { margin: 30px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.3; }
+  .p-list a { display: grid; grid-template-columns: 2.6em 1fr auto; padding: 10px 0; border-top: 1px solid var(--ink-10); color: var(--ink-62); transition: color .3s ease; }
+  .p-list li:last-child a { border-bottom: 1px solid var(--ink-10); }
+  .p-list a:hover, .p-list a.lit { color: var(--ink); }
+  .p-list .k { color: var(--ink-25); font-variant-numeric: tabular-nums; }
+  .p-part { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 30px 0 0; padding: 12px 0; border-top: 1px solid var(--ink-10); border-bottom: 1px solid var(--ink-10); }
+  .p-part span { font-size: 13px; color: var(--ink-45); }
+  .p-part a { font: 400 22px/1 var(--serif); color: var(--ink); }
+  .p-cta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 30px 0 0; }
+  .p-cta .item { padding: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-25); text-underline-offset: 3px; transition: text-decoration-color .3s ease; }
+  .p-cta .item:hover { text-decoration-color: currentColor; }
 
-  /* Bottom bar: what's here or the way back on the left, the view switch in the middle, the zoom on
-     the right. The nav's type, the nav's rules. */
+  /* Bottom bar: what's here or the way back on the left, the view switch in the middle, the zoom on the
+     right. Small paper tags, like the name and the index, so they read over the field. */
   .bar {
-    position: fixed; left: var(--margin); right: var(--margin); bottom: var(--bar-bottom); z-index: 20;
-    display: grid; grid-template-columns: 1fr auto 1fr; column-gap: var(--gap); align-items: end;
-    color: #fff; mix-blend-mode: difference; text-transform: uppercase; pointer-events: none;
+    position: fixed; left: var(--edge); right: var(--edge); bottom: var(--bar-bottom); z-index: 20;
+    display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; align-items: center;
+    font-size: 13px; line-height: 1; pointer-events: none;
   }
   .bar > * { pointer-events: auto; }
-  .bar-l { justify-self: start; display: flex; gap: 22px; }
-  .count { padding-bottom: 10px; font: 300 12px/1 var(--mono); }
-  .switch { display: flex; gap: 30px; }
-  .bar .item .dot { display: none; }
+  .bar-l { justify-self: start; display: flex; gap: 6px; }
+  .item, .count, .zoom output {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 2px;
+    background: var(--paper); color: var(--ink-62); white-space: nowrap; transition: color .3s ease;
+  }
+  .item:hover { color: var(--ink); }
+  .count { color: var(--ink-45); }
+  .switch { display: flex; gap: 6px; }
+  .bar .item .dot { display: none; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .bar .item[aria-current] { color: var(--accent); }
   .bar .item[aria-current] .dot { display: block; }
-  .zoom { justify-self: end; display: flex; align-items: end; gap: 16px; transition: opacity .35s ease, visibility 0s; }
-  .zoom output { min-width: 3.6em; padding-bottom: 10px; font: 300 12px/1 var(--mono); text-align: center; font-variant-numeric: tabular-nums; }
-  .zoom .item { justify-content: center; min-width: 14px; }
-  .crumbs { display: none; gap: 22px; }
+  .zoom { justify-self: end; display: flex; align-items: center; gap: 4px; transition: opacity .35s ease, visibility 0s; }
+  .zoom output { min-width: 4.4em; justify-content: center; font-variant-numeric: tabular-nums; }
+  .zoom .item { min-width: 28px; justify-content: center; }
+  .crumbs { display: none; gap: 6px; }
   .bar[data-view="project"] .count, .bar[data-view="piece"] .count { display: none; }
   .bar[data-view="project"] .crumbs, .bar[data-view="piece"] .crumbs { display: flex; }
   .bar:not([data-view="field"]) .zoom { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
 
-  /* A label that trails the pointer over a piece, as on the homepage. */
+  /* A label that trails the pointer over a piece: the folio's pointer label. */
   .tag {
-    position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; white-space: nowrap; padding: 7px 9px 6px;
-    font: 300 12px/1 var(--mono); text-transform: uppercase; color: #000; background: #fff; opacity: 0; transition: opacity .2s;
+    position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; white-space: nowrap; padding: 5px 9px 6px; border-radius: 2px;
+    font-size: 13px; line-height: 1; color: #fff; background: var(--ink); opacity: 0; transition: opacity .2s;
   }
   .tag.on { opacity: 1; }
   .is-moving .tag { opacity: 0 !important; }
@@ -192,59 +155,33 @@
   @media not ((hover: hover) and (pointer: fine)) { .tag { display: none; } }
 
   @media (max-width: 767px) {
-    :root { --margin: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); --nav-top: max(12px, env(safe-area-inset-top)); --bar-bottom: max(14px, env(safe-area-inset-bottom)); --gap: 12px; }
-    .top { grid-template-columns: 1fr; }
-    .top-menu { display: none; }
-    .name { font-size: 14px; }
-    .item { font-size: 11px; }
+    :root { --margin: 12px; --bar-bottom: max(14px, env(safe-area-inset-bottom)); }
     .count, .zoom output, .zoom [data-zoom], #crumb-project { display: none; }
-    .switch { gap: 20px; }
     .lockup .lk { font-size: 40px; }
     .plabel { gap: 6px; }
-    .plabel .t { font-size: 17px; }
-    .plabel .n { font-size: 10px; }
-    .panel { left: var(--margin); right: var(--margin); width: auto; bottom: calc(var(--bar-bottom) + 40px); }
-    .p-title { margin-top: 22px; font-size: 34px; }
-    .p-text { margin-top: 20px; font-size: 14px; }
-    .p-list, .p-part, .p-cta { margin-top: 24px; }
+    .plabel .t { font-size: 18px; }
+    .plabel .n { font-size: 11px; }
+    .panel { left: var(--margin); right: var(--margin); width: auto; bottom: calc(var(--bar-bottom) + 44px); }
+    .p-title { margin-top: 20px; font-size: 32px; }
+    .p-text { margin-top: 18px; font-size: 14px; }
+    .p-list, .p-part, .p-cta { margin-top: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .cell, .pic, .panel > *, .plabel, .marker { transition: none !important; }
   }
 </style>
 </head>
-<body>
-<div class="finish" aria-hidden="true"><i class="light"></i><i class="shade"></i><canvas></canvas></div>
-<svg class="fx" aria-hidden="true" focusable="false">
-  <!-- Grain bleed on the big type, as on the case study and contact pages. -->
-  <filter id="bleed" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="spread"/>
-    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
-    <feComponentTransfer in="noise" result="grain">
-      <feFuncR type="linear" slope="1.6" intercept="-0.3"/>
-      <feFuncA type="linear" slope="0" intercept="1"/>
-    </feComponentTransfer>
-    <feColorMatrix in="grain" type="matrix" result="texture"
-      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
-    <feComposite in="spread" in2="texture" operator="arithmetic" k1="0.85" k2="0.12" k3="0" k4="0" result="grained"/>
-    <feColorMatrix in="grained" type="matrix" result="bled"
-      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.6 0"/>
-    <feMerge><feMergeNode in="bled"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</svg>
-<div class="cover" id="cover"></div>
-<div class="page" id="page">
-<header class="top" id="nav">
-  <nav class="top-menu" aria-label="Primary">
-    <a class="item" href="../#work">Work</a>
-    <a class="item" href="./" aria-current="page"><span class="dot" aria-hidden="true"></span>Archive</a>
-  </nav>
-  <a class="name" href="../">( <b>Abhishek Mankotia</b> )</a>
-  <nav class="top-menu" aria-label="Secondary">
-    <a class="item" href="../#about">About</a>
-    <a class="item" href="../contact/">Contact</a>
-  </nav>
-</header>
+<body class="archive-page">
+
+<div class="corner rise"><a href="/">Abhishek Mankotia</a></div>
+
+<nav aria-label="Main">
+  <ul class="index rise">
+    <li><a href="/">Work</a></li>
+    <li><a href="/archive/" aria-current="true">Archive</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</nav>
 
 <main class="archive v-field" id="archive">
   <h1 class="visually-hidden">Archive</h1>
@@ -276,7 +213,6 @@
   </div>
 </footer>
 <span class="tag" id="tag" aria-hidden="true"></span>
-</div>
 
 <script>
 (() => {
@@ -421,9 +357,9 @@
     return r.view === 'projects' ? '?view=projects' : './';
   }
   function titleFor(r) {
-    const site = 'Archive · Abhishek Mankotia';
-    if (r.view === 'piece') return `${r.piece.title} · ${r.project.name} · ${site}`;
-    if (r.view === 'project') return `${r.project.name} · ${site}`;
+    const site = 'Archive | Abhishek Mankotia';
+    if (r.view === 'piece') return `${r.piece.title}, ${r.project.name} | ${site}`;
+    if (r.view === 'project') return `${r.project.name} | ${site}`;
     return site;
   }
 
@@ -497,7 +433,7 @@
     if (!p) {
       el = document.createElement('div');
       el.className = 'cell lockup';
-      el.innerHTML = `<span class="lk">( <b>Archive</b> )</span><span class="sub">${PIECES.length} pieces from ${PROJECTS.length} projects<br>Drag to look around</span>`;
+      el.innerHTML = `<span class="lk">Archive</span><span class="sub">${PIECES.length} pieces from ${PROJECTS.length} projects<br>Drag to look around</span>`;
       el.w = CW; el.h = CH;
     } else {
       el = document.createElement('a');
@@ -573,7 +509,7 @@
       el.classList.add('hover');
       cells.forEach(c => c.classList.toggle('lit', !!c.piece && c.piece.project === el.piece.project));
       field.classList.add('dim');
-      setTag(`( ${el.piece.project.name} · ${el.piece.title} )`);
+      setTag(`${el.piece.project.name}, ${el.piece.title}`);
     } else {
       field.classList.remove('dim');
       setTag(null);
@@ -786,16 +722,16 @@
   });
   function overview() {
     const cols = phone ? 2 : 4, rows = Math.ceil(PROJECTS.length / cols);
-    const side = phone ? 12 : 40, top = phone ? 64 : 100, bottom = phone ? 62 : 86;
+    const sideL = phone ? 12 : vw >= 1000 ? 132 : 40, sideR = phone ? 12 : 40, top = phone ? 92 : 100, bottom = phone ? 62 : 86;
     const gx = phone ? 10 : 36, gy = phone ? 14 : 22, label = phone ? 30 : 42;
-    const cw = (vw - 2 * side - (cols - 1) * gx) / cols, ch = (vh - top - bottom - (rows - 1) * gy) / rows;
+    const cw = (vw - sideL - sideR - (cols - 1) * gx) / cols, ch = (vh - top - bottom - (rows - 1) * gy) / rows;
     const bw = cw * 0.94, bh = ch - label;
     const k = Math.min(...collages.map(c => Math.min(bw / c.w, bh / c.h)));
     const layout = new Map();
     PROJECTS.forEach((pr, n) => {
       const row = Math.floor(n / cols), inRow = Math.min(cols, PROJECTS.length - row * cols);
       const col = n % cols, shift = (cols - inRow) * (cw + gx) / 2;
-      const cx = side + shift + col * (cw + gx) + cw / 2, cy = top + row * (ch + gy) + bh / 2;
+      const cx = sideL + shift + col * (cw + gx) + cw / 2, cy = top + row * (ch + gy) + bh / 2;
       const c = collages[n];
       c.items.forEach(t => layout.set(t.p, { x: cx + (t.x - c.cx) * k, y: cy + (t.y - c.cy) * k, w: t.w * k, h: t.h * k, z: t.z }));
       labels[n].style.transform = `translate(${cx}px, ${cy + c.h * k / 2 + (phone ? 10 : 16)}px) translateX(-50%)`;
@@ -806,13 +742,13 @@
   // Where a project or a piece is shown: left of the notes on a laptop, above them on a phone.
   function region() {
     if (phone) {
-      const top = 58, bottom = Math.round(vh * 0.46);
+      const top = 92, bottom = Math.round(vh * 0.46);
       panel.style.top = bottom + 18 + 'px';
       return { x: 12, y: top, w: vw - 24, h: bottom - top };
     }
     panel.style.top = '';
-    const pw = clamp(vw * 0.28, 300, 420), m = 40;
-    return { x: m, y: 104, w: vw - 2 * m - pw - 64, h: vh - 104 - 92 };
+    const pw = clamp(vw * 0.28, 300, 420), m = 40, l = vw >= 1000 ? 132 : m;
+    return { x: l, y: 104, w: vw - l - m - pw - 64, h: vh - 104 - 92 };
   }
 
   // A project: its pieces in justified rows, as many rows as gives them the most room.
@@ -1031,7 +967,7 @@
   addEventListener('popstate', () => show(parse(location.search)));
 
   // Clicks: the prints and labels open what they show; links within the archive change view in
-  // place; links out go through the cover, as on the other pages.
+  // place; links out are ordinary links.
   prints.addEventListener('click', e => {
     const el = e.target.closest('.print');
     if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -1069,8 +1005,8 @@
     labels.forEach(l => l.classList.toggle('lit', l.project === project));
     panel.querySelectorAll('[data-piece]').forEach(a => a.classList.toggle('lit', !!piece && a.dataset.piece === piece.id));
     if (el && !(view === 'piece' && piece === cur.piece)) el.classList.add('hover');
-    if (view === 'projects' && project) setTag(`( Open ${project.name} )`);
-    else if (piece && !(view === 'piece' && piece === cur.piece)) setTag(`( ${piece.title} )`);
+    if (view === 'projects' && project) setTag(`Open ${project.name}`);
+    else if (piece && !(view === 'piece' && piece === cur.piece)) setTag(piece.title);
     else setTag(null);
   }
   prints.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { trail.x = e.clientX; trail.y = e.clientY; hoverPrint(e.target.closest('.print')); } });
@@ -1118,84 +1054,7 @@
     if (layout) layout.forEach((to, p) => fly(p, to, { dur: 0 }));
   });
 
-  // ---- Page transition: a black cover fades over on the way out and off on the way in.
-  const cover = $('#cover'), page = $('#page');
-  const arriving = sessionStorage.getItem('transition') === '1';
-  sessionStorage.removeItem('transition');
-  if (arriving && !still) {
-    cover.classList.add('on');
-    requestAnimationFrame(() => requestAnimationFrame(() => { cover.classList.remove('on'); page.classList.add('in'); }));
-  } else {
-    page.classList.add('in');
-  }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || still || e.defaultPrevented) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || a.origin !== location.origin) return;
-    if (a.pathname === location.pathname) return;
-    e.preventDefault();
-    sessionStorage.setItem('transition', '1');
-    cover.classList.add('on');
-    setTimeout(() => { location.href = a.href; }, 600);
-  });
-  addEventListener('pageshow', e => { if (e.persisted) { cover.classList.remove('on'); page.classList.add('in'); } });
-
-  // The name is sized as on the homepage: its capitals run from the menu labels' cap line down to
-  // the menu rule, and it shifts so they line up. Phones hide the menu and keep the CSS size.
-  const top = $('.top'), nameEl = top.querySelector('.name'), nameB = nameEl.querySelector('b');
-  const metric = document.createElement('canvas').getContext('2d');
-  function capMetrics(el, size) {
-    const cs = getComputedStyle(el);
-    metric.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-    const m = metric.measureText('H');
-    return { ascent: m.fontBoundingBoxAscent, cap: m.actualBoundingBoxAscent };
-  }
-  function capTop(textNode, el) {
-    const range = document.createRange();
-    range.selectNodeContents(textNode);
-    const { ascent, cap } = capMetrics(el, parseFloat(getComputedStyle(el).fontSize));
-    return range.getBoundingClientRect().top + ascent - cap;
-  }
-  function fitName() {
-    const label = top.querySelector('.item');
-    nameEl.style.fontSize = ''; nameEl.style.top = '0px';   // measured unshifted
-    if (!label.offsetParent) return;
-    const labelText = [...label.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-    const rule = label.getBoundingClientRect().bottom - 1;      // top of the 1px rule
-    const capStart = capTop(labelText, label);
-    nameEl.style.fontSize = (rule - capStart) / (capMetrics(nameB, 100).cap / 100) + 'px';
-    nameEl.style.top = capStart - capTop(nameB.firstChild, nameB) + 'px';
-  }
-  addEventListener('resize', fitName);
-  document.fonts.ready.then(fitName);
-
-  // The finish's grain, as on the contact page: a 128 px tile of random grey at 12/255 (10 on
-  // phones), re-rolled every 8 frames and repeated over a window-sized canvas. It holds still for
-  // reduced motion.
-  const grain = $('.finish canvas'), grainCtx = grain.getContext('2d');
-  const grainTile = document.createElement('canvas');
-  grainTile.width = grainTile.height = 128;
-  const tileCtx = grainTile.getContext('2d'), noise = tileCtx.createImageData(128, 128);
-  let grainAge = 0, grainDrawn = false;
-  function sizeGrain() { grain.width = innerWidth; grain.height = innerHeight; grainDrawn = false; }
-  function tickGrain() {
-    if (grainDrawn && (still || ++grainAge % 8)) return;
-    const alpha = innerWidth <= 767 ? 10 : 12;
-    for (let i = 0; i < noise.data.length; i += 4) {
-      noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = 255 * Math.random();
-      noise.data[i + 3] = alpha;
-    }
-    tileCtx.putImageData(noise, 0, 0);
-    grainCtx.clearRect(0, 0, grain.width, grain.height);
-    grainCtx.fillStyle = grainCtx.createPattern(grainTile, 'repeat');
-    grainCtx.fillRect(0, 0, grain.width, grain.height);
-    grainDrawn = true;
-  }
-  sizeGrain();
-  addEventListener('resize', sizeGrain);
-
-  // ---- The frame loop: camera glides and flings, the field, the tag, the grain.
+  // ---- The frame loop: camera glides and flings, the field, the tag.
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(64, now - last); last = now;
@@ -1217,7 +1076,6 @@
       trail.tx += (trail.x - trail.tx) * 0.2; trail.ty += (trail.y - trail.ty) * 0.2;
       tag.style.transform = `translate(${trail.tx}px, ${trail.ty}px) translate(-50%, -50%)`;
     }
-    tickGrain();
     requestAnimationFrame(frame);
   }
 
@@ -1234,5 +1092,6 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/folio.js?v=3"></script>
 </body>
 </html>
