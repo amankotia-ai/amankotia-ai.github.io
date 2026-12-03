@@ -27,14 +27,6 @@
   }
   .lede .copy:hover { color: var(--ink); }
   .clock { font-variant-numeric: tabular-nums; }
-  .intro { margin-top: 40px; max-width: 34em; color: var(--ink-62); text-wrap: pretty; }
-
-  /* What happens next: three short steps in a row, as a case study's trio. */
-  .steps { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--ink-10); }
-  .steps h2 { font: inherit; color: var(--ink-62); }
-  .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .steps li { color: var(--ink); text-wrap: pretty; }
-  .steps .n { display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink-45); font-variant-numeric: tabular-nums; }
 
   /* The brief. */
   .brief-wrap { margin-top: 128px; }
@@ -150,9 +142,6 @@
   @media (max-width: 640px) {
     .contact .lede { grid-template-columns: 1fr 1fr; }
     .lede .copy { display: block; margin: 2px 0 0; }
-    .intro { margin-top: 32px; }
-    .steps { margin-top: 56px; }
-    .steps ol { grid-template-columns: 1fr; row-gap: 16px; }
     .brief-wrap { margin-top: 96px; }
     .brief-head h2 { font-size: 28px; }
     .q { margin-top: 48px; }
@@ -184,17 +173,6 @@
     <div><dt>My time</dt><dd class="clock" id="tz-me">Bengaluru</dd></div>
     <div><dt>Your time</dt><dd class="clock" id="tz-you">Here</dd></div>
   </dl>
-
-  <p class="intro rise">I take a product from the idea that explains it to the brand, the website and the films that carry it, and I build what I design. Most projects start with this brief.</p>
-
-  <section class="steps rise" aria-labelledby="steps-h">
-    <h2 id="steps-h">What happens next</h2>
-    <ol>
-      <li><span class="n">01</span>I read your brief and look at your product.</li>
-      <li><span class="n">02</span>If I can help, we talk it through on a short call.</li>
-      <li><span class="n">03</span>You get a scope, a timeline and a price before any work starts.</li>
-    </ol>
-  </section>
 
   <div class="brief-wrap measure rise">
     <form class="brief" id="brief" novalidate>
