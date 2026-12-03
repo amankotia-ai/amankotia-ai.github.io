@@ -4,700 +4,104 @@
 <meta charset="utf-8">
 <script src="/posthog-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unifize · Brand and website · Abhishek Mankotia</title>
+<title>Unifize | Abhishek Mankotia</title>
 <meta name="description" content="A voice, a design system and a new website for Unifize, grown from one idea: the coordination tax, the time regulated teams lose chasing approvals.">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="theme-color" content="#f4f4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="expect" href="#nav" blocking="render">   <!-- the first frame waits for the nav, after the film's still -->
-<script>
-  // Arriving from a homepage card, which hands its film over (see the arrival after the page): the
-  // first paint must already show the film full bleed, on the frame the card stopped on.
-  try {
-    const flight = JSON.parse(sessionStorage.getItem('flight'));
-    sessionStorage.removeItem('flight');
-    const path = p => p.replace(/index\.html$/, '');
-    if (flight && path(flight.to) === path(location.pathname) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      window.flight = flight;
-      document.documentElement.classList.add('dt', 'flight');
-      if (flight.still) {
-        // Decoded from here on, so the still is ready by the first paint (see the flyer).
-        const still = window.flightStill = new Image();
-        still.className = 'still'; still.alt = ''; still.decoding = 'sync'; still.src = flight.still;
-        still.decode().catch(() => {});
-      }
-      // The nav's name at the homepage's fitted size and offset from the first paint, so it does not
-      // jump while this page fits its own (to the same).
-      if (flight.nav) for (const [k, v] of Object.entries(flight.nav)) document.documentElement.style.setProperty(`--nav-name-${k}`, v);
-    }
-  } catch (e) {}
-</script>
-<style>
-  /* Navigating between this page and the homepage or another case study is a view transition: the browser holds the old
-     page's last frame until the new one has rendered and crossfades between them. Arriving from
-     a card, both frames are the same full-bleed film, so the page swap does not show. */
-  @view-transition { navigation: auto; }
-  /* Case study page after revelatio.studio's project format: one plain title sentence and a
-     category line; then the media column on the left with the sticky accordion panel on the
-     right, where all of the case study's text lives; then next projects, a centred contact
-     block and the "let's build" rows. The whole page inverts between black
-     and white as sections cross the middle of the window. Type is this site's own system. */
-  /* The page draws edge to edge (viewport-fit=cover), so the margins keep clear of a phone's notch,
-     status bar and home indicator wherever those insets are larger. */
-  :root {
-    --margin: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
-    --nav-top: max(28px, env(safe-area-inset-top));   /* the nav sits a little higher than the side margins */
-    --gap: 25px;
-    --grotesk: "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --display: "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --serif: "PP Editorial New", "Instrument Serif", "Times New Roman", serif;
-    --mono: "GT America Mono", "DM Mono", ui-monospace, Menlo, monospace;
-    /* Inversion: light page by default, dark while a dark section crosses mid-window. */
-    --bg: #fff; --fg: #000;
-    --fg-64: rgba(0, 0, 0, 0.64); --fg-40: rgba(0, 0, 0, 0.4);
-    --tint: rgba(0, 0, 0, 0.06); --line: rgba(0, 0, 0, 0.16); --panel: rgba(0, 0, 0, 0.05);
-  }
-  html.dt {
-    --bg: #000; --fg: #fff;
-    --fg-64: rgba(255, 255, 255, 0.64); --fg-40: rgba(255, 255, 255, 0.4);
-    --tint: rgba(255, 255, 255, 0.08); --line: rgba(255, 255, 255, 0.16); --panel: rgba(255, 255, 255, 0.08);
-  }
-
-  * { box-sizing: border-box; }
-  html { background: var(--bg); }   /* inverts with the page, so phone browsers tint their bars to match */
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--fg); overflow-x: clip;
-    font: 400 14px/1.5 var(--grotesk);
-    transition: background-color .35s ease, color .35s ease;
-  }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  a { color: inherit; text-decoration: none; }
-  img, video { display: block; }
-  .wrap { padding: 0 var(--margin); }
-  .page { position: relative; z-index: 1; opacity: 0; transition: opacity .4s ease; }   /* above the finish */
-  .page.in { opacity: 1; }
-
-  /* The dark sections carry lightweight.info's page-background finish, as on the homepage hero: on
-     black, a soft white light (a radial gradient at 15%) and a black shade (one at 50%), placed in a
-     1080 px tall frame scaled to the window height, under a fine grain drawn on the canvas (see the
-     script). Fixed behind the content, it shows while the page is dark. */
-  .finish { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .35s ease; }
-  html.dt .finish { opacity: 1; }
-  .finish i {
-    position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
-    left: calc(50% + var(--x) / 1080 * 100lvh); top: calc(50% + var(--y) / 1080 * 100lvh);
-    width: calc(var(--size) / 1080 * 100lvh); height: calc(var(--size) / 1080 * 100lvh);
-  }
-  .finish .light { --x: -900; --y: -350; --size: 1650; opacity: 0.15; background: radial-gradient(50% 50% at 50% 50%, #fff 0, rgba(255, 255, 255, 0) 100%); }
-  .finish .shade { --x: 1020; --y: 699; --size: 1880; opacity: 0.5; background: radial-gradient(50% 50% at 50% 50%, #000 0, rgba(0, 0, 0, 0) 100%); }
-  .finish canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.6; }
-  .cover { position: fixed; inset: 0; background: #000; z-index: 99; opacity: 0; pointer-events: none; transition: opacity .6s cubic-bezier(.45, 0, .55, 1); }
-  .cover.on { opacity: 1; pointer-events: auto; }
-  /* Arriving from a homepage card (html.flight, set by the homepage when it swaps this page in, or
-     by the head script after a load): the card's film opens full bleed, where the homepage left it,
-     and shrinks into the first plate (data-flight) while the page builds in around it (see the
-     arrival script). The nav stays put across the two pages, difference blended over the film as on
-     the homepage. */
-  .flyer { display: none; }
-  .flight .flyer {
-    display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 10; overflow: hidden;
-    background: #000;
-  }
-  .flyer .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .flyer video { position: relative; width: 100%; height: 100%; object-fit: cover; }   /* over the still */
-  .flight .page { opacity: 1; transition: none; }
-  .flight .top { color: #fff; mix-blend-mode: difference; }
-  /* Words that snap up into place, each in a clip box the height of its line, as on the homepage. */
-  .w { display: inline-block; clip-path: inset(-0.4em -0.3em 0 -0.3em); }
-  .wi { display: inline-block; will-change: transform; }
-
-  /* Top bar: the homepage's menu either side of the bracketed name, on 1px rules. It sits at the
-     top of the page and scrolls away with it (not fixed, unlike the homepage). */
-  .top {
-    position: absolute; left: var(--margin); right: var(--margin); top: var(--nav-top); z-index: 20;
-    display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; column-gap: var(--gap); align-items: start;
-    text-transform: uppercase; color: var(--fg); transition: color .35s ease;
-  }
-  .top-menu { display: contents; }
-  .name {
-    position: relative; top: var(--nav-name-top, 0px);   /* handed over from the homepage on a card's arrival */
-    margin: 0 8px; font: 400 var(--nav-name-size, 17px)/0.86 var(--serif); text-align: center; white-space: nowrap; text-transform: uppercase;
-  }
-  .name b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  .item {
-    position: relative; display: flex; align-items: center; gap: 8px; padding: 0 0 10px;
-    font: 300 12px/1 var(--mono); color: inherit; text-transform: uppercase; background: none; border: 0; cursor: pointer;
-  }
-  .item::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; }
-  .item .dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  .top .item { opacity: 1; transition: opacity .5s ease; }
-  .top:hover .item { opacity: 0.4; }
-  .top .item:hover { opacity: 1; }
-  .item:focus-visible, .card:focus-visible, .row:focus-visible, .acc-q:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
-
-  /* Hero: the title and the category line, then the media row. */
-  .hero { padding: 150px 0 128px; }
-  .hero-head { display: flex; flex-direction: column; gap: 50px; max-width: 66%; margin: 0 0 78px; }
-  .title {
-    margin: 0; font: 400 3.2vw/1.02 var(--serif); letter-spacing: 0; text-transform: uppercase;
-  }
-  .title b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  /* The hero title's light bleeds softly into a still film grain at its edges, as the homepage
-     headline's does (the #bleed filter below the body tag); the spread follows the type. */
-  .hero .title { filter: url(#bleed); }
-  .fx { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .cat { margin: 0; font: 300 12px/1 var(--mono); text-transform: uppercase; color: var(--fg-64); }
-  .meta { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 23vw, 420px); gap: var(--gap); align-items: start; }
-
-  /* Media column: a six column grid of square-cornered plates, each a full, half or third. */
-  .media { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .plate { grid-column: 1 / -1; margin: 0; min-width: 0; }
-  .plate.half { grid-column: span 3; }
-  .plate.third { grid-column: span 2; }
-  .plate-in { position: relative; overflow: hidden; background: #0f1115; }
-  .plate img, .plate video { width: 100%; height: auto; }
-  .plate.r169 .plate-in { aspect-ratio: 16 / 9; }
-  .plate.r169 img, .plate.r169 video { height: 100%; object-fit: cover; }
-  .plate.r32 .plate-in { aspect-ratio: 3 / 2; }
-  .plate.r32 img { height: 100%; object-fit: cover; object-position: top; }
-
-  /* The accordion panel, sticky on the right, a margin from the top (no nav stays above it). */
-  .panel { position: sticky; top: var(--margin); display: flex; flex-direction: column; gap: 8px; }
-  .acc { background: var(--panel); transition: background-color .35s ease; }
-  .acc-q {
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 16px;
-    background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
-    font: 300 12px/1.5 var(--mono); text-transform: uppercase;
-  }
-  .acc-q svg { width: 16px; height: 16px; flex: none; transition: transform .6s cubic-bezier(.625, .05, 0, 1); }
-  .acc[data-open="true"] .acc-q svg { transform: rotate(-45deg); }
-  .acc-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.625, .05, 0, 1); }
-  .acc[data-open="true"] .acc-a { grid-template-rows: 1fr; }
-  .acc-a > div { overflow: hidden; min-height: 0; }
-  .acc-a p { margin: 0 24px 16px; font: 400 14px/1.5 var(--grotesk); color: var(--fg-64); }
-  .acc-a p + p { margin-top: -6px; }
-
-  /* Next projects, after the homepage's cards. */
-  .next { padding: 128px 0; overflow-x: clip; }   /* the cards' hidden corner marks sit 22px outside; never widen the page */
-  .next-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 54px; }
-  .h-big { margin: 0; font: 400 3vw/0.9 var(--serif); text-transform: uppercase; }
-  .h-big b { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 80px 32px; }
-  .card { display: block; color: inherit; }
-  .card-media { position: relative; aspect-ratio: 3 / 2; }
-  .card-pic { position: absolute; inset: 0; overflow: hidden; background: #ececea; }
-  .card-pic img, .card-pic video { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--hover, 1)); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-  .card-media:hover .card-pic { --hover: 1.035; }
-  .cursor-tag {
-    position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; white-space: nowrap; padding: 7px 9px 6px;
-    font: 300 12px/1 var(--mono); text-transform: uppercase; color: var(--bg); background: var(--fg); opacity: 0; transition: opacity .2s;
-  }
-  .mark { --o: -10px; position: absolute; width: 14px; height: 14px; border: 0 solid currentColor; opacity: 0;
-    transform: translate(calc(var(--mx) * 22px), calc(var(--my) * 22px)); transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
-  .mark.tl { left: var(--o); top: var(--o); border-width: 1px 0 0 1px; --mx: -1; --my: -1; }
-  .mark.tr { right: var(--o); top: var(--o); border-width: 1px 1px 0 0; --mx: 1; --my: -1; }
-  .mark.bl { left: var(--o); bottom: var(--o); border-width: 0 0 1px 1px; --mx: -1; --my: 1; }
-  .mark.br { right: var(--o); bottom: var(--o); border-width: 0 1px 1px 0; --mx: 1; --my: 1; }
-  .card-media:hover .mark { transform: none; opacity: 1; }
-  @media (hover: hover) and (pointer: fine) {
-    .card-media { cursor: none; }
-    .card-media:hover .cursor-tag { opacity: 1; }
-  }
-  .card-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 18px; font: 300 12px/1 var(--mono); text-transform: uppercase; }
-  .card-name { margin: 0 auto 0 0; font: 700 18px/0.86 var(--display); letter-spacing: -0.01em; }
-  .card-desc { max-width: 34em; margin: 12px 0 0; font: 400 14px/1.4 var(--grotesk); color: var(--fg-64); }
-  .cta-link { display: inline-flex; align-items: center; gap: 10px; font: 300 12px/1 var(--mono); text-transform: uppercase; padding-bottom: 10px; position: relative; overflow: hidden; }
-  .cta-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transition: transform .5s ease; }
-  .cta-link:hover::after { transform: translateX(105%); }
-  .cta-link svg { width: 10px; height: 10px; transition: transform .5s cubic-bezier(.68, -0.55, .27, 1.55); }
-  .cta-link:hover svg { transform: rotate(45deg); }
-
-  /* Contact: centred, with the avatar and the role. */
-  .contact { padding: 80px 0; }
-  .contact-in { min-height: 60svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 72px; }
-  .contact-head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .contact-head p { margin: 0; max-width: 30em; font: 400 14px/1.5 var(--grotesk); color: var(--fg-64); }
-  .contact-act { display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
-  .who { display: flex; align-items: center; gap: 18px; text-align: left; }
-  .who img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
-  .who div { font: 300 12px/1.5 var(--mono); text-transform: uppercase; }
-  .who div span { display: block; color: var(--fg-40); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; padding: 18px 14px; background: var(--fg); color: var(--bg);
-    font: 300 12px/1 var(--mono); text-transform: uppercase; transition: background-color .35s ease, color .35s ease, transform .35s ease; }
-  .btn:hover { transform: scale(0.985); }
-
-  /* Let's build: the time zones, the headline and the rows. */
-  .build { padding: 128px 0; }
-  .zones { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 80px; font: 300 12px/1 var(--mono); text-transform: uppercase; }
-  .zones .mine { color: var(--fg-40); }
-  .build-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
-  .build-row .h-big { max-width: 10em; }
-  .rows { width: 50%; min-width: 320px; }
-  .row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 32px 16px 32px 0; font: 300 14px/1.3 var(--mono); text-transform: uppercase; }
-  .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.2; transform: scaleX(var(--in, 0)); transform-origin: left; transition: transform 2s cubic-bezier(.08, .82, .17, 1); }
-  .row svg { width: 11px; height: 11px; transition: transform .5s cubic-bezier(.68, -0.55, .27, 1.55); }
-  .row:hover svg { transform: rotate(45deg); }
-
-  @media (max-width: 991px) {
-    .hero-head { max-width: 100%; }
-    .title { font-size: 4.2vw; }
-    .meta { grid-template-columns: 1fr; }
-    .panel { position: static; order: -1; }
-    .next-head { flex-direction: column; align-items: flex-start; }
-    .h-big { font-size: 4.2vw; }
-  }
-  @media (max-width: 767px) {
-    :root { --margin: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); --nav-top: max(12px, env(safe-area-inset-top)); }
-    .top { grid-template-columns: 1fr; }
-    .top-menu { display: none; }
-    .name { font-size: 14px; }
-    .hero { padding: 96px 0 64px; }
-    .hero-head { gap: 24px; margin-bottom: 40px; text-align: center; }
-    /* The title is set larger, centred in 90vw with balanced lines, as the homepage headline is. */
-    .hero .title { align-self: center; width: 90vw; font-size: 9vw; text-wrap: balance; }
-    .hero .cat { text-wrap: balance; line-height: 1.5; }
-    .h-big { font-size: 7vw; }
-    .media { gap: 8px; }
-    .plate.half, .plate.third { grid-column: 1 / -1; }
-    .plate.r32 .plate-in { aspect-ratio: 16 / 9; }
-    .next, .build { padding: 64px 0; }
-    .cards { grid-template-columns: 1fr; gap: 36px; }
-    .contact-in { gap: 40px; }
-    .rows { width: 100%; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/folio.css?v=6">
 </head>
-<body>
-<div class="finish" aria-hidden="true"><i class="light"></i><i class="shade"></i><canvas></canvas></div>
-<svg class="fx" aria-hidden="true" focusable="false">
-  <filter id="bleed" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
-    <!-- Grain bleed, as on the homepage headline, but in the text's own colour (the page inverts):
-         the letters spread a little past their edges (the blur, sized to the type by the script),
-         textured by a still film grain (spread x (0.12 + 0.85 x grain)), then laid under the crisp
-         letters at 60%. The grain is noise with its contrast stretched about the middle; it is
-         white with the grain as its alpha, so multiplying keeps the text's colour. -->
-    <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="spread"/>
-    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
-    <feComponentTransfer in="noise" result="grain">
-      <feFuncR type="linear" slope="1.6" intercept="-0.3"/>
-      <feFuncA type="linear" slope="0" intercept="1"/>
-    </feComponentTransfer>
-    <feColorMatrix in="grain" type="matrix" result="texture"
-      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
-    <feComposite in="spread" in2="texture" operator="arithmetic" k1="0.85" k2="0.12" k3="0" k4="0" result="grained"/>
-    <feColorMatrix in="grained" type="matrix" result="bled"
-      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.6 0"/>
-    <feMerge><feMergeNode in="bled"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</svg>
-<div class="cover" id="cover"></div>
-<div class="page" id="page">
-<div class="flyer" aria-hidden="true"></div>
-<script>if (window.flightStill) document.querySelector('.flyer').appendChild(flightStill);</script>
-<header class="top" id="nav">
-  <nav class="top-menu" aria-label="Primary">
-    <a class="item" href="../../#work" aria-current="page"><span class="dot" aria-hidden="true"></span>Work</a>
-    <a class="item" href="../../archive/">Archive</a>
-  </nav>
-  <a class="name" href="../../">( <b>Abhishek Mankotia</b> )</a>
-  <nav class="top-menu" aria-label="Secondary">
-    <a class="item" href="../../#about">About</a>
-    <a class="item" href="../../contact/">Contact</a>
-  </nav>
-</header>
+<body class="case">
+<!-- Built by draft-folio/build.py --live from the live case study's copy; edit there, not here. -->
 
-<main>
-<section class="section hero dark" data-dark>
-  <div class="wrap">
-    <div class="hero-head" data-load>
-      <h1 class="title">Unifize: a <b>brand</b> and a <b>website</b> built around one idea, the <b>coordination tax</b>.</h1>
-      <p class="cat">Quality software | Brand, website and film | 2026</p>
-    </div>
-    <div class="meta" data-load>
-      <div class="media">
+<nav class="corner rise" aria-label="Breadcrumb">
+  <a class="back" href="/#work"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M9 5H1.5M4.5 1.8 1.3 5l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Work</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <span class="here" aria-current="page">Unifize</span>
+</nav>
 
-        <figure class="plate r169" data-flight>
-          <div class="plate-in"><video src="media/unifize-card.mp4" poster="media/unifize-card.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-        </figure>
+<nav aria-label="Sections">
+  <ul class="index rise">
+    <li><a href="#overview" aria-current="true">Overview</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#decision">Decision</a></li>
+    <li><a href="#shipped">What shipped</a></li>
+    <li><a href="#outcome">Outcome</a></li>
+  </ul>
+</nav>
 
-        <figure class="plate r169">
-          <div class="plate-in"><video src="media/boards/tile.mp4" poster="media/boards/tile.webp" muted loop playsinline preload="none" aria-label="The close section&rsquo;s 3D logo tile, blue lacquer with a chrome mark, turning on cobalt rings"></video></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><video src="media/boards/platformfilm.mp4" poster="media/boards/platformfilm.webp" muted loop playsinline preload="none" aria-label="The platform hero film: one camera move through the product, from home to a signed change to the reports"></video></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/doors.webp" alt="The homepage&rsquo;s three ways in, each a small product scene: a change order, the four products, a medical devices complaint" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/symptoms.webp" alt="Four symptom cards from the homepage, each a mini record: closure sign-offs, three copies of one SOP, a supplier email thread, a change approval" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><video src="media/boards/taxfilm.mp4" poster="media/boards/taxfilm.webp" muted loop playsinline preload="none" aria-label="The coordination tax film: 75 steps, 54 of them coordination"></video></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/sign.webp" alt="The 21 CFR Part 11 sign dialog from the product renders" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><video src="media/boards/homefilm.mp4" poster="media/boards/homefilm.webp" muted loop playsinline preload="none" aria-label="The homepage hero film: a change control record, its checklist and thread"></video></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/diagram.webp" alt="The platform page&rsquo;s coexistence section: your systems stay, with Unifize as the governed layer between" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/dashboard.webp" alt="The change controls dashboard from the platform film: median closure down to 11 days, with September's closure time on hover" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/reel.webp" alt="Six customer film covers from the homepage" loading="lazy"></div>
-        </figure>
-        <figure class="plate r169">
-          <div class="plate-in"><img src="media/boards/phones.webp" alt="Three pages on a phone: the homepage, the platform and medical devices" loading="lazy"></div>
-        </figure>
-
-      </div>
-
-      <aside class="panel" id="panel">
-        <div class="acc" data-open="true">
-          <button class="acc-q" type="button" aria-expanded="true">Deliverables <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 7v10M7 12h10"/></svg></button>
-          <div class="acc-a"><div><p>Messaging, design system, website design and engineering, product visuals and films, lead and analytics pipeline</p></div></div>
-        </div>
-        <div class="acc" data-open="false">
-          <button class="acc-q" type="button" aria-expanded="false">Context <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 7v10M7 12h10"/></svg></button>
-          <div class="acc-a"><div><p>Unifize is an AI platform for the work that crosses teams in regulated industries: the CAPAs, change orders and document reviews that have to close on time and hold up at audit. Its buyers run quality, regulatory and operations, and they know where the time goes. The investigation is a week of work; the rest is chasing sign-offs. The old site never said so. It sold features and the word collaboration, asked for a demo in ways that did not agree, and stood on a brand that was a blue and a logo and not much else.</p></div></div>
-        </div>
-        <div class="acc" data-open="false">
-          <button class="acc-q" type="button" aria-expanded="false">Challenge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 7v10M7 12h10"/></svg></button>
-          <div class="acc-a"><div><p>Those buyers, in medical devices, pharma and aerospace, have seen every eQMS brochure ever printed and can tell a screenshot tour from a product in seconds. Every competitor was already selling them a feature list. The site had to name a problem they already feel, in their own words, and earn the product story from there, without one claim Unifize could not stand behind. It had to read well on the phone where a link is first opened, give sales leads worth preparing for, and stay in the hands of the people who write it.</p></div></div>
-        </div>
-        <div class="acc" data-open="false">
-          <button class="acc-q" type="button" aria-expanded="false">Solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 7v10M7 12h10"/></svg></button>
-          <div class="acc-a"><div><p>Unifize's positioning had a name for the problem: the coordination tax, the hours spent chasing approvals, re-keying data and waiting on email, paid every day and budgeted nowhere. I made it the spine of the brand. The cost is always rust and Unifize is always blue, so the problem and the answer separate before a word is read. Drafting rails and hatched bands rule every page like a controlled document, the world these readers work in.</p><p>I kept the finish quiet. Each industry page follows one record. Product visuals are stylised but traced to recorded demos, and the films are scripted in code, so they can be re-rendered when the product changes. One demo form serves every page. Unifize now has a brand with a voice and a system, leads that arrive with their context, and a site its team edits and publishes from Notion, without a developer.</p></div></div>
-        </div>
-      </aside>
-    </div>
+<main class="page">
+  <div class="hero-media rise">
+    <video data-src="/work/unifize/media/tile-blind-light.mp4" poster="/work/unifize/media/tile-blind-light.webp" muted loop playsinline preload="none" aria-label="The close section’s 3D logo tile, blue lacquer with a chrome mark, turning in window-blind light"></video>
   </div>
-</section>
 
-<section class="section next">
-  <div class="wrap">
-    <div class="next-head">
-      <h2 class="h-big">Want to see <b>more work</b>?</h2>
-      <a class="cta-link" href="../../#work">See all projects <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6"/></svg></a>
-    </div>
-    <div class="cards">
-      <a class="card" href="../theatre-ai/">
-        <div class="card-media">
-          <div class="card-pic"><video src="../theatre-ai/media/theatre-ai-card.mp4" poster="../theatre-ai/media/theatre-ai-card.jpg" muted loop playsinline preload="none"></video></div>
-          <span class="cursor-tag" aria-hidden="true">( Open project )</span>
-          <span class="mark tl" aria-hidden="true"></span><span class="mark tr" aria-hidden="true"></span><span class="mark bl" aria-hidden="true"></span><span class="mark br" aria-hidden="true"></span>
-        </div>
-        <div class="card-row"><h3 class="card-name">Theatre AI</h3><span>Website / Product</span></div>
-        <p class="card-desc">A website and a clickable product for Theatre AI, the rights and consent layer for performers in India, built around one idea: consent is the license.</p>
+  <div class="measure">
+    <h1 class="title rise">A brand and website built around the coordination tax.</h1>
+    <dl class="facts rise">
+      <div><dt>Client</dt><dd><span>Unifize</span><span>Quality software</span></dd></div>
+      <div><dt>Launched</dt><dd><span>2 October 2026</span></dd></div>
+      <div><dt>Scope</dt><dd><span>Brand</span><span>Website</span><span>Film</span></dd></div>
+    </dl>
+
+    <section class="section" id="overview">
+      <h2><span class="lbl">Overview:</span> The investigation is a week of work. The rest is chasing sign-offs.</h2>
+      <p>Unifize runs the work that crosses teams in regulated industries: the CAPAs, change orders and reviews that must close on time and pass audit. The old site sold features and the word collaboration, on a brand that was a blue and a logo, and never said where the time goes.</p>
+      <div class="trio"><p><b>Brand</b><span>Messaging and a design system</span></p><p><b>Website</b><span>Design, build and lead pipeline</span></p><p><b>Film</b><span>Product visuals and films</span></p></div>
+      <div class="plate scroll-rise"><video data-src="/work/unifize/media/unifize-card.mp4" poster="/work/unifize/media/unifize-card.jpg" muted loop playsinline preload="none" aria-label="The new unifize.com on a laptop and a phone on a studio desk"></video></div>
+    </section>
+
+    <section class="section" id="problem">
+      <h2><span class="lbl">Problem:</span> Every competitor was selling a feature list.</h2>
+      <p>Its buyers run quality and regulatory teams, and can spot a screenshot tour in seconds. The site had to name a problem they already feel, in their words, with no claim Unifize could not stand behind.</p>
+      <div class="plate scroll-rise"><img src="/work/unifize/media/boards/symptoms.webp" alt="Four symptom cards from the homepage, each a mini record: closure sign-offs, three copies of one SOP, a supplier email thread, a change approval" loading="lazy" decoding="async"></div>
+      <div class="plate scroll-rise"><img src="/work/unifize/media/boards/doors.webp" alt="The homepage’s three ways in, each a small product scene: a change order, the four products, a medical devices complaint" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="section" id="decision">
+      <h2><span class="lbl">Decision:</span> Build the brand around the coordination tax.</h2>
+      <p>Hours spent chasing approvals, re-keying data and waiting on email: paid every day, budgeted nowhere. Unifize already had the name for it. I made it the spine of the brand.</p>
+      <div class="plate scroll-rise"><video data-src="/work/unifize/media/boards/taxfilm.mp4" poster="/work/unifize/media/boards/taxfilm.webp" muted loop playsinline preload="none" aria-label="The coordination tax film: 75 steps, 54 of them coordination"></video></div>
+      <h3>Rust for the cost, blue for the answer</h3>
+      <p>The problem and the answer separate before a word is read.</p>
+      <h3>Ruled like a controlled document</h3>
+      <p>Drafting rails and hatched bands, the world these readers work in.</p>
+      <div class="plate scroll-rise"><video data-src="/work/unifize/media/boards/homefilm.mp4" poster="/work/unifize/media/boards/homefilm.webp" muted loop playsinline preload="none" aria-label="The homepage hero film: a change control record, its checklist and thread"></video></div>
+    </section>
+
+    <section class="section" id="shipped">
+      <h2><span class="lbl">What shipped:</span> Quiet pages, and films that re-render with the product.</h2>
+      <p>Each industry page follows one record. Product visuals trace back to recorded demos, and the films are scripted in code, so they re-render when the product changes.</p>
+      <div class="plate scroll-rise"><video data-src="/work/unifize/media/boards/platformfilm.mp4" poster="/work/unifize/media/boards/platformfilm.webp" muted loop playsinline preload="none" aria-label="The platform hero film: one camera move through the product, from home to a signed change to the reports"></video></div>
+      <div class="pair scroll-rise"><div class="plate"><img src="/work/unifize/media/boards/sign.webp" alt="The 21 CFR Part 11 sign dialog from the product renders" loading="lazy" decoding="async"></div><div class="plate"><img src="/work/unifize/media/boards/dashboard.webp" alt="The change controls dashboard from the platform film: median closure down to 11 days, with September’s closure time on hover" loading="lazy" decoding="async"></div></div>
+      <div class="plate scroll-rise"><img src="/work/unifize/media/boards/diagram.webp" alt="The platform page’s coexistence section: your systems stay, with Unifize as the governed layer between" loading="lazy" decoding="async"></div>
+      <div class="plate scroll-rise"><img src="/work/unifize/media/boards/reel.webp" alt="Six customer film covers from the homepage" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="section" id="outcome">
+      <h2><span class="lbl">Outcome:</span> A site the team runs from Notion.</h2>
+      <p>A brand with a voice and a system, leads that arrive with their context, and pages the team edits and publishes without a developer.</p>
+      <div class="plate scroll-rise"><img src="/work/unifize/media/boards/phones.webp" alt="Three pages on a phone: the homepage, the platform and medical devices" loading="lazy" decoding="async"></div>
+    </section>
+  </div>
+
+  <section class="next" aria-label="Next projects">
+    <p class="section-label">Next</p>
+    <div class="next-grid">
+      <a class="card scroll-rise" href="/work/theatre-ai/">
+        <div class="card-media"><video data-src="/work/theatre-ai/media/theatre-ai-soft-focus-wide.mp4" poster="/work/theatre-ai/media/theatre-ai-soft-focus-wide.webp" muted loop playsinline preload="none" aria-label="Theatre AI posters in soft focus"></video></div>
+        <p class="caption"><span class="name">Theatre AI</span><span class="sep">/</span><span class="meta">Scope, website and app 2026</span></p>
       </a>
-      <a class="card" href="../freebyrd/">
-        <div class="card-media">
-          <div class="card-pic"><video src="../freebyrd/media/freebyrd-card-v5.mp4" poster="../freebyrd/media/freebyrd-card-v5.jpg" muted loop playsinline preload="none"></video></div>
-          <span class="cursor-tag" aria-hidden="true">( Open project )</span>
-          <span class="mark tl" aria-hidden="true"></span><span class="mark tr" aria-hidden="true"></span><span class="mark bl" aria-hidden="true"></span><span class="mark br" aria-hidden="true"></span>
-        </div>
-        <div class="card-row"><h3 class="card-name">Freebyrd</h3><span>Product / Mac app / Film</span></div>
-        <p class="card-desc">Freebyrd, a Mac assistant in the notch that sees what you're working on, remembers it on your Mac, and follows through on what you promised.</p>
+      <a class="card scroll-rise" href="/work/freebyrd/">
+        <div class="card-media"><video data-src="/work/freebyrd/media/freebyrd-folio-loop.mp4" poster="/work/freebyrd/media/freebyrd-folio-still.webp" muted loop playsinline preload="none" aria-label="A MacBook Pro on a lawn with daisies, Freebyrd open out of the notch with the next thing due: send Nina the revised launch plan"></video></div>
+        <p class="caption"><span class="name">Freebyrd</span><span class="sep">/</span><span class="meta">Product design, engineering and film 2026</span></p>
       </a>
     </div>
-  </div>
-</section>
-
-<section class="section contact">
-  <div class="wrap contact-in">
-    <div class="contact-head">
-      <h2 class="h-big">Want to talk about <b>a project</b>?</h2>
-      <p>I work from the idea that explains a product to the brand, the website and the films that carry it, and I build what I design. Tell me about yours.</p>
-    </div>
-    <div class="contact-act">
-      <div class="who"><img src="media/avatar.jpg" alt=""><div>Abhishek Mankotia<span>Product designer and engineer</span></div></div>
-      <a class="btn" href="../../contact/">Let's talk</a>
-    </div>
-  </div>
-</section>
-
-<section class="section build dark" data-dark>
-  <div class="wrap">
-    <div class="zones"><span id="tz-you">Your time</span><span class="mine" id="tz-me">My time (IN)</span></div>
-    <div class="build-row">
-      <h2 class="h-big">Let's build <b>something</b> together</h2>
-      <div class="rows">
-        <a class="row" href="../../contact/">Start a project <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6"/></svg></a>
-        <a class="row" href="../../contact/">Ask about availability <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6"/></svg></a>
-        <a class="row" href="../../contact/">Say hi <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 9L9 1M3 1h6v6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
-</div>
-
-<script>
-// Arriving from a homepage card: the film shrinks from full bleed into the first plate over FLIGHT,
-// eased in and out and following the plate if the page scrolls, and on landing it moves into its
-// plate, still playing. Usually the homepage has swapped this page in without a load and hands over
-// its film itself, playing (window.flight.live); after an ordinary load (see the head), this page's
-// own copy plays on from the frame the card stopped on, taking over from the still once caught up. The nav stays put; around the film the
-// page builds in the way the homepage's copy does: the title and the category line snap up word by
-// word as the film clears them, then the panel's rows rise in. Before the main script, so the flight
-// does not wait on Lenis loading.
-(() => {
-  const flight = window.flight;
-  if (!flight) return;
-  const FLIGHT = 1200;
-  const TITLE_AT = 0.38, PANEL_AT = 0.5;      // of the flight
-  const SNAP_DUR = 550, SNAP_STEP = 35;        // as the homepage's copy
-  const ROW_DUR = 900, ROW_STEP = 80, ROW_RISE = 16;
-  const span = (v, a, b) => Math.min(Math.max((v - a) / (b - a), 0), 1);
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const easeInOutQuart = t => t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2;
-  const easeOut = t => 1 - Math.pow(1 - t, 4);
-  const root = document.documentElement, page = document.getElementById('page');
-  const flyer = page.querySelector('.flyer'), plate = page.querySelector('[data-flight] .plate-in');
-  const live = flight.live, film = live || plate.querySelector('video');
-  if (live) plate.querySelector('video')?.remove();   // the homepage's film takes its place
-  page.classList.add('in');
-
-  const move = (parent, node) => parent.moveBefore ? parent.moveBefore(node, null) : parent.appendChild(node);
-  move(flyer, film);
-  let go = () => {};
-  if (!live) {
-    // The still shows until the film has seeked to the handed-over time and drawn a frame there.
-    film.style.opacity = 0;
-    const reveal = () => { film.style.opacity = ''; };
-    // It is shown on the frame it seeked to, the still's own, and only then played on, so it never
-    // skips ahead of the still.
-    film.pause();
-    film.dataset.hold = '';   // nothing else plays it before then
-    go = () => { reveal(); delete film.dataset.hold; film.play().catch(() => {}); };
-    // Two frames after the seek lands, the seeked frame is on screen (a paused video reports no new
-    // frames to wait on); landing shows it regardless.
-    film.addEventListener('seeked', () => requestAnimationFrame(() => requestAnimationFrame(go)), { once: true });
-    const seek = () => { film.currentTime = flight.time; };
-    if (film.readyState >= 1) seek(); else film.addEventListener('loadedmetadata', seek, { once: true });
-  }
-
-  // Every word in a clip box, starting below it.
-  function splitWords(el) {
-    const inners = [];
-    for (const node of [...el.childNodes]) {
-      if (node.nodeType !== Node.TEXT_NODE) { inners.push(...splitWords(node)); continue; }
-      for (const part of node.textContent.split(/(\s+)/).filter(Boolean)) {
-        if (!part.trim()) { node.before(part); continue; }
-        const w = document.createElement('span'), wi = document.createElement('span');
-        w.className = 'w'; wi.className = 'wi'; wi.textContent = part;
-        w.appendChild(wi); node.before(w); inners.push(wi);
-      }
-      node.remove();
-    }
-    return inners;
-  }
-  const titleWords = splitWords(document.querySelector('.hero .title'));
-  const catWords = splitWords(document.querySelector('.hero .cat'));
-  const rows = [...document.querySelectorAll('#panel .acc')];
-  const snapIn = (words, ms, delay) => words.forEach((wi, i) => {
-    const e = 1 - easeOut(span(ms, delay + i * SNAP_STEP, delay + i * SNAP_STEP + SNAP_DUR));
-    wi.style.transform = e ? `translateY(${e * 115}%)` : '';
-  });
-  const titleAt = FLIGHT * TITLE_AT, catAt = titleAt + titleWords.length * SNAP_STEP, rowsAt = FLIGHT * PANEL_AT;
-  const end = Math.max(FLIGHT, catAt + catWords.length * SNAP_STEP + SNAP_DUR, rowsAt + rows.length * ROW_STEP + ROW_DUR);
-
-  let start = 0, landed = false;
-  function frame(now) {
-    start ||= now;
-    const ms = now - start;
-    if (!landed) {
-      const to = plate.getBoundingClientRect(), e = easeInOutQuart(span(ms, 0, FLIGHT));
-      Object.assign(flyer.style, {
-        left: lerp(0, to.left, e) + 'px', top: lerp(0, to.top, e) + 'px',
-        width: lerp(root.clientWidth, to.width, e) + 'px', height: lerp(root.clientHeight, to.height, e) + 'px',
-      });
-      if (ms >= FLIGHT) {
-        go();
-        move(plate, film);   // in one step, so it keeps playing
-        root.classList.remove('flight');
-        landed = true;
-      }
-    }
-    snapIn(titleWords, ms, titleAt);
-    snapIn(catWords, ms, catAt);
-    rows.forEach((row, i) => {
-      const e = easeOut(span(ms, rowsAt + i * ROW_STEP, rowsAt + i * ROW_STEP + ROW_DUR));
-      row.style.opacity = e < 1 ? e : '';
-      row.style.transform = e < 1 ? `translateY(${(1 - e) * ROW_RISE}px)` : '';
-    });
-    if (ms < end) requestAnimationFrame(frame);
-  }
-  frame(performance.now());
-})();
-</script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-(() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const span = (v, a, b) => Math.min(Math.max((v - a) / (b - a), 0), 1);
-  const ease = t => t * t * (3 - 2 * t);
-
-  // Page transition: a black cover fades over on the way out and off on the way in.
-  const cover = document.getElementById('cover'), page = document.getElementById('page');
-  const arriving = sessionStorage.getItem('transition') === '1';
-  sessionStorage.removeItem('transition');
-  if (arriving && !still) {
-    cover.classList.add('on');
-    requestAnimationFrame(() => requestAnimationFrame(() => { cover.classList.remove('on'); page.classList.add('in'); }));
-  } else {
-    page.classList.add('in');
-  }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || still) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || a.origin !== location.origin) return;
-    if (a.pathname === location.pathname) return;
-    e.preventDefault();
-    sessionStorage.setItem('transition', '1');
-    cover.classList.add('on');
-    setTimeout(() => { location.href = a.href; }, 600);
-  });
-  addEventListener('pageshow', e => { if (e.persisted) { cover.classList.remove('on'); page.classList.add('in'); } });
-
-  // The name is sized as on the homepage: its capitals run from the menu labels' cap line down to
-  // the menu rule, and it shifts so they line up. Phones hide the menu and keep the CSS size.
-  const top = document.querySelector('.top'), nameEl = top.querySelector('.name'), nameB = nameEl.querySelector('b');
-  const measure = document.createElement('canvas').getContext('2d');
-  function capMetrics(el, size) {
-    const cs = getComputedStyle(el);
-    measure.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-    const m = measure.measureText('H');
-    return { ascent: m.fontBoundingBoxAscent, cap: m.actualBoundingBoxAscent };
-  }
-  function capTop(textNode, el) {
-    const range = document.createRange();
-    range.selectNodeContents(textNode);
-    const { ascent, cap } = capMetrics(el, parseFloat(getComputedStyle(el).fontSize));
-    return range.getBoundingClientRect().top + ascent - cap;
-  }
-  function fitName() {
-    const label = top.querySelector('.item');
-    nameEl.style.fontSize = ''; nameEl.style.top = '0px';   // measured unshifted
-    if (!label.offsetParent) return;
-    const labelText = [...label.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-    const rule = label.getBoundingClientRect().bottom - 1;      // top of the 1px rule
-    const capStart = capTop(labelText, label);
-    nameEl.style.fontSize = (rule - capStart) / (capMetrics(nameB, 100).cap / 100) + 'px';
-    nameEl.style.position = 'relative';
-    nameEl.style.top = capStart - capTop(nameB.firstChild, nameB) + 'px';
-  }
-  addEventListener('resize', fitName);
-  document.fonts.ready.then(fitName);
-
-  // The hero title's grain bleed spreads BLEED_SPREAD of its font size, as on the homepage.
-  const BLEED_SPREAD = 0.04;
-  const heroTitle = document.querySelector('.hero .title'), bleedSpread = document.querySelector('#bleed feGaussianBlur');
-  const sizeBleed = () => bleedSpread.setAttribute('stdDeviation', (parseFloat(getComputedStyle(heroTitle).fontSize) * BLEED_SPREAD).toFixed(2));
-  addEventListener('resize', sizeBleed);
-  sizeBleed();
-
-  // The hero's two blocks rise in on load (arriving from a card, the arrival builds them in instead).
-  if (!window.flight) document.querySelectorAll('[data-load]').forEach((el, i) => {
-    el.style.transition = 'none';
-    el.style.opacity = '0'; el.style.transform = 'translateY(0.75em)';
-    setTimeout(() => {
-      el.style.transition = still ? 'none' : 'opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1)';
-      el.style.opacity = ''; el.style.transform = '';
-    }, 200 + i * 180);
-  });
-
-  // The accordion: one open at a time; the whole panel can close.
-  document.getElementById('panel').addEventListener('click', e => {
-    const q = e.target.closest('.acc-q');
-    if (!q) return;
-    const acc = q.parentElement, open = acc.dataset.open === 'true';
-    if (!open) document.querySelectorAll('#panel .acc[data-open="true"]').forEach(o => { o.dataset.open = 'false'; o.querySelector('.acc-q').setAttribute('aria-expanded', 'false'); });
-    acc.dataset.open = open ? 'false' : 'true';
-    q.setAttribute('aria-expanded', !open);
-  });
-
-  // Inversion: the page is dark while a dark section crosses the middle of the window.
-  const sections = [...document.querySelectorAll('.section')];
-  function invert() {
-    const mid = innerHeight * 0.5;
-    const s = sections.find(el => { const r = el.getBoundingClientRect(); return r.height > 10 && r.top <= mid && r.bottom >= mid; });
-    document.documentElement.classList.toggle('dt', !s || s.hasAttribute('data-dark'));
-  }
-
-  // The "let's build" rules draw in once they are 15% into view; videos only play on screen.
-  const rows = [...document.querySelectorAll('.row')];
-  new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.style.setProperty('--in', 1); }), { rootMargin: '-15% 0px' }).observe(rows[0].parentElement);
-  rows.forEach(r => r.style.setProperty('--in', 0));
-  const watch = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) target.pause();
-    else if (!('hold' in target.dataset)) target.play().catch(() => {});   // a card's film plays on once shown
-  }), { threshold: 0.2 });
-  document.querySelectorAll('video').forEach(v => watch.observe(v));
-
-  // A bracketed label that trails the pointer over a card.
-  document.querySelectorAll('.card-media').forEach(area => {
-    const tag = area.querySelector('.cursor-tag');
-    let cx = 0, cy = 0, tx = 0, ty = 0, over = false, raf = 0;
-    const tick = () => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; tag.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`; if (over) raf = requestAnimationFrame(tick); };
-    area.addEventListener('pointermove', e => { const r = area.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (!over) { cx = tx; cy = ty; over = true; tick(); } });
-    area.addEventListener('pointerleave', () => { over = false; cancelAnimationFrame(raf); });
-  });
-
-  // Time zones, yours and mine, every second.
-  const you = document.getElementById('tz-you'), me = document.getElementById('tz-me');
-  const yourZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const fmt = tz => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: tz });
-  const yourCode = (yourZone.split('/')[1] || yourZone).replace(/_/g, ' ');
-  const clock = () => { const d = new Date(); you.textContent = `Your time (${yourCode}) ${fmt(yourZone).format(d)}`; me.textContent = `My time (Bengaluru) ${fmt('Asia/Kolkata').format(d)}`; };
-  clock(); setInterval(clock, 1000);
-
-  // The finish's grain, as on lightweight.info: a 128 px tile of random grey at 12/255 (10 on
-  // phones), re-rolled every 8 frames and repeated over a window-sized canvas in CSS pixels. It is
-  // only drawn while the page is dark, and holds still for reduced motion.
-  const grain = document.querySelector('.finish canvas'), grainCtx = grain.getContext('2d');
-  const tile = document.createElement('canvas');
-  tile.width = tile.height = 128;
-  const tileCtx = tile.getContext('2d'), noise = tileCtx.createImageData(128, 128);
-  let grainAge = 0, grainDrawn = false;
-  function sizeGrain() { grain.width = innerWidth; grain.height = innerHeight; grainDrawn = false; }
-  function tickGrain() {
-    if (!document.documentElement.classList.contains('dt')) return;
-    if (grainDrawn && (still || ++grainAge % 8)) return;
-    const alpha = innerWidth <= 767 ? 10 : 12;
-    for (let i = 0; i < noise.data.length; i += 4) {
-      noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = 255 * Math.random();
-      noise.data[i + 3] = alpha;
-    }
-    tileCtx.putImageData(noise, 0, 0);
-    grainCtx.clearRect(0, 0, grain.width, grain.height);
-    grainCtx.fillStyle = grainCtx.createPattern(tile, 'repeat');
-    grainCtx.fillRect(0, 0, grain.width, grain.height);
-    grainDrawn = true;
-  }
-  sizeGrain();
-  addEventListener('resize', sizeGrain);
-
-  const lenis = window.Lenis && !still ? new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true }) : null;
-  let lastY = -1, lastH = -1;
-  function frame(now) {
-    if (lenis) lenis.raf(now);
-    if (scrollY !== lastY || innerHeight !== lastH) { lastY = scrollY; lastH = innerHeight; invert(); }
-    tickGrain();
-    requestAnimationFrame(frame);
-  }
-  invert();
-  addEventListener('resize', () => { lastY = -1; });
-  requestAnimationFrame(frame);
-})();
-</script>
+<div class="pointer" aria-hidden="true">Open project</div>
+<script src="/folio.js?v=3"></script>
 </body>
 </html>
