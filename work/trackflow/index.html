@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#f4f4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/folio.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/folio.css?v=9">
 </head>
 <body class="case">
 <!-- Built by draft-folio/build.py --live from the live case study's copy; edit there, not here. -->
@@ -25,64 +25,65 @@
 <nav aria-label="Sections">
   <ul class="index rise">
     <li><a href="#overview" aria-current="true">Overview</a></li>
-    <li><a href="#problem">Problem</a></li>
-    <li><a href="#decision">Decision</a></li>
-    <li><a href="#shipped">What shipped</a></li>
+    <li><a href="#builder">Builder</a></li>
+    <li><a href="#canvas">Canvas</a></li>
+    <li><a href="#workspace">Workspace</a></li>
+    <li><a href="#website">Website</a></li>
     <li><a href="#outcome">Outcome</a></li>
   </ul>
 </nav>
 
 <main class="page">
   <div class="hero-media rise">
-    <video data-src="/work/trackflow/media/trackflow-card.mp4" poster="/work/trackflow/media/trackflow-card.jpg" muted loop playsinline preload="none" aria-label="TrackFlow’s brand and app"></video>
+    <video data-src="/work/trackflow/media/app/overview-build.mp4" poster="/work/trackflow/media/app/overview-build.webp" muted loop playsinline preload="none" aria-label="The TrackFlow workspace overview assembling at an isometric tilt: blue construction guides draw each panel, then the heading, the numbers and the chart fill in"></video>
   </div>
 
   <div class="measure">
-    <h1 class="title rise">A brand, site and app that make inbound as personal as outbound.</h1>
+    <h1 class="title rise">A brand, website and product for TrackFlow.</h1>
     <dl class="facts rise">
       <div><dt>Client</dt><dd><span>TrackFlow</span><span>Website personalisation</span></dd></div>
-      <div><dt>Launched</dt><dd><span>July 2025</span></dd></div>
       <div><dt>Scope</dt><dd><span>Brand</span><span>Website</span><span>Product</span></dd></div>
     </dl>
 
     <section class="section" id="overview">
-      <h2><span class="lbl">Overview:</span> Every visitor saw the same page.</h2>
-      <p>TrackFlow rewrites a website for each visitor, by where they came from and what they do, from one script in the page’s head. Sales already tailors every email. The website did not.</p>
-      <div class="trio"><p><b>Brand</b><span>Pixel brand and icons</span></p><p><b>Website</b><span>Marketing site with a live demo</span></p><p><b>App</b><span>Playbook app, script and analytics</span></p></div>
+      <h2><span class="lbl">Overview:</span> How do you make a website as personal as a sales call?</h2>
+      <p>TrackFlow rewrites a website for each visitor, by where they came from and what they do. I designed the brand, the website and the app, and wrote the code.</p>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/mark.webp" alt="The TrackFlow lockup in white on the brand red: a pixel compass beside TRACK and FLOW stacked in pixel letters" loading="lazy" decoding="async"></div>
     </section>
 
-    <section class="section" id="problem">
-      <h2><span class="lbl">Problem:</span> A page that changes, sold from a page that stays still.</h2>
-      <p>Buyers run marketing, not code, so rules had to read as cause and effect, and changes had to land before the original copy showed.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/outbound.webp" alt="The website’s first section: outbound is personal, inbound should be too, beside four cards for triggers, traffic sources, operations and integrations" loading="lazy" decoding="async"></div>
+    <section class="section" id="builder">
+      <h2><span class="lbl">Builder:</span> A workflow starts as a sentence, not a blank canvas.</h2>
+      <p>Describe the visitor and the change. TrackFlow drafts the steps.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/brief.webp" alt="The redesigned Workflow builder at its Brief step: a written brief asking for a new headline for visitors from Google Ads, a red Draft workflow button, and three starter briefs below" loading="lazy" decoding="async"></div>
+      <h3>Two test visits must pass before the canvas opens.</h3>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/review.webp" alt="The Review step: the proposed workflow, UTM Parameters then Replace Text, beside a preview of the changed page and two visitor checks, target and control, both passed" loading="lazy" decoding="async"></div>
     </section>
 
-    <section class="section" id="decision">
-      <h2><span class="lbl">Decision:</span> Show the idea before explaining it.</h2>
-      <p>The hero is a working demo: a made-up SaaS page rewrites its headline and button as the visitor’s source changes, from direct to Y Combinator, G2 or GitHub.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/hero.webp" alt="The website’s hero line on warm paper: make each site visit as personal as a sales call, with a sales call in red" loading="lazy" decoding="async"></div>
-      <div class="plate scroll-rise"><video data-src="/work/trackflow/media/boards/demo.mp4" poster="/work/trackflow/media/boards/demo.webp" muted loop playsinline preload="none" aria-label="The hero demo: a made-up SaaS page rewrites its headline, line and button as the visitor’s source changes from direct to Y Combinator, G2 and GitHub"></video></div>
-      <h3>Drawn in pixels</h3>
-      <p>A compass mark and icons in one red on warm paper, every section framed in a hairline of the same red.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/icons.webp" alt="Nine pixel icons in TrackFlow red on a grid of red hairlines" loading="lazy" decoding="async"></div>
+    <section class="section" id="canvas">
+      <h2><span class="lbl">Canvas:</span> Follow one visitor through every step.</h2>
+      <p>A sample visitor’s path is numbered, with the reason for each step.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/test.webp" alt="The canvas with a sample customer’s path numbered one to four in red, beside the Test contact panel listing each step as matched, yes, applied and prepared, with two skipped steps" loading="lazy" decoding="async"></div>
     </section>
 
-    <section class="section" id="shipped">
-      <h2><span class="lbl">What shipped:</span> A playbook app where rules read as cause and effect.</h2>
-      <p>A playbook is a canvas: a trigger such as a campaign source or exit intent, wired to operations that replace text, swap an image or open an overlay.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/playbook.webp" alt="A playbook on the app’s dotted canvas: one UTM trigger wired to two replace text operations and a modify CSS operation" loading="lazy" decoding="async"></div>
-      <div class="pair scroll-rise"><div class="plate"><img src="/work/trackflow/media/boards/addnode.webp" alt="The app’s Add Node menu: search, category chips and the list of triggers" loading="lazy" decoding="async"></div><div class="plate"><img src="/work/trackflow/media/boards/template.webp" alt="The Exit Intent Lead Magnet template: an exit intent trigger wired to a display overlay action" loading="lazy" decoding="async"></div></div>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/templates.webp" alt="Three featured templates from the app: exit intent lead magnet, scroll engagement offer and timed engagement popup" loading="lazy" decoding="async"></div>
-      <h3>The original never flashes</h3>
-      <p>The script holds the page back for a moment. The app runs in black, white and grey, with colour kept to tell a trigger from an operation.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/integration.webp" alt="The app’s integration card: the head code that adds TrackFlow to any site, with the key left as a placeholder" loading="lazy" decoding="async"></div>
+    <section class="section" id="workspace">
+      <h2><span class="lbl">Workspace:</span> The red is the logo’s red, everywhere.</h2>
+      <p>It marks two things: where you are, and what to do next.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/overview.webp" alt="The redesigned workspace overview on TrackFlow red: the pixel wordmark above three nav links, four performance numbers, a bar chart of workflow activity, and the work queue beside the top workflows" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="section" id="website">
+      <h2><span class="lbl">Website:</span> The hero is the workspace itself.</h2>
+      <p>Pick a visitor and a sample page changes, with the test run that changed it beside it.</p>
+      <div class="plate scroll-rise"><video data-src="/work/trackflow/media/website/hero.mp4" poster="/work/trackflow/media/website/hero.webp" muted loop playsinline preload="none" aria-label="The new site’s hero: the TrackFlow workspace with a sample print studio’s page, its headline switching between Studies in form and Prints worth a closer look, then an exit pop-up and a corner offer, each with its test run beside it"></video></div>
+      <h3>Every picture is the app, redrawn at the size it is shown.</h3>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/website/stages.webp" alt="Two product pictures from the new site, each on a cool photographed ground: the sample print studio’s page with Personalized on, headed Prints worth a closer look, and the test run behind it, UTM Parameters to Audience is Customer to Replace Text, marked Test run passed" loading="lazy" decoding="async"></div>
+      <h3>On a phone, redrawn for the column.</h3>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/website/phones.webp" alt="Three pages of the new site in Safari on an iPhone: the hero, the first step with its brief, and the Inbound demo routing journey with its map stacked into one column" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="section" id="outcome">
       <h2><span class="lbl">Outcome:</span> Its own site runs on it.</h2>
-      <p>TrackFlow went live in July 2025.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/visitors.webp" alt="The website’s visitor table: three visitors, each with an intent level and a one line summary of their journey" loading="lazy" decoding="async"></div>
+      <p>TrackFlow went live, and its own website runs on it. The redesigned app and the new website are working builds on sample data.</p>
     </section>
   </div>
 

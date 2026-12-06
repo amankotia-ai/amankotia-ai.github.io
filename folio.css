@@ -1,6 +1,8 @@
 /* Folio draft (30 Nov 2026): a homepage and a case study in the manner of rachelchen.tech, set with
    our own copy, films and fonts. Grain-paper ground, a small name at the top left, a side index that
-   follows the page, serif headings (Instrument Serif, already used on the site) over 15px Geist. */
+   follows the page, serif headings (Instrument Serif, already used on the site) over 15px Geist.
+   Case studies are set differently since 6 Dec 2026 (his ask: "can we use Geist and Inter(body) on the
+   case study page"): Geist for the headings, Inter for the text. The homepage keeps the serif. */
 
 :root {
   --ink: #2c3743;
@@ -15,6 +17,7 @@
 
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* case study headings */
 
   /* One centred column for the films and one narrower for reading, as on the reference (922 / 688 at
      1440). The index needs 232px on the left, so the column gives way before it collides. */
@@ -32,6 +35,8 @@ body {
   font: 400 15px/1.5 var(--sans); letter-spacing: 0.002em;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
+/* A case study reads in Inter, which wants a touch less space between letters than Geist at this size. */
+body.case { --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.008em; }
 a { color: inherit; text-decoration: none; }
 img, video { display: block; max-width: 100%; }
 p { margin: 0; }
@@ -157,7 +162,9 @@ body::after {
 /* ---- Case study ---- */
 .hero-media { position: relative; aspect-ratio: 16 / 9; background: var(--plate); overflow: hidden; }
 .hero-media video, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.title { margin-top: 40px; font: 400 42px/1.08 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+/* Geist is wider and plainer than the serif these sizes were first set for, so the headings run a step
+   smaller, at medium weight, with the tight spacing the face is drawn for at display sizes. */
+.title { margin-top: 40px; font: 500 38px/1.1 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
 .facts {
   display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; margin: 32px 0 0; padding: 0;
 }
@@ -168,20 +175,29 @@ body::after {
 .section { margin-top: 128px; padding-top: 22px; border-top: 1px solid var(--ink-10); scroll-margin-top: 80px; }
 .section-label { color: var(--ink-62); }
 .section h2 .lbl { color: var(--ink-45); }
-.section h2 { margin-top: 18px; font: 400 32px/1.12 var(--serif); letter-spacing: -0.008em; text-wrap: balance; }
-.section h3 { margin-top: 48px; font: 400 22px/1.25 var(--serif); }
+.section h2 { margin-top: 18px; font: 500 27px/1.18 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.section h3 { margin-top: 48px; font: 500 19px/1.3 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
 .section h2 + p, .section h3 + p { margin-top: 14px; }
 .section p { color: var(--ink-62); text-wrap: pretty; }
 .section p + p { margin-top: 12px; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin-top: 30px; }
-.section .trio p { margin-top: 0; }
-.trio b { display: block; font-weight: 400; color: var(--ink); }
-.trio span { display: block; margin-top: 4px; color: var(--ink-62); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 20px; margin-top: 30px; }
+.section .trio p, .section .duo p { margin-top: 0; }
+.trio b, .duo b { display: block; font-weight: 400; color: var(--ink); }
+.trio span, .duo span { display: block; margin-top: 4px; color: var(--ink-62); }
 
-/* Plates break out of the reading measure to the full column. */
+/* A longer case study (Unifize, 4 Dec 2026) walks through its decisions: further headings inside a
+   section, a small grey line over some of them, and the explorations with their verdicts. */
+.section h2.sub { margin-top: 72px; }
+.section .kicker { margin-top: 72px; color: var(--ink-62); }
+.section .kicker + h2.sub { margin-top: 10px; }
+.section .kicker + .duo, .section .kicker + .trio { margin-top: 14px; }
+
+/* Plates break out of the reading measure to the full column. A plate is 16:9 unless its picture gives it
+   a shape of its own (--ar): a row of product cards is a wide band, so the cards fill it. */
 .plate {
   position: relative; width: var(--col); margin: 40px 0 0 calc((var(--text) - var(--col)) / 2);
-  aspect-ratio: 16 / 9; background: var(--plate); overflow: hidden;
+  aspect-ratio: var(--ar, 16 / 9); background: var(--plate); overflow: hidden;
 }
 .plate img, .plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .plate + .plate { margin-top: 16px; }
@@ -190,6 +206,44 @@ body::after {
   width: var(--col); margin: 16px 0 0 calc((var(--text) - var(--col)) / 2);
 }
 .pair .plate { width: 100%; margin: 0; }
+
+/* Process pictures keep their own proportions and sit on a hairline, since many are white on white.
+   A grid is two across at the full column, each with its name and verdict; a figure is one picture at
+   the reading measure, smaller than the finished plates on purpose. */
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; align-items: start;
+  width: var(--col); margin: 40px 0 0 calc((var(--text) - var(--col)) / 2);
+}
+.grid figure, .figure { margin: 0; }
+.grid img, .figure img { width: 100%; height: auto; box-shadow: 0 0 0 1px var(--ink-10); }
+.grid figcaption { margin-top: 10px; }
+.grid figcaption b { display: block; font-weight: 400; color: var(--ink); }
+.grid figcaption span { display: block; margin-top: 2px; max-width: 42ch; color: var(--ink-62); text-wrap: pretty; }
+.grid.tagged figcaption, .figure figcaption { margin: 0 0 8px; color: var(--ink-62); }
+.section .figure { margin-top: 40px; }
+.section .figure + .figure { margin-top: 24px; }
+
+/* Before and after, line by line: the old words small and grey, the new ones in the heading face. */
+.shift { margin-top: 56px; }
+.shift > div {
+  display: grid; grid-template-columns: 124px minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 24px;
+  align-items: baseline; padding: 15px 0 16px; border-top: 1px solid var(--ink-10);
+}
+.shift > div:last-child { border-bottom: 1px solid var(--ink-10); }
+.shift .shift-head { padding: 0 0 10px; border-top: 0; color: var(--ink-62); }
+.shift .pg { color: var(--ink-62); }
+.shift .old { color: var(--ink-45); text-wrap: pretty; }
+.shift .new { font: 500 17px/1.3 var(--display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
+.shift .new br + br { display: none; }
+.shift small { display: none; }
+
+.rules { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: rule; }
+.rules li {
+  counter-increment: rule; display: grid; grid-template-columns: 28px 1fr;
+  padding: 13px 0 14px; border-top: 1px solid var(--ink-10); color: var(--ink);
+}
+.rules li:last-child { border-bottom: 1px solid var(--ink-10); }
+.rules li::before { content: counter(rule); color: var(--ink-45); }
 
 .next { margin-top: 160px; padding-top: 22px; border-top: 1px solid var(--ink-10); }
 .next .section-label { margin-bottom: 22px; }
@@ -226,11 +280,18 @@ body::after {
   .headline { font-size: 44px; line-height: 1.04; }
   .lede { grid-template-columns: 1fr 1fr; margin-top: 32px; row-gap: 18px; column-gap: 16px; }
   .work { --drop: 0px; grid-template-columns: 1fr; margin-top: 64px; row-gap: 32px; }
-  .title { font-size: 34px; margin-top: 28px; }
+  .title { font-size: 30px; margin-top: 28px; }
   .facts { grid-template-columns: 1fr 1fr; row-gap: 18px; }
   .section { margin-top: 96px; }
-  .section h2 { font-size: 28px; }
-  .trio { grid-template-columns: 1fr; row-gap: 16px; }
-  .pair { grid-template-columns: 1fr; }
+  .section h2 { font-size: 24px; }
+  .trio, .duo { grid-template-columns: 1fr; row-gap: 16px; }
+  .pair, .grid { grid-template-columns: 1fr; }
+  /* a phone column gets a plate's compact design, in its own shape */
+  .plate { aspect-ratio: var(--ar-s, var(--ar, 16 / 9)); }
+  .section h2.sub, .section .kicker { margin-top: 56px; }
+  .shift > div { grid-template-columns: 1fr; row-gap: 8px; }
+  .shift .shift-head { display: none; }
+  .shift .pg { color: var(--ink); }
+  .shift small { display: block; margin-bottom: 2px; font: 400 13px/1.4 var(--sans); color: var(--ink-45); }
   .next-grid { grid-template-columns: 1fr; row-gap: 32px; }
 }
