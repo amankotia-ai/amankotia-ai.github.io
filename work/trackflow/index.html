@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Inter:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/folio.css?v=9">
+<link rel="stylesheet" href="/folio.css?v=10">
 </head>
 <body class="case">
 <!-- Built by draft-folio/build.py --live from the live case study's copy; edit there, not here. -->
@@ -25,8 +25,10 @@
 <nav aria-label="Sections">
   <ul class="index rise">
     <li><a href="#overview" aria-current="true">Overview</a></li>
-    <li><a href="#builder">Builder</a></li>
-    <li><a href="#canvas">Canvas</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#insight">Insight</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#process">Process</a></li>
     <li><a href="#workspace">Workspace</a></li>
     <li><a href="#website">Website</a></li>
     <li><a href="#outcome">Outcome</a></li>
@@ -39,51 +41,84 @@
   </div>
 
   <div class="measure">
-    <h1 class="title rise">A brand, website and product for TrackFlow.</h1>
+    <h1 class="title rise">A redesign of TrackFlow’s product and website.</h1>
     <dl class="facts rise">
       <div><dt>Client</dt><dd><span>TrackFlow</span><span>Website personalisation</span></dd></div>
+      <div><dt>Role</dt><dd><span>Design and development</span></dd></div>
       <div><dt>Scope</dt><dd><span>Brand</span><span>Website</span><span>Product</span></dd></div>
     </dl>
 
     <section class="section" id="overview">
-      <h2><span class="lbl">Overview:</span> How do you make a website as personal as a sales call?</h2>
-      <p>TrackFlow rewrites a website for each visitor, by where they came from and what they do. I designed the brand, the website and the app, and wrote the code.</p>
+      <h2><span class="lbl">Overview:</span> What if personalising a website took one sentence?</h2>
+      <p>TrackFlow lets a website change for each visitor. Someone clicking through from a Google ad sees a headline written for them, and a returning customer gets a different offer. The technology was clever. The hard part was getting a marketer to the moment where it paid off.</p>
+      <p>TrackFlow brought me in to rethink the product and its website. I led the design and development of both, from the first explorations to the finished screens.</p>
+      <div class="trio"><p><b>Rethink the builder</b><span>Make setting up a workflow feel like describing it.</span></p><p><b>Calm the workspace</b><span>One clear view of what’s running and what needs you.</span></p><p><b>Show it off</b><span>A website where the product does the talking.</span></p></div>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/boards/mark.webp" alt="The TrackFlow lockup in white on the brand red: a pixel compass beside TRACK and FLOW stacked in pixel letters" loading="lazy" decoding="async"></div>
     </section>
 
-    <section class="section" id="builder">
-      <h2><span class="lbl">Builder:</span> A workflow starts as a sentence, not a blank canvas.</h2>
-      <p>Describe the visitor and the change. TrackFlow drafts the steps.</p>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/brief.webp" alt="The redesigned Workflow builder at its Brief step: a written brief asking for a new headline for visitors from Google Ads, a red Draft workflow button, and three starter briefs below" loading="lazy" decoding="async"></div>
-      <h3>Two test visits must pass before the canvas opens.</h3>
-      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/review.webp" alt="The Review step: the proposed workflow, UTM Parameters then Replace Text, beside a preview of the changed page and two visitor checks, target and control, both passed" loading="lazy" decoding="async"></div>
+    <section class="section" id="problem">
+      <h2><span class="lbl">Problem:</span> Changing one headline meant speaking fluent CSS.</h2>
+      <p>To swap a headline for visitors from Google Ads, you opened a blank canvas, chose a trigger from fifteen options and an action from eleven more, wired the two together, then typed in the CSS selector of the thing you wanted to change.</p>
+      <div class="plate scroll-rise" style="--ar: 1500 / 1190"><img src="/work/trackflow/media/process/first.webp" alt="The first TrackFlow app’s UTM playbook: a UTM Parameters trigger wired to Replace Text, Modify CSS and Replace Text cards, each asking for a CSS selector such as a.button-58.nav.w-inline-block" width="1500" height="1190" loading="lazy" decoding="async"></div>
+      <p>That isn’t how a marketer thinks. They think: people from this ad should see this message. Closing that gap became the whole project.</p>
     </section>
 
-    <section class="section" id="canvas">
-      <h2><span class="lbl">Canvas:</span> Follow one visitor through every step.</h2>
-      <p>A sample visitor’s path is numbered, with the reason for each step.</p>
+    <section class="section" id="insight">
+      <h2><span class="lbl">Insight:</span> Every campaign idea already fits in one sentence.</h2>
+      <p>Ask a marketer what they want and you get one line back: for visitors from Google Ads, change the headline, and leave everyone else alone. That line already holds a whole workflow. Who it’s for, what changes, and who keeps the original.</p>
+      <figure class="idea scroll-rise" role="img" aria-label="A workflow brief, For visitors from Google Ads, change the homepage headline to Prints worth a closer look. Keep the original for direct traffic, with its three parts numbered and joined to the steps they become: a UTM Parameters trigger, a Replace Text step, and a control visit that keeps the original"><div class="idea-in"><div class="idea-brief"><span class="idea-k">Workflow brief</span><p>For visitors from <mark>Google <span class="nb">Ads<sup>1</sup></span></mark>, change the homepage headline to <mark>“Prints worth a closer <span class="nb">look.”<sup>2</sup></span></mark> <mark>Keep the original for direct <span class="nb">traffic.<sup>3</sup></span></mark></p></div><ol class="idea-parts"><li><span class="idea-k"><sup>1</sup>Who it’s for</span><b>UTM Parameters</b><span class="idea-v">Visitors arriving from Google Ads</span></li><li><span class="idea-k"><sup>2</sup>What changes</span><b>Replace Text</b><span class="idea-v">The headline reads “Prints worth a closer look.”</span></li><li><span class="idea-k"><sup>3</sup>Who keeps the original</span><b>A control visit</b><span class="idea-v">Direct traffic still sees the old headline</span></li></ol></div></figure>
+      <p>So the new builder starts there, with a sentence, and does the wiring itself.</p>
+    </section>
+
+    <section class="section" id="solution">
+      <h2><span class="lbl">Solution:</span> A builder that starts with a sentence.</h2>
+      <h3>Write what you want.</h3>
+      <p>Describe the visitor and the change in plain words, and TrackFlow drafts the workflow for you. Stuck for an idea? Starter briefs sit right underneath.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/brief.webp" alt="The redesigned Workflow builder at its Brief step: a written brief asking for a new headline for visitors from Google Ads, a red Draft workflow button, and three starter briefs below" loading="lazy" decoding="async"></div>
+      <h3>See it work before it goes live.</h3>
+      <p>Review shows the changed page for two sample visitors, one who should see the new headline and one who shouldn’t. If something’s missing, like a heading for a pop-up, it says exactly what, in plain English.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/review.webp" alt="The Review step: the proposed workflow, UTM Parameters then Replace Text, beside a preview of the changed page and two visitor checks, target and control, both passed" loading="lazy" decoding="async"></div>
+      <h3>Follow any visitor, step by step.</h3>
+      <p>Pick a sample visitor and their path lights up across the canvas, with a short note at every step saying why it matched or why it was skipped. Change something, run it again, and see what moved.</p>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/app/test.webp" alt="The canvas with a sample customer’s path numbered one to four in red, beside the Test contact panel listing each step as matched, yes, applied and prepared, with two skipped steps" loading="lazy" decoding="async"></div>
+      <h3>Bring your other tools along.</h3>
+      <p>Analytics, the CRM and Slack sit on the canvas as steps like any other, so you can see what sets each one off and exactly what it’s sent.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/integration.webp" alt="An integration step on the canvas: a UTM Parameters trigger leading to a Google Analytics 4 Record event step, beside the sample payload it sends, with HubSpot and Slack steps below" loading="lazy" decoding="async"></div>
+      <h3>Or start from a template.</h3>
+      <p>Seven ready-made journeys, from routing demo requests to rescuing a missed meeting, each one previewed before you open it.</p>
+      <div class="plate scroll-rise"><img src="/work/trackflow/media/app/templates.webp" alt="Templates as a list of seven journeys with Inbound demo routing open on the right: a Demo requested trigger branching by account tier to Salesforce and Slack, or to SendGrid" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="section" id="process">
+      <h2><span class="lbl">Process:</span> The first versions were prettier, not easier.</h2>
+      <p>I didn’t get to the sentence straight away. The early rounds kept the original canvas and tried to fix it with polish. They looked better and were just as hard to use, which turned out to be the most useful thing they showed me.</p>
+      <ol class="steps"><li class="step scroll-rise"><div class="step-copy"><span class="step-n">01</span><h3>Tidy it up.</h3><p>Same canvas, same menus, cleaner type and spacing. Nicer to look at, and still a puzzle.</p></div><figure class="step-pic"><img src="/work/trackflow/media/process/steps/step-1.webp" alt="The first rebuilt builder: a UTM Parameters trigger wired to a Replace Text action on a plain canvas, with a Step settings panel of dropdowns on the right" width="1220" height="762" loading="lazy" decoding="async"></figure></li><li class="step scroll-rise"><div class="step-copy"><span class="step-n">02</span><h3>Turn up the brand.</h3><p>Warm gradients and red on every step. It finally looked like TrackFlow, and the canvas was now louder than the work on it.</p></div><figure class="step-pic"><img src="/work/trackflow/media/process/steps/step-2.webp" alt="The second pass: the same two steps in red outlines on a warm peach gradient canvas" width="1220" height="762" loading="lazy" decoding="async"></figure></li><li class="step scroll-rise"><div class="step-copy"><span class="step-n">03</span><h3>Start from a brief.</h3><p>What if a workflow began as a sentence? This is the round where it clicked, and everything else in the product grew out of it.</p></div><figure class="step-pic"><img src="/work/trackflow/media/process/steps/step-3.webp" alt="The turning point: a page headed Start with a brief, with a Workflow brief field, a red Draft workflow button, starter briefs, and an example outline of the steps a brief becomes" width="1220" height="762" loading="lazy" decoding="async"></figure></li></ol>
     </section>
 
     <section class="section" id="workspace">
-      <h2><span class="lbl">Workspace:</span> The red is the logo’s red, everywhere.</h2>
-      <p>It marks two things: where you are, and what to do next.</p>
+      <h2><span class="lbl">Workspace:</span> Quiet by default, red when it matters.</h2>
+      <p>The overview went through the same rounds. The first was tidy and could have belonged to anyone. The next put TrackFlow red on every bar and button, so nothing stood out. The final one keeps the page calm and saves the red for things that need you.</p>
+      <div class="grid scroll-rise"><figure><img src="/work/trackflow/media/process/iter-1.webp" alt="The first redesigned overview: a grey sidebar, four numbers in boxes, a blue line chart and a table, in a generic black and grey" width="1440" height="810" loading="lazy" decoding="async"><figcaption><b>First pass</b><span>Tidy, and could have been anyone’s.</span></figcaption></figure><figure><img src="/work/trackflow/media/process/iter-2.webp" alt="The second pass: the pixel logo in a top bar, a red New workflow button and a bar chart with every bar in red" width="1440" height="810" loading="lazy" decoding="async"><figcaption><b>Brand everywhere</b><span>Red on every bar, so nothing stood out.</span></figcaption></figure><figure><img src="/work/trackflow/media/process/iter-3.webp" alt="A later pass: the overview opens on a review queue, one draft that failed its visitor check and one ready to accept, above the performance numbers" width="1440" height="810" loading="lazy" decoding="async"><figcaption><b>Work first</b><span>What needs a look comes before the numbers.</span></figcaption></figure><figure><img src="/work/trackflow/media/process/iter-4.webp" alt="The final overview: the logo over three nav links in a slim column, and one white sheet holding the performance numbers and a bar chart of workflow activity" width="1440" height="810" loading="lazy" decoding="async"><figcaption><b>Final</b><span>Three places to go, on one calm sheet.</span></figcaption></figure></div>
+      <p>Along the way the sidebar went from nine sections to three, the red was matched to the logo, and the borders and shadows went, with panels grouped by tone instead.</p>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/app/overview.webp" alt="The redesigned workspace overview on TrackFlow red: the pixel wordmark above three nav links, four performance numbers, a bar chart of workflow activity, and the work queue beside the top workflows" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="section" id="website">
-      <h2><span class="lbl">Website:</span> The hero is the workspace itself.</h2>
-      <p>Pick a visitor and a sample page changes, with the test run that changed it beside it.</p>
+      <h2><span class="lbl">Website:</span> Let the product do the talking.</h2>
+      <p>A product that changes web pages is hard to sell with a page that sits still. So the homepage puts the product right under the headline, mid-task, before anyone has scrolled.</p>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1620"><img src="/work/trackflow/media/website/desktop.webp" alt="The new TrackFlow homepage in a Safari window at desktop size: the headline A more personal website for every visitor, Write a workflow brief and Try an example buttons, a card for 17 starter briefs, and below them the demo workspace showing a sample print studio’s page with its test run beside it" width="2400" height="1620" loading="lazy" decoding="async"></div>
+      <h3>Pick a visitor, watch the page change.</h3>
       <div class="plate scroll-rise"><video data-src="/work/trackflow/media/website/hero.mp4" poster="/work/trackflow/media/website/hero.webp" muted loop playsinline preload="none" aria-label="The new site’s hero: the TrackFlow workspace with a sample print studio’s page, its headline switching between Studies in form and Prints worth a closer look, then an exit pop-up and a corner offer, each with its test run beside it"></video></div>
-      <h3>Every picture is the app, redrawn at the size it is shown.</h3>
+      <h3>Cool light, so the red stands out.</h3>
+      <p>Early sections sat on warm, patterned backgrounds that fought with the interface. I swapped them for photographs of cool daylight, so the product’s red is the brightest thing on the page.</p>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/website/stages.webp" alt="Two product pictures from the new site, each on a cool photographed ground: the sample print studio’s page with Personalized on, headed Prints worth a closer look, and the test run behind it, UTM Parameters to Audience is Customer to Replace Text, marked Test run passed" loading="lazy" decoding="async"></div>
-      <h3>On a phone, redrawn for the column.</h3>
+      <h3>Just as clear on a phone.</h3>
       <div class="plate scroll-rise"><img src="/work/trackflow/media/website/phones.webp" alt="Three pages of the new site in Safari on an iPhone: the hero, the first step with its brief, and the Inbound demo routing journey with its map stacked into one column" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="section" id="outcome">
-      <h2><span class="lbl">Outcome:</span> Its own site runs on it.</h2>
-      <p>TrackFlow went live, and its own website runs on it. The redesigned app and the new website are working builds on sample data.</p>
+      <h2><span class="lbl">Outcome:</span> One story, from the homepage to the builder.</h2>
+      <p>TrackFlow’s product and website now say the same thing in the same voice: tell us what you want, see it working, and follow every visitor through it. Setting up a campaign takes a sentence instead of a tutorial.</p>
     </section>
   </div>
 
@@ -92,11 +127,11 @@
     <div class="next-grid">
       <a class="card scroll-rise" href="/work/freebyrd/">
         <div class="card-media"><video data-src="/work/freebyrd/media/freebyrd-folio-loop.mp4" poster="/work/freebyrd/media/freebyrd-folio-still.webp" muted loop playsinline preload="none" aria-label="A MacBook Pro on a lawn with daisies, Freebyrd open out of the notch with the next thing due: send Nina the revised launch plan"></video></div>
-        <p class="caption"><span class="name">Freebyrd</span><span class="sep">/</span><span class="meta">Product design, engineering and film</span></p>
+        <p class="caption"><span class="name">Freebyrd</span><span class="sep">/</span><span class="meta">Design, development and film</span></p>
       </a>
       <a class="card scroll-rise" href="/work/theatre-ai/">
         <div class="card-media"><video data-src="/work/theatre-ai/media/theatre-ai-soft-focus-wide.mp4" poster="/work/theatre-ai/media/theatre-ai-soft-focus-wide.webp" muted loop playsinline preload="none" aria-label="Theatre AI posters in soft focus"></video></div>
-        <p class="caption"><span class="name">Theatre AI</span><span class="sep">/</span><span class="meta">Scope, website and app</span></p>
+        <p class="caption"><span class="name">Theatre AI</span><span class="sep">/</span><span class="meta">Website and product</span></p>
       </a>
     </div>
   </section>

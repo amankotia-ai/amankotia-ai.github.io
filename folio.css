@@ -245,6 +245,71 @@ body::after {
 .rules li:last-child { border-bottom: 1px solid var(--ink-10); }
 .rules li::before { content: counter(rule); color: var(--ink-45); }
 
+/* A design idea drawn live (TrackFlow, 10 Dec 2026), in the product's own look: the brief on a white sheet over
+   the app's grey, its parts numbered in the brand red, and the step each becomes, joined like the canvas joins
+   steps. On a narrow column the steps stack and the joins drop away. */
+.idea {
+  --red: #f73029; --g: 16px;
+  width: var(--col); margin: 40px 0 0 calc((var(--text) - var(--col)) / 2);
+  background: #f4f4f3; container-type: inline-size;
+}
+.idea-in { padding: clamp(28px, 6cqi, 64px) clamp(20px, 6cqi, 64px); }
+.idea-k { display: block; font: 400 13px/1.3 var(--sans); color: rgb(23 23 23 / 0.56); }
+.idea sup {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 3px; border-radius: 50%;
+  background: var(--red); color: #fff; font: 500 10.5px/1 var(--sans); letter-spacing: 0; vertical-align: 0.55em;
+}
+.idea-brief {
+  position: relative; padding: 22px 26px 26px; background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.02);
+}
+.section .idea-brief p {
+  margin-top: 12px; max-width: 38ch; font: 500 clamp(20px, 3.1cqi, 27px)/1.34 var(--display);
+  letter-spacing: -0.028em; color: #171717; text-wrap: pretty;
+}
+.idea mark { background: color-mix(in srgb, var(--red) 8%, white); color: inherit; padding: 0 2px; border-radius: 3px; }
+.idea mark sup { margin-left: 4px; }
+.idea .nb { white-space: nowrap; }
+.section .idea + p { margin-top: 36px; }
+.idea-parts {
+  position: relative; list-style: none; margin: 0; padding: 44px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g);
+}
+/* the joins: down from the sheet, across, and down into each step */
+.idea-parts::before, .idea-parts::after, .idea-parts li::before { content: ""; position: absolute; background: #cfcfcc; }
+.idea-parts::after { left: 50%; top: 0; width: 1px; height: 22px; }
+.idea-parts::before { top: 22px; height: 1px; left: calc((100% - 2 * var(--g)) / 6); right: calc((100% - 2 * var(--g)) / 6); }
+.idea-parts li::before { left: 50%; top: -22px; width: 1px; height: 22px; }
+.idea-parts li {
+  position: relative; padding: 14px 16px 16px; background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.02);
+}
+.idea-parts li .idea-k sup { margin: 0 6px 0 0; vertical-align: 0.1em; }
+.idea-parts b { display: block; margin-top: 8px; font: 500 16px/1.3 var(--display); letter-spacing: -0.015em; color: #171717; }
+.idea-v { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: rgb(23 23 23 / 0.62); }
+@container (max-width: 600px) {
+  .idea-parts { grid-template-columns: 1fr; row-gap: 10px; padding-top: 12px; }
+  .idea-parts::before, .idea-parts::after, .idea-parts li::before { display: none; }
+}
+
+/* Passes in order (TrackFlow, 10 Dec 2026): what each tried and what it showed, beside its own screenshot, which
+   keeps its proportions on a hairline like the other process pictures. A narrow column stacks them. */
+.steps { list-style: none; padding: 0; width: var(--col); margin: 44px 0 0 calc((var(--text) - var(--col)) / 2); container-type: inline-size; }
+.step {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); column-gap: 32px; align-items: start;
+  padding: 24px 0 36px; border-top: 1px solid var(--ink-10);
+}
+.step-n { display: block; color: var(--ink-45); font-variant-numeric: tabular-nums; }
+.section .step h3 { margin-top: 8px; font-size: 18px; }
+.section .step h3 + p { margin-top: 8px; }
+.section .step-verdict { margin-top: 14px; }
+.step-verdict b { display: block; font-weight: 400; color: var(--ink); }
+.step-pic { margin: 4px 0 0; }
+.step-pic img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--ink-10); }
+@container (max-width: 700px) {
+  .step { grid-template-columns: 1fr; row-gap: 18px; padding-bottom: 32px; }
+}
+
 .next { margin-top: 160px; padding-top: 22px; border-top: 1px solid var(--ink-10); }
 .next .section-label { margin-bottom: 22px; }
 .next-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
