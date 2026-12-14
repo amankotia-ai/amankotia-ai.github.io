@@ -1,4 +1,4 @@
-# Publish only the page, its video, its media, the case studies, the contact page, the archive and the private pitch pages (for/); everything else here stays local.
+# Publish only the page, its video, its media, the case studies, the contact page and the private pitch pages (for/); everything else here stays local.
 *
 !.gitignore
 !.env.example
@@ -14,8 +14,6 @@
 !work/**
 !contact/
 !contact/**
-!archive/
-!archive/**
 .env
 !api/
 !api/**
