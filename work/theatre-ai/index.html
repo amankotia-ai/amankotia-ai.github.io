@@ -5,13 +5,13 @@
 <script src="/posthog-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Theatre AI | Abhishek Mankotia</title>
-<meta name="description" content="A website and a clickable product for Theatre AI, the rights and consent layer for performers in India, built around one idea: consent is the license.">
+<meta name="description" content="A website and a clickable product for Theatre AI, where performers, studios and agencies in India meet over one idea: consent is the license.">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="theme-color" content="#f4f4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500&family=Inter:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/folio.css?v=10">
+<link rel="stylesheet" href="/folio.css?v=11">
 </head>
 <body class="case">
 <!-- Built by draft-folio/build.py --live from the live case study's copy; edit there, not here. -->
@@ -26,11 +26,12 @@
   <ul class="index rise">
     <li><a href="#overview" aria-current="true">Overview</a></li>
     <li><a href="#problem">Problem</a></li>
-    <li><a href="#solution">Solution</a></li>
-    <li><a href="#consent">Consent</a></li>
+    <li><a href="#insight">Insight</a></li>
+    <li><a href="#actors">Actors</a></li>
+    <li><a href="#studios">Studios</a></li>
+    <li><a href="#agencies">Agencies</a></li>
+    <li><a href="#process">Process</a></li>
     <li><a href="#website">Website</a></li>
-    <li><a href="#interface">Interface</a></li>
-    <li><a href="#india">India</a></li>
     <li><a href="#outcome">Outcome</a></li>
   </ul>
 </nav>
@@ -49,73 +50,98 @@
     </dl>
 
     <section class="section" id="overview">
-      <h2><span class="lbl">Overview:</span> What do you build first when the list asks for everything?</h2>
-      <p>Theatre AI is building the rights and consent layer for India’s entertainment industry. Performers keep their voice, face and motion in a vault and decide every use. Studios license only what is cleared.</p>
-      <p>It had a pitch deck, a long wish list and no product. My job was to work out what came first, then design and develop it.</p>
-      <div class="trio"><p><b>Website</b><span>A first visit anyone can follow, ending in a demo booking.</span></p><p><b>App</b><span>One home each for actors, studios and agencies.</span></p><p><b>System</b><span>One quiet interface across both.</span></p></div>
-      <div class="plate scroll-rise"><video data-src="/work/theatre-ai/media/theatre-ai-card.mp4" poster="/work/theatre-ai/media/theatre-ai-card.jpg" muted loop playsinline preload="none" aria-label="Theatre AI’s film"></video></div>
-      <p class="kicker">My role</p>
-      <h2 class="sub">Design and development, from the website to the app.</h2>
-      <p>The website, and the app for actors, studios and agencies, from the first explorations to the finished screens.</p>
+      <h2><span class="lbl">Overview:</span> What if an actor could say yes or no to every use of their voice?</h2>
+      <p>Theatre AI is building the rights and consent layer for India’s film and TV industry. Three kinds of people meet in it: performers, who own a voice, a face and a way of moving; studios, who want to use them; and the agencies who look after the performers. A great idea, and a tricky one to design: consent has to be simple enough for an actor between shoots, clear enough for a producer, and solid enough for a studio’s lawyers.</p>
+      <p>Theatre AI brought me in to design and develop the website and the product. I led both, from the first explorations to the finished screens.</p>
+      <div class="trio"><p><b>For actors</b><span>Say yes once, in plain words, and see every use of it.</span></p><p><b>For studios</b><span>Know what’s cleared before you ask, and where every role stands.</span></p><p><b>For agencies</b><span>Answer for the performers who want you to, and only them.</span></p></div>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1500; --ar-s: 1074 / 1128"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/workspace-s.webp" width="1074" height="1128"><img src="/work/theatre-ai/media/app/workspace.webp" alt="The redesigned app’s workspace for an actor: a slim dock at the left, one black button to browse open casting calls, and casting calls, licensing and earnings listed as rows on hairlines, with Explore, network, communities, the marketplace and messages in a column beside them" width="2766" height="1500" loading="lazy" decoding="async"></picture></div>
     </section>
 
     <section class="section" id="problem">
-      <h2><span class="lbl">Problem:</span> The category did not exist yet.</h2>
-      <p>Voices and faces were being cloned without clear consent. Studios had no standard way to license AI use, and the contracts that did exist did not agree with each other.</p>
-      <h2 class="sub">The list asked for everything at once.</h2>
-      <p>Casting calls, biometric approvals, locked contracts and payments, with security as a given. Theatre AI needed to know what to build first, and a site a first-time visitor could follow.</p>
+      <h2><span class="lbl">Problem:</span> Once a recording left the room, the actor lost track of it.</h2>
+      <p>Voices and faces were already being cloned without clear consent. Actors couldn’t see where a recording went once it left the room. Studios had no standard way to ask for AI use, and the contracts that did exist rarely agreed with each other. Agencies sat in the middle, passing questions back and forth. Everyone was a little nervous, and nobody had one simple place to say yes or no.</p>
+      <p>The wish list asked for everything at once: sign-up for four kinds of user, a vault for voice and face, biometric checks, locked contracts, casting calls and payments. Even a single actor’s Licensing page had to carry requests waiting for an answer, agreements in force and every place their work had turned up.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1920; --ar-s: 1074 / 1437"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/licensing-s.webp" width="1074" height="1437"><img src="/work/theatre-ai/media/app/licensing.webp" alt="The actor’s Licensing page: two requests waiting for an answer, one active license and four recorded uses in one strip of numbers, then incoming requests and the actor’s licenses beside the recorded uses, one of them marked outside terms" width="2766" height="1920" loading="lazy" decoding="async"></picture></div>
+      <p>That’s a lot to keep an eye on between shoots. The real problem was never a missing feature. It was knowing where to look first, and spotting the one use that shouldn’t be there.</p>
     </section>
 
-    <section class="section" id="solution">
-      <h2><span class="lbl">Solution:</span> Nothing is used unless the actor allows it.</h2>
-      <p>The first version is about trust and clearance, and it makes every actor one promise.</p>
-      <p>Each part of the product is there to keep a version of it.</p>
-      <div class="shift scroll-rise" role="table" aria-label="The four parts of the product and the promise each one keeps"><div class="shift-head" role="row"><span role="columnheader">Part</span><span role="columnheader">What it does</span><span role="columnheader">What the actor can say</span></div><div role="row"><span class="pg" role="rowheader">Consent</span><span class="old" role="cell"><small>What it does</small>Uses, territories and AI training, set for each asset</span><span class="new" role="cell"><small>What the actor can say</small>Nothing can be used unless I allow it.</span></div><div role="row"><span class="pg" role="rowheader">Vault</span><span class="old" role="cell"><small>What it does</small>Voice, face and motion, kept in one place</span><span class="new" role="cell"><small>What the actor can say</small>My assets exist, but only within my rules.</span></div><div role="row"><span class="pg" role="rowheader">Ledger</span><span class="old" role="cell"><small>What it does</small>Every use, logged against the consent behind it</span><span class="new" role="cell"><small>What the actor can say</small>I can see everything that happens with my work.</span></div><div role="row"><span class="pg" role="rowheader">Cast ID</span><span class="old" role="cell"><small>What it does</small>A verified identity and profile</span><span class="new" role="cell"><small>What the actor can say</small>I am officially registered and protected on the platform.</span></div></div>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1806; --ar-s: 1074 / 1383"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-vault-s.webp" width="1074" height="1383"><img src="/work/theatre-ai/media/boards/app-vault.webp" alt="The actor’s vault in the app: a voice file shared by request and a head scan kept private, above a consent matrix where voice cloning is granted, a digital double is conditional and generative training is revoked" width="2766" height="1806" loading="lazy" decoding="async"></picture></div>
+    <section class="section" id="insight">
+      <h2><span class="lbl">Insight:</span> Consent is the license.</h2>
+      <p>The turning point was treating the actor’s answer as the rule itself, rather than a preference tucked away in settings. Say it once, in plain words, and the product can hold everyone to it.</p>
+      <figure class="idea scroll-rise" style="--red: #D61D1F" role="img" aria-label="A consent rule in the actor’s words, My voice can be used for film, games, dubbing and ads in India and APAC. AI can perform with it, but never learn from it, with its three parts numbered and joined to the settings they become: use cases TV/Film, Games, Dubbing and Ads; territories India and APAC; AI training, inference only"><div class="idea-in"><div class="idea-brief"><span class="idea-k">Consent rule</span><p>My voice can be used for <mark>film, games, dubbing and <span class="nb">ads<sup>1</sup></span></mark> in <mark>India and <span class="nb">APAC.<sup>2</sup></span></mark> AI can <mark>perform with it, but never learn from <span class="nb">it.<sup>3</sup></span></mark></p></div><ol class="idea-parts"><li><span class="idea-k"><sup>1</sup>What it’s for</span><b>Use cases</b><span class="idea-v">TV/Film · Games · Dubbing · Ads</span></li><li><span class="idea-k"><sup>2</sup>Where</span><b>Territories</b><span class="idea-v">India · APAC</span></li><li><span class="idea-k"><sup>3</sup>What AI may do</span><b>AI training</b><span class="idea-v">Inference only</span></li></ol></div></figure>
+      <p>That one answer does a different job for each side. The actor writes it. A studio’s request is checked against it before it goes out. An agency can act on it only where the actor has said it may. So the consent screen became the heart of the product, and all three sides read from it.</p>
     </section>
 
-    <section class="section" id="consent">
-      <h2><span class="lbl">Consent:</span> Consent is the license.</h2>
-      <p>A consent screen is usually a preference form. Here it is the policy itself: which uses, which territories, and whether AI may learn from the work or only perform with it.</p>
-      <p>Every license is drawn from it, every request is checked against it, and every use is logged against it.</p>
-      <h3>A request waits for the actor’s answer.</h3>
-      <p>Each one names the rights, the territory and the end date, and nothing is licensed until the actor approves.</p>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1527; --ar-s: 1074 / 894"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-requests-s.webp" width="1074" height="894"><img src="/work/theatre-ai/media/boards/app-requests.webp" alt="Incoming requests in the app: a brand asking for likeness in India and a studio asking for voice worldwide, each with its end date, awaiting review with Approve and Decline" width="2766" height="1527" loading="lazy" decoding="async"></picture></div>
-      <h3>Every use is checked against its license.</h3>
-      <p>The log holds each use against the license behind it. One outside the terms is marked, with a way to flag it.</p>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1950; --ar-s: 1074 / 1203"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-usage-s.webp" width="1074" height="1203"><img src="/work/theatre-ai/media/boards/app-usage.webp" alt="The usage log in the app: four recorded uses, each with its territory and license number, three compliant and one marked outside terms with a Flag issue button" width="2766" height="1950" loading="lazy" decoding="async"></picture></div>
+    <section class="section" id="actors">
+      <h2><span class="lbl">Actors:</span> For actors, a yes that stays theirs.</h2>
+      <p>An actor has one job here: say what they’re comfortable with, once. After that the product does the remembering, and every request, license and use comes back to them in the same plain terms.</p>
+      <h3>Set your terms once.</h3>
+      <p>The vault keeps each voice file and face scan. Beside them, the consent matrix says what each may be used for: granted, conditional or revoked.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1809; --ar-s: 1074 / 1383"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/vault-s.webp" width="1074" height="1383"><img src="/work/theatre-ai/media/app/vault.webp" alt="The actor’s private vault: a voice file shared by request and a head scan kept private, above a consent matrix where voice cloning is granted, a digital double is conditional, generative training is revoked and motion capture is granted, beside the CastID verification steps, all complete" width="2766" height="1809" loading="lazy" decoding="async"></picture></div>
+      <h3>Answer a request at a glance.</h3>
+      <p>Every request names the rights, the territory and the end date, and nothing is licensed until the actor taps Approve.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1368; --ar-s: 1074 / 894"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/requests-s.webp" width="1074" height="894"><img src="/work/theatre-ai/media/app/requests.webp" alt="Licensing on Incoming requests: a brand asking for likeness in India and a studio asking for voice in India and APAC, each with its end date, awaiting review beside Approve and Decline" width="2766" height="1368" loading="lazy" decoding="async"></picture></div>
+      <h3>See every use.</h3>
+      <p>Each recorded use sits next to the license behind it. Anything outside the terms is marked, with a button right there to flag it.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1668; --ar-s: 1074 / 1203"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/usage-s.webp" width="1074" height="1203"><img src="/work/theatre-ai/media/app/usage.webp" alt="Licensing on the Usage log: four recorded uses, each with its territory and license number, three compliant and one marked outside terms with a Flag issue button" width="2766" height="1668" loading="lazy" decoding="async"></picture></div>
+      <h3>Verified the way India verifies.</h3>
+      <p>Identity by Aadhaar, PAN or passport, professional proof by IMDb or a CINTAA card, and a voice sample read from a Hindi or English script, recorded right in the browser.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1635; --ar-s: 1074 / 2253"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/india-s.webp" width="1074" height="2253"><img src="/work/theatre-ai/media/app/india.webp" alt="Vault setup: verify your identity with an Aadhaar card, PAN card or passport and a professional proof, then record a voice sample from a Hindi script in the browser" width="2766" height="1635" loading="lazy" decoding="async"></picture></div>
+    </section>
+
+    <section class="section" id="studios">
+      <h2><span class="lbl">Studios:</span> For studios, no more asking blind.</h2>
+      <p>A studio’s question is always the same: can we use this person, for this project, here, for this long? The studio side answers it before anyone picks up the phone.</p>
+      <h3>Start the day on what’s open.</h3>
+      <p>A studio’s overview opens on its casting calls, the performers who’ve shown interest, and the license requests still waiting on an actor’s answer.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 2220; --ar-s: 1074 / 1374"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/studio-s.webp" width="1074" height="1374"><img src="/work/theatre-ai/media/app/studio.webp" alt="A studio’s Overview for Lantern Lane Pictures: two open casting calls, sixty expressions of interest and two pending license requests, then recent casting calls with their status beside recent applicants and the studio’s tools for projects, finding talent and licensing" width="2766" height="2220" loading="lazy" decoding="async"></picture></div>
+      <h3>See what’s cleared before you ask.</h3>
+      <p>Every performer shows what their consent already allows, voice available or likeness on request, so a studio knows where it stands before it sends anything.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1554; --ar-s: 1074 / 1185"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/explore-s.webp" width="1074" height="1185"><img src="/work/theatre-ai/media/app/explore.webp" alt="A studio’s Explore page: performers and agencies in a list, each performer with what their consent allows, such as Voice available, Likeness request only and Motion available, beside a bookmark and a Request access button, with filters for people and agencies at the right" width="2766" height="1554" loading="lazy" decoding="async"></picture></div>
+      <h3>Write a request that can’t overreach.</h3>
+      <p>The request form shows the performer’s consent right under their name. Each use and territory is a chip, and anything outside the consent is marked the moment it’s picked. A request that asks for more than the actor allows can’t be sent, so nobody has to say no.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 2190; --ar-s: 1074 / 2178"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/request-s.webp" width="1074" height="2178"><img src="/work/theatre-ai/media/app/request.webp" alt="A studio’s New license request open over its production page: Priya Sharma’s Neural Voice Pack with her consent above the choices, TV/Film, Games, Dubbing and Ads in India and APAC, inference only. TV/Film and Dubbing are picked, India is picked and Europe is marked in red as outside her consent, so Submit request is off beside the words Outside Priya’s consent" width="2766" height="2190" loading="lazy" decoding="async"></picture></div>
+      <h3>Every role, cleared or not.</h3>
+      <p>Each production lists its cast with the rights each role needs and where it stands: cleared, waiting for an answer, or outside consent. Whatever needs the studio comes first, so a producer can see in one look what’s holding things up.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 2211; --ar-s: 1074 / 1392"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/production-s.webp" width="1074" height="1392"><img src="/work/theatre-ai/media/app/production.webp" alt="The production page for Monsoon Kingdom, an animated feature: five roles cast, three cleared, one waiting for an answer and one outside consent, then the cast in rows, a request outside consent first with Revise request, one waiting for an answer with Send a reminder, and two cleared roles, voice and motion, each with View license" width="2766" height="2211" loading="lazy" decoding="async"></picture></div>
+    </section>
+
+    <section class="section" id="agencies">
+      <h2><span class="lbl">Agencies:</span> For agencies, a say only where it’s given.</h2>
+      <p>Many performers work through an agency. Some want it to handle requests for them, and some want every answer to stay their own. The product lets each performer decide, and the agency’s screens follow that choice.</p>
+      <h3>The whole roster, and what each performer allows.</h3>
+      <p>Every performer on the roster shows their open and active licenses, and one plain line: the agency can manage their requests, or the performer approves them personally.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1599; --ar-s: 1074 / 1440"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/roster-s.webp" width="1074" height="1440"><img src="/work/theatre-ai/media/app/roster.webp" alt="An agency’s Licensing page: counters for pending requests, active licenses and pending commission, then the roster in rows, each performer with their open and active licenses and a line saying Agency can manage requests or Performer approval required" width="2766" height="1599" loading="lazy" decoding="async"></picture></div>
+      <h3>Answer for the performers who ask you to.</h3>
+      <p>Open requests from across the roster sit on one page. Where a performer has given the agency the say, it can approve or decline right there. Where they haven’t, the only thing on offer is a reminder.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1662; --ar-s: 1074 / 1626"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/agency-s.webp" width="1074" height="1626"><img src="/work/theatre-ai/media/app/agency.webp" alt="An agency’s Requests for your roster page: four open requests, three the agency may answer and one with the performer, then a dubbing request for Priya Sharma with Decline and Approve for Priya, and a motion capture request for Rahul Kapoor marked With Rahul, with only a Remind Rahul button" width="2766" height="1662" loading="lazy" decoding="async"></picture></div>
+    </section>
+
+    <section class="section" id="process">
+      <h2><span class="lbl">Process:</span> Each round took a few more boxes away.</h2>
+      <p>Getting to a calm product took a few honest rounds. Every one of them looked better than the last, and every one showed me how much of the screen was still frames around frames.</p>
+      <ol class="steps"><li class="step scroll-rise"><div class="step-copy"><span class="step-n">01</span><h3>Give it a frame.</h3><p>A sidebar, a bigger heading and the counters pressed into one strip. The top got calmer, and underneath sat the same stack of boxes and green buttons.</p></div><figure class="step-pic"><img src="/work/theatre-ai/media/process/steps/step-1.webp" alt="The second version of Licensing: a sidebar, a large Licensing heading and the three counters in one strip, above the same boxed request cards with green Approve buttons" width="1600" height="1000" loading="lazy" decoding="async"></figure></li><li class="step scroll-rise"><div class="step-copy"><span class="step-n">02</span><h3>Put the requests first.</h3><p>The page now opened on what was waiting for an answer, with its terms in full, on warmer colours and softer corners. Clearer, though it was still a box with a box beside it.</p></div><figure class="step-pic"><img src="/work/theatre-ai/media/process/steps/step-2.webp" alt="The third version on warm cream: Requests to review leads the page, with Neon Nights open beside the list showing its rights, territory and end date, and the agreements in a table below" width="1600" height="1000" loading="lazy" decoding="async"></figure></li><li class="step scroll-rise"><div class="step-copy"><span class="step-n">03</span><h3>Take the boxes out.</h3><p>Requests became a plain list. One opens in place with its terms and the buttons to answer it, so the page reads from top to bottom.</p></div><figure class="step-pic"><img src="/work/theatre-ai/media/process/steps/step-3.webp" alt="The fourth version: Requests, Agreements and Usage log as tabs, with one request open in place showing its exclusivity, its terms and a red Review terms button, and the next request as a single row below" width="1600" height="1000" loading="lazy" decoding="async"></figure></li><li class="step scroll-rise"><div class="step-copy"><span class="step-n">04</span><h3>Start again from a blank page.</h3><p>Rather than keep sanding the old screens, I remade every component from scratch: one white page, a small dock to move around, rows on hairlines and one black button. Then each screen got a finer pass.</p></div><figure class="step-pic"><img src="/work/theatre-ai/media/process/steps/step-4.webp" alt="The final Licensing page: a small dock on the left, and on a white page two incoming requests as rows on hairlines, each with its rights, territory and end date and plain Approve and Decline buttons, beside one black Propose contract button" width="1600" height="1000" loading="lazy" decoding="async"></figure></li></ol>
+      <p>With the parts settled, the studio and agency screens came together quickly. They use the same rows, the same chips and the same one black button, so moving between the three sides never feels like a different product.</p>
     </section>
 
     <section class="section" id="website">
       <h2><span class="lbl">Website:</span> On the site, the product explains itself.</h2>
-      <p>No illustrations. Each feature shows one of its objects at work: a request screened against an actor’s terms, a payment traced to the actor’s net payout.</p>
+      <p>The website came first, with one job: help a first-time visitor understand a brand-new category, then book a demo. So there are no illustrations. Every feature shows one of the product’s own objects at work.</p>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1620"><img src="/work/theatre-ai/media/website/desktop.webp" alt="The Theatre AI homepage in a Safari window at desktop size: Protecting Performance in the Age of AI, three promises, a Get a demo button, and the card scanner checking a row of portrait cards below" width="2400" height="1620" loading="lazy" decoding="async"></div>
+      <h3>Watch a performer get checked.</h3>
+      <p>In the hero, portrait cards stream past a scanner line and turn into code as they cross it. Verification, shown rather than explained.</p>
       <div class="plate scroll-rise"><video data-src="/work/theatre-ai/media/boards/herofilm.mp4" poster="/work/theatre-ai/media/boards/herofilm.webp" muted loop playsinline preload="none" aria-label="The homepage hero’s animation: portrait cards stream past a scanner line and turn into code as they cross it"></video></div>
       <h3>Two readers, one page.</h3>
-      <p>An actor needs to hear that they stay in control and get paid. A studio needs to hear that it is legal. The features and the four steps of How it works switch between the two.</p>
-      <div class="plate scroll-rise"><img src="/work/theatre-ai/media/boards/studios.webp" alt="The website’s studio side: a talent search for license-ready performers, a license builder with training rights excluded, and the compliance engine" loading="lazy" decoding="async"></div>
-      <div class="plate scroll-rise"><img src="/work/theatre-ai/media/boards/payout.webp" alt="An invoice ledger and a settlement card: gross payment, the platform fee and the actor’s net payout" loading="lazy" decoding="async"></div>
-      <h3>One ask.</h3>
-      <p>The site asks for one thing, a demo, in two steps: your details, then a time.</p>
-      <div class="plate scroll-rise"><img src="/work/theatre-ai/media/boards/demo.webp" alt="The website’s demo booking form, filled in by a studio producer: your details first, then pick a time" loading="lazy" decoding="async"></div>
-    </section>
-
-    <section class="section" id="interface">
-      <h2><span class="lbl">Interface:</span> One white page.</h2>
-      <p>Spacing and type do the grouping.</p>
-      <div class="duo"><p><b>Rows, not cards</b><span>Lists sit on hairlines, with no frame around them</span></p><p><b>Quiet controls</b><span>Black marks the main action, everything else is a light pill</span></p></div>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1815; --ar-s: 1074 / 1128"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-workspace-s.webp" width="1074" height="1128"><img src="/work/theatre-ai/media/boards/app-workspace.webp" alt="The actor’s workspace in the app: a dock at the left, one black button for browsing casting calls, and the work listed as rows on hairlines" width="2766" height="1815" loading="lazy" decoding="async"></picture></div>
-    </section>
-
-    <section class="section" id="india">
-      <h2><span class="lbl">India:</span> Built for India first.</h2>
-      <p>Identity by Aadhaar, PAN or passport, proof by IMDb or a CINTAA card, and a voice sample read from a Hindi or English script, recorded in the browser.</p>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1788; --ar-s: 1074 / 2253"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-india-s.webp" width="1074" height="2253"><img src="/work/theatre-ai/media/boards/app-india.webp" alt="Vault setup in the app: verify your identity with an Aadhaar card, PAN card or passport and a professional proof, then record a voice sample from a Hindi script in the browser" width="2766" height="1788" loading="lazy" decoding="async"></picture></div>
+      <p>An actor wants to hear that they stay in control and get paid. A studio wants to hear that it’s legal. A switch on each section changes who the page is talking to.</p>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350"><img src="/work/theatre-ai/media/website/readers.webp" alt="Two cards from the website: the actor’s consent vault, India and APAC only, twelve months at most, training not permitted, and the studio’s talent search for license-ready voice actors in India and APAC" width="2400" height="1350" loading="lazy" decoding="async"></div>
+      <h3>Just as clear on a phone.</h3>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350; --ar-s: 1200 / 1880"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/website/phones-s.webp" width="1200" height="1880"><img src="/work/theatre-ai/media/website/phones.webp" alt="The Theatre AI website on three iPhones: the homepage with its three promises and the card scanner, the For Studios features with a talent search for license-ready voice actors, and the Get a demo form filled in for a studio" width="2400" height="1350" loading="lazy" decoding="async"></picture></div>
     </section>
 
     <section class="section" id="outcome">
-      <h2><span class="lbl">Outcome:</span> Ready for its backend.</h2>
-      <p>A live site with one way to ask for a demo, and a clickable product for actors, studios and agencies, running on sample data.</p>
-      <div class="plate scroll-rise" style="--ar: 2766 / 1719; --ar-s: 1074 / 1413"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/boards/app-phones-s.webp" width="1074" height="1413"><img src="/work/theatre-ai/media/boards/app-phones.webp" alt="The app on a phone: an actor’s licensing preferences on the profile, and a casting brief with its pay in lakh and the rights it asks for" width="2766" height="1719" loading="lazy" decoding="async"></picture></div>
+      <h2><span class="lbl">Outcome:</span> One promise, from the homepage to the app.</h2>
+      <p>Theatre AI’s website is live, with one simple way to ask for a demo. The product is a clickable app for actors, studios and agencies, running on sample data and ready for its backend. All three sides read from the same answer, and the site and the app say the same thing in the same calm voice: nothing gets used unless the actor says yes.</p>
+      <div class="plate scroll-rise" style="--ar: 2766 / 1602; --ar-s: 1074 / 1413"><picture><source media="(max-width: 640px)" srcset="/work/theatre-ai/media/app/phones-s.webp" width="1074" height="1413"><img src="/work/theatre-ai/media/app/phones.webp" alt="The app on two iPhones: an actor’s licensing preferences on the profile, and a casting brief with its pay in lakh and the rights it asks for" width="2766" height="1602" loading="lazy" decoding="async"></picture></div>
     </section>
   </div>
 
