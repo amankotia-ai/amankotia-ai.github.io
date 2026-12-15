@@ -5,7 +5,7 @@
 <script src="/posthog-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gargoyle | Abhishek Mankotia</title>
-<meta name="description" content="A design system and website for Gargoyle, an Apple Home installer in Siliguri, built around one house drawn in code: by day, at night and room by room, with a price before anyone visits.">
+<meta name="description" content="A design system and website for Gargoyle, an Apple Home installer in Siliguri: one scroll through a day in a house drawn live in the browser, with a price before anyone visits.">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="theme-color" content="#f4f4f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
     <li><a href="#overview" aria-current="true">Overview</a></li>
     <li><a href="#problem">Problem</a></li>
     <li><a href="#decision">Decision</a></li>
+    <li><a href="#house">The house</a></li>
     <li><a href="#system">Design system</a></li>
     <li><a href="#shipped">What shipped</a></li>
   </ul>
@@ -34,11 +35,11 @@
 
 <main class="page">
   <div class="hero-media rise">
-    <video data-src="/work/gargoyle/media/folio/gargoyle-card.mp4" poster="/work/gargoyle/media/folio/gargoyle-card.webp" muted loop playsinline preload="none" aria-label="The house from Gargoyle’s home page, white and two storeys among birches and pines, the camera swaying slowly round it"></video>
+    <video data-src="/work/gargoyle/media/folio/home-night.mp4" poster="/work/gargoyle/media/folio/home-night.webp" muted loop playsinline preload="none" aria-label="Gargoyle’s house at night from across the garden, path lights on, as Good night runs: the room lights go off, the door locks and the cameras come on"></video>
   </div>
 
   <div class="measure">
-    <h1 class="title rise">A website for Gargoyle, built around one house.</h1>
+    <h1 class="title rise">A website for Gargoyle that walks you through a day in the house.</h1>
     <dl class="facts rise">
       <div><dt>Client</dt><dd><span>Gargoyle</span><span>Apple Home installer</span></dd></div>
       <div><dt>Scope</dt><dd><span>Design system</span><span>Website</span><span>3D house</span></dd></div>
@@ -47,8 +48,8 @@
     <section class="section" id="overview">
       <h2><span class="lbl">Overview:</span> A smart home you can see before you buy.</h2>
       <p>Gargoyle designs, fits and looks after Apple Home installations from Siliguri. The site had to make a large, unfamiliar purchase feel specific: your rooms, your devices, your price.</p>
-      <div class="trio"><p><b>Design system</b><span>Stone, ink and one lamp yellow</span></p><p><b>Website</b><span>Home, systems, services and pricing</span></p><p><b>3D house</b><span>One house, built in code</span></p></div>
-      <div class="plate scroll-rise" style="--ar: 2400 / 1451"><img src="/work/gargoyle/media/folio/night.webp" alt="The home page hero in the dark theme: Your house, on your iPhone, over the house at night with its windows lit" width="2400" height="1451" loading="lazy" decoding="async"></div>
+      <div class="trio"><p><b>Design system</b><span>Stone, ink and one lamp yellow</span></p><p><b>Website</b><span>One scroll through a day in the house</span></p><p><b>3D house</b><span>Drawn live in the browser</span></p></div>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350"><img src="/work/gargoyle/media/folio/home-systems.webp" alt="The home page’s second chapter, Five things, one Apple Home: lights, curtains, AC and fans, door lock and cameras, numbered on a pale model of the house" width="2400" height="1350" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="section" id="problem">
@@ -57,9 +58,24 @@
     </section>
 
     <section class="section" id="decision">
-      <h2><span class="lbl">Decision:</span> Show the house doing things, not the hardware.</h2>
-      <p>One house carries the site: in daylight on the home page, lit at night in the dark theme, and room by room on Systems, where opening a room switches it on.</p>
-      <div class="plate scroll-rise" style="--ar: 2400 / 1331"><img src="/work/gargoyle/media/folio/rooms.webp" alt="The Systems page’s rooms, Living room open (lights warm and dim, shades close, music plays), beside the live house at the living room’s glass doors" width="2400" height="1331" loading="lazy" decoding="async"></div>
+      <h2><span class="lbl">Decision:</span> One house, one day, one scroll.</h2>
+      <p>The home page is a single scroll. The camera starts at the front door in late sun, reaches the living room at dusk and the garden in the last of the light, and ends upstairs at night. The sky behind the words turns with it.</p>
+      <div class="plate scroll-rise"><video data-src="/work/gargoyle/media/folio/home-day.mp4" poster="/work/gargoyle/media/folio/home-day.webp" muted loop playsinline preload="none" aria-label="The home page scrolling: the camera flies from the oak front door to the living room, out over the garden as the path lights come on, up to the bedroom and back to the whole house at night"></video></div>
+    </section>
+
+    <section class="section" id="house">
+      <h2><span class="lbl">The house:</span> Drawn live in the browser, not rendered.</h2>
+      <p>The house is a three.js scene: real-time light and shadow, a planted garden, furniture in every room. Nothing on the page is a photograph or a finished render, so the camera can go wherever the story does.</p>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350"><img src="/work/gargoyle/media/folio/home-cutaway.webp" alt="The How it works chapter: the ground floor cut open at night, the living room, dining table and kitchen lit warm, beside the four steps from site visit to looked after" width="2400" height="1350" loading="lazy" decoding="async"></div>
+      <h3>Close enough to see the device.</h3>
+      <p>Each chapter moves in on what gets fitted, and names it the way a homeowner would: smart lock, bedside switch, curtain motor.</p>
+      <div class="pair scroll-rise"><div class="plate"><img src="/work/gargoyle/media/folio/home-lock.webp" alt="The Entrance chapter, close on the smart lock’s keypad beside the handle of the oak front door" width="1600" height="900" loading="lazy" decoding="async"></div><div class="plate"><img src="/work/gargoyle/media/folio/home-switch.webp" alt="The Bedroom chapter, close on the bedside switch on an oak wall panel" width="1600" height="900" loading="lazy" decoding="async"></div></div>
+      <h3>You can switch it on yourself.</h3>
+      <p>In a close-up, the switch beside a device’s name works the one on the house: the lights, the AC, the curtains. At night three scenes run by name, and Good night puts the whole house to bed.</p>
+      <div class="plate scroll-rise"><video data-src="/work/gargoyle/media/folio/home-tap.mp4" poster="/work/gargoyle/media/folio/home-tap.webp" muted loop playsinline preload="none" aria-label="The Living room chapter, close on the ceiling lights at dusk: the switch beside Smart lights is turned off and on, and the lights go out and come back"></video></div>
+      <div class="plate scroll-rise"><video data-src="/work/gargoyle/media/folio/home-scenes.mp4" poster="/work/gargoyle/media/folio/home-scenes.webp" muted loop playsinline preload="none" aria-label="The Good night chapter: Good evening, Good night and Away are pressed in turn, and the house dims, goes dark and arms its cameras"></video></div>
+      <h3>The same house where the live one won’t run.</h3>
+      <p>Phones get the house as a painted picture. On a computer the live scene times its own frames, lowers its resolution when it needs to, and hands back to the painted one if that isn’t enough.</p>
     </section>
 
     <section class="section" id="system">
@@ -67,17 +83,15 @@
       <p>Lamp yellow has one job: a light on, a door open, the choice you made. The rest is stone, ink and hairline rules, so nothing on the page competes with the house.</p>
       <div class="plate scroll-rise" style="--ar: 2400 / 1592"><img src="/work/gargoyle/media/folio/foundations.webp" alt="The design system’s colours, stone, cream, paper, ink, slate, lamp, mist and mist tint, each with its hex and its role, over its type in Inter Tight: Turn the house on. at 112 px, an amount, a heading and body text" width="2400" height="1592" loading="lazy" decoding="async"></div>
       <h3>Every control is a switch.</h3>
-      <p>Ink at rest, lamp when on, the same for a button, a toggle or a choice. The hotspots on the house name what they do, not the device.</p>
+      <p>Ink at rest, lamp when on, the same for a button, a toggle or a choice.</p>
       <div class="plate scroll-rise" style="--ar: 2400 / 1479"><img src="/work/gargoyle/media/folio/components.webp" alt="Six components in their states: ink and lamp buttons, numbered hotspots opening into actions such as Close the bedroom shades, toggles with a lamp knob when on, segmented choices, colour temperature swatches and range sliders" width="2400" height="1479" loading="lazy" decoding="async"></div>
     </section>
 
     <section class="section" id="shipped">
-      <h2><span class="lbl">What shipped:</span> Five systems, each drawn as a line elevation.</h2>
-      <p>Lighting, shades, climate, access and cameras, each with the devices Gargoyle fits and what they run on.</p>
-      <div class="plate scroll-rise" style="--ar: 2400 / 1053"><img src="/work/gargoyle/media/folio/systems.webp" alt="Five system cards, lighting, shades, climate, access and cameras, each a line drawing over its devices and what it runs on" width="2400" height="1053" loading="lazy" decoding="async"></div>
-      <h3>A price before anyone visits.</h3>
-      <p>Pick the rooms and what each should do. The estimator lists every device and gives an installed range for your pincode.</p>
-      <div class="plate scroll-rise" style="--ar: 2400 / 1997"><img src="/work/gargoyle/media/folio/estimate.webp" alt="The Pricing page’s estimator: a plan of three rooms with their lights, the choices beside it, and the running list of devices with an installed range of ₹4,69,019 to ₹5,36,371" width="2400" height="1997" loading="lazy" decoding="async"></div>
+      <h2><span class="lbl">What shipped:</span> A price before anyone visits.</h2>
+      <p>The story ends on the house as a plan. Pick the rooms and what each should do, and the estimator lists every device with an installed range for your pincode.</p>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350"><img src="/work/gargoyle/media/folio/home-plan.webp" alt="The last chapter, Price your house before anyone visits: the house as a white line plan on black with its rooms named, above the button to the estimator" width="2400" height="1350" loading="lazy" decoding="async"></div>
+      <div class="plate scroll-rise" style="--ar: 2400 / 1350"><img src="/work/gargoyle/media/folio/home-estimate.webp" alt="A two-bedroom flat drawn as a furnished floor plan, its 24 lights, five speakers and front door lock marked, beside the estimator’s total: 2 BHK, smart lights, security and door lock, Siri and multi-zone audio, ₹4,69,019 to ₹5,36,371 installed" width="2400" height="1350" loading="lazy" decoding="async"></div>
     </section>
   </div>
 
