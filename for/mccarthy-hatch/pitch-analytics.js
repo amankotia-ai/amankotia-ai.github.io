@@ -11,16 +11,42 @@
     if (document.visibilityState !== 'visible') return;
     document.removeEventListener('visibilitychange', onceVisible);
     record('pitch_viewed');
-    // Observe the headings. The full website is taller than a single viewport.
-    const seen = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const section = entry.target.closest('section').id;
-        record('pitch_section_viewed', { section });
-        seen.unobserve(entry.target);
-      }
-    }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.plate .legend, #pilot h2').forEach(el => seen.observe(el));
+    // The preview gains its full height once its document and fonts load.
+    // Wait for that layout, then count headings that remain in view.
+    const observeSections = () => {
+      const visible = new Set();
+      const pending = new Map();
+      const observe = el => {
+        if (pending.has(el) || document.hidden) return;
+        pending.set(el, setTimeout(() => {
+          pending.delete(el);
+          const box = el.getBoundingClientRect();
+          if (document.hidden || box.bottom <= 0 || box.top >= innerHeight * .9) return;
+          record('pitch_section_viewed', { section: el.closest('section').id });
+          visible.delete(el);
+          seen.unobserve(el);
+        }, 400));
+      };
+      const cancel = el => {
+        clearTimeout(pending.get(el));
+        pending.delete(el);
+      };
+      const seen = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+          if (isIntersecting) { visible.add(target); observe(target); }
+          else { visible.delete(target); cancel(target); }
+        }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      document.addEventListener('visibilitychange', () => visible.forEach(document.hidden ? cancel : observe));
+      document.querySelectorAll('.plate .legend, #pilot h2').forEach(el => seen.observe(el));
+    };
+    const afterLayout = async () => {
+      const site = document.querySelector('#live');
+      await Promise.all([document.fonts.ready, site.contentDocument?.fonts.ready]);
+      requestAnimationFrame(() => requestAnimationFrame(observeSections));
+    };
+    if (document.readyState === 'complete') afterLayout();
+    else window.addEventListener('load', afterLayout, { once: true });
   };
   document.addEventListener('visibilitychange', onceVisible);
   onceVisible();
