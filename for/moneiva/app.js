@@ -135,17 +135,50 @@ const JOBS=[
 $('#posters').innerHTML=JOBS.map((j,i)=>`<article class="poster p-${j.img}${i?'':' on'}"><img src="/for/moneiva/img/${j.img}.webp" alt="${j.alt}" loading="lazy"><button class="head" aria-expanded="${!i}"><h3>${j.v}</h3><span class="def">${j.d}</span><span class="more">${ic('arrow')}</span></button><div class="slip">${j.ui}</div></article>`).join('');
 $$('.poster').forEach(p=>$('.head',p).onclick=()=>$$('.poster').forEach(q=>{const on=q==p;q.classList.toggle('on',on);$('.head',q).setAttribute('aria-expanded',on)}));
 
-/* ---------- built for your operation: the industry playbook, corrected by your own people ---------- */
-const PEN=['M0 6C18 3.5 34 6.800 52 5S84 3.200 100 4.600','M0 4.400C22 6.600 40 3.400 60 5.200S88 6.400 100 4','M0 5.600C14 4 38 5.800 58 4.200S86 5 100 5.800','M0 5C26 3.200 46 6.600 66 4.800S90 4 100 5.400'];
-const cut=(t,n)=>`<s>${t}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="${PEN[n]}" vector-effect="non-scaling-stroke"/></svg></s>`;
-const PLAY=[
- ['Late truck','Rebook the dock for tomorrow.','Call Pete at the gate. He’ll wait.','Dana, 14 years in dispatch'],
- ['Short order','Open a claim and wait.','Under $50? Credit it today.','Your claims policy, page 4'],
- ['Cracked rim','Tell the driver what the manual says.','Don’t advise. Get a person.','Your safety team']];
-$('#sheet').innerHTML=`<header class="fix"><p>Dispatch playbook</p><p>${cut('Industry standard',3)}<ins>Northfork Logistics</ins></p></header>`
- +PLAY.map((p,i)=>`<div class="fix"><h3>${p[0]}</h3><p>${cut(p[1],i)}<ins>${p[2]}</ins></p><small>${p[3]}</small></div>`).join('');
-const pen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('fixed');pen.unobserve(x.target)}}),{threshold:.7,rootMargin:'0px 0px -8% 0px'});
-$$('#sheet .fix').forEach(f=>pen.observe(f));
+/* ---------- built for your operation: one day, driven by the scroll ---------- */
+{
+const DAY=[
+ {at:370,nm:'Your rules',h:'your rules.',via:'Sample email',ask:'Riverbend Grocery is short $38 of apples.',art:'<div class="a-sum"><b>$38.00</b><span>Credited today</span></div>',why:'You credit anything under $50 the same day.',src:'Learned from your claims policy'},
+ {at:700,nm:'Your exceptions',h:'your exceptions.',via:'Sample check call',ask:'Luis has missed two check calls.',art:'<div class="a-text"><p>All good, Luis?</p><p>Rolling. There by 2:15.</p></div>',why:'He never picks up while driving, so it texted.',src:'Learned from your carrier notes'},
+ {at:980,nm:'Your people',h:'who to call.',via:'Sample late truck',ask:'A truck is 40 minutes late to Cedar Hollow.',art:`<div class="a-call"><p><b>Pete, the gate</b><span>He’ll hold the door</span></p>${TALK}</div>`,why:'Pete will wait, as long as someone asks him.',src:'Learned from Dana, 14 years in dispatch'},
+ {at:1265,nm:'Its limits',h:'when to stop.',via:'Sample driver call',ask:'“The rim’s cracked. Can I still drive on it?”',art:'<div class="a-join"><i>M</i><p><b>Mae, night dispatch</b><span>Joined the call in 12 seconds</span></p></div>',why:'It didn’t guess. Safety calls go to a person.',src:'Learned from your safety team'}];
+const T0=300,hm=m=>`${(m/60|0)%12||12}:${String(Math.floor(m%60)).padStart(2,'0')} ${m<720?'AM':'PM'}`;
+const learn=$('#learn'),dayEl=$('#day'),rail=$('.rail',dayEl),sun=$('.sun',dayEl),land=$('.land',dayEl),nowEl=$('.now',dayEl);
+const STOP=[0,.13,.37,.61,.85];
+$('#says').insertAdjacentHTML('beforeend',DAY.map(d=>`<div><h2>It knows <em>${d.h}</em></h2></div>`).join(''));
+$('#moments').innerHTML=DAY.map(d=>`<article><header><b>${hm(d.at)}</b><span>${d.via}</span></header><p class="ask-l">${d.ask}</p><div class="art">${d.art}</div><footer><p>${d.why}</p><small>${d.src}</small></footer></article>`).join('');
+rail.insertAdjacentHTML('beforeend',DAY.map((d,i)=>`<button data-s="${i+1}" style="left:${STOP[i+1]*100}%" aria-label="${hm(d.at)}, ${d.nm}"><span>${d.nm}</span></button>`).join(''));
+/* sky top, sky bottom, light on the land */
+const SKY=[[[126,170,207],[250,222,190],.74],[[150,199,235],[253,232,196],.95],[[140,196,240],[214,236,252],1.04],[[129,180,218],[255,222,156],.98],[[13,27,46],[52,76,104],.3]];
+/* the sun, as [across, height above the horizon] */
+const SUN=[[.43,-.16],[.45,.035],[.51,.86],[.55,.4],[.56,-.16]];
+const mix=(a,b,t)=>a+(b-a)*t,steps=$$('#says>div'),cards=$$('#moments article'),marks=$$('button',rail);
+const SPAN=4.35;let shown=-1;
+const spot=()=>{const r=learn.getBoundingClientRect(),len=r.height-dayEl.offsetHeight;return{top:r.top+scrollY,len,s:Math.min(4,Math.max(0,-r.top/len)*SPAN)}};
+function daylight(){
+  const {s}=spot(),i=Math.min(3,s|0),f=s-i,t=Math.min(1,Math.max(0,(f-.18)/.64)),e=t*t*(3-2*t),x=mix(STOP[i],STOP[i+1],e);
+  const m=mix(i?DAY[i-1].at:T0,DAY[i].at,e),A=SKY[i],B=SKY[i+1],c=k=>`rgb(${A[k].map((v,n)=>Math.round(mix(v,B[k][n],e)))})`;
+  dayEl.style.background=`linear-gradient(${c(0)},${c(1)} 72%)`;
+  land.style.filter=`brightness(${mix(A[2],B[2],e).toFixed(3)})`;
+  const W=dayEl.clientWidth,H=dayEl.clientHeight,hz=H-land.offsetHeight*.8+(land.offsetTop+land.offsetHeight-H),P=SUN[i],Q=SUN[i+1];
+  sun.style.transform=`translate(${(W*(W<=1240?.47:mix(P[0],Q[0],e))).toFixed(1)}px,${(hz-mix(P[1],Q[1],e)*(hz-H*.13)).toFixed(1)}px)`;
+  rail.style.setProperty('--x',x);nowEl.textContent=hm(m);
+  const n=Math.round(i+e);
+  if(n!==shown){shown=n;steps.forEach((d,k)=>{d.classList.toggle('on',k===n);d.classList.toggle('past',k<n)});cards.forEach((d,k)=>{d.classList.toggle('on',k===n-1);d.classList.toggle('past',k<n-1)});marks.forEach((b,k)=>{b.classList.toggle('on',k===n-1);b.classList.toggle('did',k<n)});dayEl.classList.toggle('begun',n>0);dayEl.classList.toggle('night',n===4)}
+}
+let dq=0;const tick=()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;const r=learn.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)daylight()})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);land.addEventListener('load',daylight);daylight();
+const toStep=(s,b)=>{const p=spot();scrollTo({top:p.top+p.len*s/SPAN,behavior:b})};
+marks.forEach(b=>b.addEventListener('click',()=>{if(!moved)toStep(+b.dataset.s,calm?'instant':'smooth')}));
+/* drag the clock along the road */
+let hold=null,moved=false;
+rail.addEventListener('pointerdown',e=>{if(e.button)return;hold=e.clientX;moved=false});
+addEventListener('pointermove',e=>{if(hold===null)return;if(!moved&&Math.abs(e.clientX-hold)<5)return;moved=true;dayEl.classList.add('drag');
+  const r=rail.getBoundingClientRect(),x=Math.min(.85,Math.max(0,(e.clientX-r.left)/r.width));let i=0;while(i<3&&x>STOP[i+1])i++;
+  const q=(x-STOP[i])/(STOP[i+1]-STOP[i]),t=.5-Math.sin(Math.asin(1-2*q)/3);toStep(i+(q<=0?0:q>=1?1:.18+.64*t),'instant')});
+const drop=()=>{if(hold!==null&&moved)toStep(Math.round(spot().s),calm?'instant':'smooth');hold=null;dayEl.classList.remove('drag')};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+rail.addEventListener('click',e=>{if(moved||e.target.closest('button'))return;const r=rail.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;let k=0;STOP.forEach((v,n)=>{if(Math.abs(v-x)<Math.abs(STOP[k]-x))k=n});toStep(k,calm?'instant':'smooth')});
+}
 
 /* ---------- training: permissions recolour the day ---------- */
 const RULES=[['Confirm a pickup',96,'act'],['Chase a driver',58,'act'],['Move a dock appointment',28,'ask'],['Book a new carrier',16,'ask'],['Take a safety call',2,'watch',1]];
