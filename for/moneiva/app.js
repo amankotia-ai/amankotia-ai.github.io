@@ -141,20 +141,20 @@ const wheel=(x,y,k)=>`<rect x="${x}" y="${y}" width="17" height="7" rx="1.5" ${k
 const axle=(x,k)=>`<path d="M${x+8.5} 12v76" stroke="#cbbdb0" stroke-width="3"/>`+wheel(x,4)+wheel(x,13)+wheel(x,80)+wheel(x,89,k);
 const PLAN=`<svg class="plan" viewBox="0 0 320 124" role="img" aria-label="Truck from above. The outside tire at the left rear is marked."><g transform="matrix(1 0 0 -1 0 100)">${axle(16,1)}${axle(42)}${axle(204)}${axle(230)}<path d="M296 12v76" stroke="#cbbdb0" stroke-width="3"/>${wheel(287,11)}${wheel(287,82)}<rect x="2" y="22" width="238" height="56" rx="2" fill="#fff" stroke="#36100a" stroke-width="1.5"/><path d="M250 20h38q22 4 22 30t-22 30h-38z" fill="#a9d5f6" stroke="#36100a" stroke-width="1.5"/><path d="M276 26q10 24 0 48" fill="none" stroke="#36100a" stroke-width="1.5"/></g></svg>`;
 const JOBS=[
- {v:'Cover',d:'To find another truck for a load that just lost one.',img:'cover',alt:'A lone semi truck on a level highway behind a ploughed field',
+ {v:'Cover',d:'A carrier drops out. It finds another and brings it to you to approve.',img:'cover',alt:'A lone semi truck on a level highway behind a ploughed field',
   ui:`${lorry()}<div class="s-b"><p class="s-t"><b>Kettle Creek</b>${status('ok','Covered')}</p><p class="s-d">Picks up at 3:15 PM for $1,240</p></div>`},
- {v:'Chase',d:'To keep calling until somebody picks up.',img:'chase',alt:'A row of parked semi trucks in a gravel lot',
+ {v:'Chase',d:'Check calls to drivers and carriers, until someone picks up.',img:'chase',alt:'A row of parked semi trucks in a gravel lot',
   ui:`<div class="calls">${[['1:05','No answer'],['1:35','Voicemail'],['2:05','Marcus']].map((c,i)=>`<div class="${i==2?'hit':''}"><span class="bars">${bars(i)}</span><b>${c[1]}</b><time>${c[0]} PM</time></div>`).join('')}</div><div class="s-b"><p class="s-t"><b>New ETA, 5:20 PM</b></p><p class="s-d">Third call. The unload ran long.</p></div>`},
- {v:'Claim',d:'To put a short or damaged delivery in writing.',img:'claim',alt:'A loading dock with a pallet of cartons, some crushed',
+ {v:'Claim',d:'Shortages and damage. It turns the email thread into a claim.',img:'claim',alt:'A loading dock with a pallet of cartons, some crushed',
   ui:`<div class="cases" role="img" aria-label="312 cases: 306 good, 4 crushed, 2 missing">${Array.from({length:312},(_,i)=>`<i${odd.includes(i)?' class="o"':gone.includes(i)?' class="g"':''}></i>`).join('')}</div><div class="s-b"><p class="s-t"><b>306 of 312 cases</b></p><p class="s-key"><span><i class="o"></i>4 crushed</span><span><i class="g"></i>2 missing</span></p></div>`},
- {v:'Dispatch',d:'To send help to a driver on the shoulder.',img:'dispatch',alt:'A tire service truck parked behind a stopped trailer on a prairie highway',
+ {v:'Dispatch',d:'Breakdown calls, day or night. It logs the problem and gets help moving.',img:'dispatch',alt:'A tire service truck parked behind a stopped trailer on a prairie highway',
   ui:`<div class="plan-w">${PLAN}</div><div class="s-b"><p class="s-t"><b>Left rear, outside tire</b></p><p class="s-d">I-80 west, mile 342. Help at 2:40 AM.</p></div>`}];
 $('#posters').innerHTML=JOBS.map((j,i)=>`<article class="poster p-${j.img}${i?'':' on'}"><img src="/for/moneiva/img/${j.img}.webp" alt="${j.alt}" loading="lazy"><button class="head" aria-expanded="${!i}"><h3>${j.v}</h3><span class="def">${j.d}</span><span class="more">${ic('arrow')}</span></button><div class="slip">${j.ui}</div></article>`).join('');
 $$('.poster').forEach(p=>$('.head',p).onclick=()=>$$('.poster').forEach(q=>{const on=q==p;q.classList.toggle('on',on);$('.head',q).setAttribute('aria-expanded',on)}));
 
 /* ---------- training: permissions recolour the day ---------- */
 const RULES=[['Confirm a pickup',96,'act'],['Chase a driver',58,'act'],['Move a dock appointment',28,'ask'],['Book a new carrier',16,'ask'],['Take a safety call',2,'watch',1]];
-const V=[['watch','Watch'],['ask','Suggest'],['act','Act']];
+const V=[['watch','Shadow'],['ask','Suggest'],['act','Act']];
 $('#permit').innerHTML=RULES.map((r,i)=>`<div class="rule"><p><b>${r[0]}</b><span>${r[1]} a day</span></p>${r[3]?`<span class="lock">${ic('lock')}Always a person</span>`:`<div class="seg" role="group" aria-label="${r[0]}" data-i="${i}"><i class="thumb"></i>${V.map(([k,n])=>`<button data-v="${k}">${n}</button>`).join('')}</div>`}</div>`).join('');
 const yr=rand(77),order=RULES.flatMap((r,i)=>Array(r[1]).fill(i)).map(i=>[yr(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
 $('#yard').innerHTML=order.map((k,i)=>`<i data-k="${k}" style="--d:${(i%40)*8}ms"></i>`).join('');
@@ -169,11 +169,43 @@ const text=()=>`Hi Moneiva, we’d like to hand off ${job.value}. Can you show u
 job.onchange=()=>$('#jobt').textContent=job.value;
 ask.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:hello@moneiva.com?subject='+encodeURIComponent('A job for Moneiva')+'&body='+encodeURIComponent(text())});
 
+/* ---------- what it does: an interchange. Messages in, finished work out, one exit to a person ---------- */
+function flow(){
+  const el=$('#flow'),W=el.clientWidth,H=el.clientHeight,sm=W<720,k=sm?40:52,fs=sm?16:24,B=sm?72:136;
+  const cx=W*(sm?.46:.485),cy=H*(sm?.39:.42),xl=sm?88:236,xr=W-(sm?96:270),top=k/2+2,bot=cy*2-top,rw=sm?8:13;
+  const ys=n=>Array.from({length:n},(_,i)=>top+(bot-top)*i/(n-1));
+  const IN=[['phone','Calls'],['mail','Emails'],['chat','Texts']],OUT=sm?['TMS','Warehouse','ERP','Finance']:['Transport (TMS)','Warehouse (WMS)','Orders (ERP)','Finance'];
+  const inP=ys(3).map(y=>`M${xl} ${y}C${(xl+cx)/2} ${y} ${(xl+cx)/2} ${cy} ${cx} ${cy}`),outP=ys(4).map(y=>`M${cx} ${cy}C${(cx+xr)/2} ${cy} ${(cx+xr)/2} ${y} ${xr} ${y}`);
+  const ty=H-k/2-2,team=`M${cx} ${cy}V${ty}`,all=[...inP,...outP,team];
+  const car=(p,f,d,a,b)=>calm?'':`<rect x="-7" y="-7" width="14" height="14" fill="${f}" stroke="#36100a" stroke-width="2" opacity="0"><animateMotion path="${p}" dur="8s" begin="${d}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${a};${b};1"/><animate attributeName="opacity" dur="8s" begin="${d}s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;${a+.01};${b-.01};${b};1"/></rect>`;
+  const T=(x,y,t,a='start')=>`<text x="${x}" y="${y+fs*.35}" text-anchor="${a}" font-size="${fs}" letter-spacing="-.02em" fill="#36100a">${t}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calls, emails and texts go into Moneiva. Finished work comes out in your transport, warehouse, order and finance systems. What it isn’t sure about goes to your team.">
+  <path d="${all.join('')}" fill="none" stroke="#36100a" stroke-width="${rw}"/><path d="${all.join('')}" fill="none" stroke="#ffe14a" stroke-width="${sm?1.5:2.5}" stroke-dasharray="${sm?'8 7':'13 11'}"/>
+  ${inP.map((p,i)=>car(p,'#a9d5f6',i*2.6,.02,.42)).join('')}${outP.map((p,i)=>car(p,'#bdf0bc',[0,2.6,5.2,2.6][i],.46,.86)).join('')}${car(team,'#e1dbff',5.2,.46,.8)}
+  ${ys(3).map((y,i)=>`<rect x="${sm?0:1}" y="${y-k/2}" width="${k}" height="${k}" rx="6" fill="#d8edfc"/><svg x="${k/2-(sm?9:11)}" y="${y-(sm?9:11)}" width="${sm?18:22}" height="${sm?18:22}" color="#36100a"><use href="#${IN[i][0]}"/></svg>${sm?'':T(k+18,y,IN[i][1])}`).join('')}
+  ${sm?ys(3).map((y,i)=>`<text x="0" y="${y+k/2+17}" font-size="14" fill="#73564e">${IN[i][1]}</text>`).join(''):''}
+  ${ys(4).map((y,i)=>`<rect x="${xr-7}" y="${y-7}" width="14" height="14" fill="#bdf0bc" stroke="#36100a" stroke-width="2"/>${T(xr+(sm?16:26),y,OUT[i])}`).join('')}
+  <rect x="${cx-7}" y="${ty-7}" width="14" height="14" fill="#e1dbff" stroke="#36100a" stroke-width="2"/>${T(cx+(sm?18:26),ty,sm?'Your team, if unsure':'Your team, when it isn’t sure')}
+  <rect x="${cx-B/2}" y="${cy-B/2}" width="${B}" height="${B}" rx="${sm?8:12}" fill="#36100a"/><svg x="${cx-B*.21}" y="${cy-B*.21}" width="${B*.42}" height="${B*.42}" fill="#fff"><use href="#mark"/></svg></svg>`;
+}
+
+/* ---------- who it's for: one sample exchange each ---------- */
+const WHO=[
+ ['Trucking and asset carriers','phone','Driver, unit 1187','Call, 2:12 AM','I’ve got a flat on I-80. Left rear, on the outside.',['Noted the unit, place and fault','Opened the breakdown case','Texted the driver what happens next'],'Maintenance system'],
+ ['3PLs and freight brokerages','mail','Carrier, load 48317','Email, 4:40 PM','Tomorrow’s driver is Luis, 402-555-0148.',['Read the name and number','Added both to the load','Set a call for two hours before pickup'],'TMS'],
+ ['Food and goods distributors','mail','Customer, order 7720','Email, 9:05 AM','Two cases came in crushed.',['Checked them against the order','Chose disposal over a costly return trip','Replied to the customer'],'ERP'],
+ ['E-commerce and fulfillment','chat','Shopper, order 5518','Text, Sunday 7:20 PM','Where’s my order?',['Found the delivery','Replied with the new time','Noted the question on the order'],'Order system'],
+ ['Public transit and mobility','phone','Rider, morning trip','Call, 6:48 AM','Can I move my 9:00 ride to 10:30?',['Found the trip','Moved it to 10:30','Texted a confirmation'],'Trip schedule']];
+$('#wholist').innerHTML=WHO.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
+function who(i){const w=WHO[i];$$('#wholist button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
+  $('#case').innerHTML=`<div class="c-in"><div class="who"><i>${ic(w[1])}</i><p><b>${w[2]}</b><span>${w[3]}</span></p></div><p class="c-q">“${w[4]}”</p><ul>${w[5].map(t=>`<li>${ic('tick')}${t}</li>`).join('')}</ul></div><p class="c-f"><span>Written to</span><b>${w[6]}</b></p>`}
+$$('#wholist button').forEach(b=>b.onclick=()=>who(+b.dataset.i));who(0);
+
 /* ---------- nav ---------- */
 const nav=$('.nav'),bg=$('.burger'),menu=$('#menu');
 const open=o=>{menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);nav.classList.toggle('stuck',o||scrollY>8)};
 bg.onclick=()=>open(!menu.classList.contains('open'));menu.onclick=()=>open(false);addEventListener('keydown',e=>e.key=='Escape'&&open(false));
 addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>8||menu.classList.contains('open')),{passive:true});
 
-let rw=0;function layout(){edges();sizeTrucks();map()}
+let rw=0;function layout(){edges();sizeTrucks();flow();map()}
 addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;layout();drive(step)});rw=innerWidth;layout();show(0);raf=requestAnimationFrame(tick);

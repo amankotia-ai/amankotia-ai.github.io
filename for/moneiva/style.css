@@ -253,3 +253,32 @@ h1{font-size:92px;line-height:.92}h2{font-size:76px}em{font-style:italic;letter-
 @media(max-width:1180px){.hero-copy h1{font-size:min(10vw,108px)}.hero-copy h1 .q{display:none}}
 @media(max-width:860px){.n{display:inline}h2,.start h2{font-size:clamp(35px,11vw,72px)}.record h2{font-size:clamp(42px,13.2vw,88px)}}
 @media(max-width:599px){.hero-copy h1{font-size:clamp(48px,15.5vw,84px)}.hero-copy h1 .q{display:inline}}
+
+/* describing the company: what it does, who it is for */
+.lede{max-width:470px}
+.names-in{display:flex;align-items:center;gap:64px}.names-in>p{flex:none;width:130px;font-size:15px;line-height:21px;color:var(--soil-2)}.names .names-in ul{flex:1}
+.map svg{clip-path:inset(0 0 1px 1px)}
+.what{padding:136px 0 104px}.what h2{font-size:92px}.what-note{margin-top:36px;max-width:500px;font-size:20px;line-height:30px}
+.flow{height:500px;margin-top:88px}.flow>svg{display:block;width:100%;height:100%;overflow:visible}
+.record{padding:120px 0 136px}.record-note{max-width:330px;grid-column:1/5}
+.jobs{padding:40px 0 160px}.training{padding:200px 0 136px}.yard{margin-top:112px}.results{padding:160px 0 160px}
+.poster .def{width:320px}
+.who-for{position:relative;background:var(--lilac);padding:216px 0 152px}.who-in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);margin-top:80px;align-items:start}
+.who-list{grid-column:1/7;display:grid}.who-list button{position:relative;height:88px;text-align:left;font-size:26px;letter-spacing:-.025em;color:#6d5160;border-top:1px solid rgba(54,16,10,.18);padding-left:0;transition:color .25s,padding .35s var(--ease)}.who-list button:last-child{border-bottom:1px solid rgba(54,16,10,.18)}
+.who-list button:hover{color:var(--soil)}.who-list [aria-pressed=true]{color:var(--soil);padding-left:32px}.who-list button:before{content:"";position:absolute;left:0;top:37px;width:14px;height:14px;background:var(--soil);transform:scale(0);transition:transform .35s var(--ease)}.who-list [aria-pressed=true]:before{transform:none}
+.case{grid-column:7/13;margin-left:24px;height:441px;background:#fff;border-radius:10px;box-shadow:var(--surf);display:grid;grid-template-rows:1fr 60px;overflow:hidden}.c-in{padding:28px;display:flex;flex-direction:column;animation:rise .45s var(--ease) both}
+.case .who svg{width:18px;height:18px;fill:none;color:var(--soil)}.c-q{font-size:32px;line-height:39px;letter-spacing:-.03em;margin-top:28px;text-wrap:balance}
+.case ul{margin-top:auto;padding:0;list-style:none;display:grid;gap:12px;font-size:17px;line-height:24px}.case li{display:flex;gap:12px;align-items:center}.case li svg{width:18px;height:18px;color:#36864b;flex:none}
+.c-f{display:flex;justify-content:space-between;align-items:center;padding:0 28px;border-top:1px solid var(--hair);background:#fbf8f1;font-size:16px}.c-f span{color:var(--soil-2)}.c-f b{font-weight:600}
+.tile.rig{padding:32px}.tile.rig .big{margin:0;position:relative;z-index:2}.tile.rig p:not(.big){margin-top:14px;z-index:2;max-width:none}.tile.rig img{width:700px;right:24px}
+.start .terms{max-width:430px}
+@media(max-width:1180px){.what h2{font-size:80px}.nav nav{gap:18px}.who-list button{font-size:21px}.case{margin-left:0}.c-q{font-size:27px;line-height:34px}.names-in{gap:36px}.tile.rig img{width:600px}.record-note{max-width:270px}}
+@media(max-width:860px){.what{padding:88px 0 56px}.what h2{font-size:clamp(33px,9.6vw,72px)}.what-note{margin-top:22px;font-size:18px;line-height:27px}.flow{height:400px;margin-top:48px}
+ .names-in{display:block}.names-in>p{width:auto;margin-bottom:20px}
+ .record{padding:72px 0 88px}.record-note{grid-column:1/-1;max-width:480px}.jobs{padding:24px 0 104px}.training{padding:120px 0 88px}.yard{margin-top:64px}.results{padding:96px 0 88px}
+ .who-for{padding:120px 0 88px}.who-for h2{font-size:clamp(32px,9.4vw,72px)}.who-in{margin-top:40px}.who-list,.case{grid-column:1/-1}.who-list button{height:54px;font-size:19px}.who-list button:before{top:20px}.who-list [aria-pressed=true]{padding-left:26px}.case{margin-top:28px;height:414px}.c-in{padding:20px}.c-f{padding:0 20px}.c-q{font-size:26px;line-height:32px;margin-top:22px}.case ul{font-size:16px}
+ .tile.rig{padding:24px;min-height:300px}.tile.rig img{width:560px;right:16px}}
+.tile.rig small{position:relative;z-index:2}
+@media(max-width:860px){.tile.rig{min-height:356px}}
+.record-note,.what-note,.names-in>p{text-wrap:pretty}
+@media(min-width:861px) and (max-width:1180px){.record-note{max-width:320px;text-wrap:balance}}
