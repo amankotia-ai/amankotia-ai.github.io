@@ -103,7 +103,7 @@ h1{font-size:92px;line-height:.92}h2{font-size:76px}em{font-style:italic;letter-
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline;text-underline-offset:4px}.foot .brand{grid-column:1/4;align-self:start}.foot p{grid-column:span 2}.foot .credit{grid-column:10/13;font-size:14px;line-height:21px;color:var(--soil-2)}.credit a{text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:1320px){:root{--side:40px}h1{font-size:80px}.names ul{gap:20px}.names img{max-width:120px}}
-@media(max-width:1180px){.hero{height:auto;padding-bottom:300px}.hero-grid{padding-top:120px;row-gap:40px}.hero-copy,.desk{grid-column:1/-1}.hero-copy h1 .d{display:none}.lede{max-width:560px}
+@media(max-width:1180px){.hero{height:auto;padding-bottom:300px}.hero-grid{padding-top:120px;row-gap:40px}.hero-copy,.desk{grid-column:1/-1}.lede{max-width:560px}
  .nav nav{gap:22px}.map{height:460px}.tile .big{font-size:68px}.start h2,h2{font-size:64px}.start-in>div{grid-column:1/-1;margin-bottom:40px}.permit{grid-column:6/13}.training-copy{grid-column:1/6}}
 @media(max-width:860px){:root{--side:20px;--u:20px;--gut:12px}body{font-size:16px}h1{font-size:clamp(46px,13.4vw,64px)}h2,.start h2{font-size:clamp(42px,11.5vw,56px)}
  .nav-in{grid-template-columns:1fr auto}.signin{display:none}.burger{display:grid;gap:7px;width:40px;height:40px;place-content:center}.burger i{width:20px;height:1.5px;background:var(--soil);transition:transform .25s}.burger[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
@@ -247,3 +247,9 @@ h1{font-size:92px;line-height:.92}h2{font-size:76px}em{font-style:italic;letter-
 .told{height:50px;align-items:center;padding:0 18px;border-radius:6px;background:var(--well)}
 @media(max-width:860px){.told{padding:0 10px}.opt-h{font-size:17px}}
 .slip .stage img{width:338px;right:17px}.more,.poster .more{border-radius:6px}
+
+/* headlines: four even lines beside the panel and on phones, two even lines when the panel sits below */
+.n{display:none}.tally{text-wrap:balance}
+@media(max-width:1180px){.hero-copy h1{font-size:min(10vw,108px)}.hero-copy h1 .q{display:none}}
+@media(max-width:860px){.n{display:inline}h2,.start h2{font-size:clamp(35px,11vw,72px)}.record h2{font-size:clamp(42px,13.2vw,88px)}}
+@media(max-width:599px){.hero-copy h1{font-size:clamp(48px,15.5vw,84px)}.hero-copy h1 .q{display:inline}}
