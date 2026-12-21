@@ -118,7 +118,7 @@ function view(c, frame, o = {}) {
   v.draw = (cam = v.cam) => render(x, 0, 0, v.w, v.h, v.D, cam); v.part = (X, Y, w, h, cam) => render(x, X, Y, w, h, v.D, cam);
   const paint = dt => { x.setTransform(v.D, 0, 0, v.D, 0, 0); frame(v, dt); v.fresh = false; };
   const size = () => { v.D = Math.min(devicePixelRatio || 1, 2) * scale; v.w = c.clientWidth; v.h = c.clientHeight; if (!v.w) return; c.width = Math.round(v.w * v.D); c.height = Math.round(v.h * v.D); v.fresh = true; if (data) { v.busy ? 0 : paint(0); } };
-  const loop = n => { raf = 0; if (!v.on || document.hidden || !data) return; const dt = Math.min(.05, (n - last) / 1000 || 0); if (n - last > 26 && last) { if (++slow > 24 && scale > .6) { scale *= .8; slow = 0; views.forEach(q => q.size()); } } else slow = Math.max(0, slow - 1); last = n; v.t += dt; paint(dt); raf = requestAnimationFrame(loop); };
+  const loop = n => { raf = 0; if (!v.on || document.hidden || !data) return; const dt = Math.min(.05, (n - last) / 1000 || 0); /* laptops saving battery hold every page at a steady 30 frames a second (33 ms): that is not slow, so stay sharp */ if (n - last > 40 && last) { if (++slow > 24 && scale > .6) { scale *= .8; slow = 0; views.forEach(q => q.size()); } } else slow = Math.max(0, slow - 1); last = n; v.t += dt; paint(dt); raf = requestAnimationFrame(loop); };
   v.size = size; v.wake = () => { if (v.on && data && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
   new ResizeObserver(size).observe(c); new IntersectionObserver(e => { v.on = e[0].isIntersecting; v.wake(); }, { rootMargin: o.margin || '0px' }).observe(c); document.addEventListener('visibilitychange', v.wake); views.add(v); return v;
 }
