@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case45 homepage concept by Abhishek Mankotia</title>
+<meta name="description" content="An independent homepage and brand concept for Case45, AI that reads tumour slides to predict how a cancer will behave.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case45 homepage concept by Abhishek Mankotia">
+<meta property="og:description" content="An independent homepage and brand concept for Case45, AI that reads tumour slides to predict how a cancer will behave.">
+<meta property="og:url" content="https://www.amankotia.com/for/case-45">
+<meta property="og:image" content="https://www.amankotia.com/for/case-45/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.__POSTHOG_QUIET__ = true;</script>
+<script defer src="/posthog-init.js"></script>
+<link rel="preload" href="/for/case-45/fonts/SpecialGothic-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/for/case-45/img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/for/case-45/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Case45 home"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"></a>
+  <nav aria-label="Main"><a href="#dive">How it works</a><a href="#evidence">Evidence</a><a href="#questions">Who it is for</a><a href="#name">Our name</a><a href="https://jobs.case45.com">Careers</a></nav>
+  <a class="pill dark" href="mailto:info@case45.com">Get in touch</a>
+</header>
+
+<main id="main">
+<div id="top" class="stage" role="img" aria-label="A drawing of a tumour slide: packed cancer cells, immune cells gathered at their edges, and the tissue between. A round lens moves along the tumour edge and shows the cells there. On the right, dotted lines show where the edge may go next.">
+  <canvas id="front"></canvas>
+  <div class="side"><canvas id="curve"></canvas><canvas id="flock"></canvas></div>
+</div>
+
+<section class="row title">
+  <h1>Predicting cancer’s next&nbsp;move</h1>
+  <div>
+    <p>We are a cancer AI company. Our software reads the tumour slide almost every patient already has, and predicts how the cancer may progress and which treatments may help.</p>
+    <a class="pill blue" href="#dive">See how it reads a slide <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a>
+  </div>
+</section>
+
+<div class="bar" id="bar"><div><span id="barname">How it works</span><i id="barline"></i></div></div>
+
+<section class="dive" id="dive" data-name="How it works"><div class="pin">
+  <header class="head ask" id="ask">
+    <h2>What one slide can tell you</h2>
+    <p>No new biopsy and no special stain. It starts with the pink and purple slide made at diagnosis.</p>
+  </header>
+  <div class="deep"><canvas id="plunge" role="img" aria-label="A camera moves from a whole glass slide, stained pink and purple, down to its single cells. The stain turns into a drawing as the software reads it."></canvas>
+    <div class="hud" id="hud"><strong id="hudn">0</strong><span id="hudl">cells found on this slide</span></div></div>
+  <ol class="row cells">
+    <li class="on"><b>01</b><div class="art" data-art="slide"></div><h3>The slide</h3><p>A thin slice of the tumour, dyed and scanned.</p></li>
+    <li><b>02</b><div class="art" data-art="cells"></div><h3>Every cell</h3><p>The software finds each cell and works out what kind it is.</p></li>
+    <li><b>03</b><div class="art" data-art="edge"></div><h3>Where they sit</h3><p>It measures how close immune cells get to the cancer.</p></li>
+    <li><b>04</b><div class="art" data-art="next"></div><h3>What comes next</h3><p>It predicts progression, and the response to treatment.</p></li>
+  </ol>
+</div></section>
+
+<section class="row story">
+  <div class="text">
+    <h2>Two tumours can hold the same number of immune cells and behave differently</h2>
+    <p>What matters is where those cells are. Some get inside the tumour. Some gather at its edge. Some never reach it. All three are on this slide. Drag it, zoom in, and point at any cell.</p>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="tools">
+      <div class="seg where" role="group" aria-label="Go to a pattern"><button aria-pressed="false">Inside</button><button aria-pressed="true">At the edge</button><button aria-pressed="false">Shut out</button></div>
+      <div class="seg layer" role="group" aria-label="What to show"><button aria-pressed="false">Stain</button><button aria-pressed="true">Cells</button><button aria-pressed="false">Distance</button></div>
+    </div>
+    <div class="glass">
+      <div class="label"><img src="/for/case-45/img/mark-white.svg" alt=""><canvas id="map" title="Go to a place on the slide"></canvas><p>Solid tumour<br>H&amp;E stain</p><p>Case 045<br>Block A2</p></div>
+      <div class="field">
+        <canvas id="tissue" tabindex="0" role="img" aria-label="The slide under a microscope. Drag or use the arrow keys to move, plus and minus to zoom, and point at a cell to measure it."></canvas>
+        <div class="card" id="card"></div>
+        <div class="zoom"><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M2.5 8h11"/></svg></button><button id="zall" aria-label="Show the whole slide"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div>
+      </div>
+    </div>
+    <div class="read">
+      <div><strong id="n0">0</strong><span>inside</span></div><div><strong id="n1">0</strong><span>at the edge</span></div><div><strong id="n2">0</strong><span>shut out</span></div>
+      <p id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<section class="row model">
+  <h3>One model, not one per drug</h3>
+  <p>Most tests are built for one cancer and one treatment. Case45 uses a single model across solid tumours and drug classes. It is tested on trials it has never seen, with no retraining for each one.</p>
+</section>
+
+<section class="row head" id="evidence" data-name="Evidence">
+  <h2>Tested on real trials</h2>
+  <p>Three published studies, read from slides that already existed.</p>
+</section>
+<section class="row lead">
+  <div class="say">
+    <p class="for">APHINITY, 4,262 slides</p>
+    <h3><strong>54%</strong> fewer events with a second drug, in tumours our AI scored as rich in immune cells</h3>
+  </div>
+  <div class="why">
+    <p>Some patients with HER2-positive breast cancer have pertuzumab on top of standard treatment after surgery. On average it helps a little. In these patients it helped far more.</p>
+    <p>Scoring by eye and by other software showed the same pattern.</p>
+    <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42636838/">The Lancet Oncology, September 2026</a>
+    <p class="note">An event is the cancer returning, a new cancer, or death. Tumours rich in immune cells, hazard ratio 0.46. <a href="https://sabcs.org/events/2025/general-session-1/">SABCS 2025</a></p>
+  </div>
+</section>
+<figure class="pair" id="pair">
+  <canvas id="events" role="img" aria-label="The same piece of tumour twice. On the left 100 cells are marked, one for each event without pertuzumab. On the right 46 are marked, and 54 are dotted outlines."></canvas>
+  <div class="row nums">
+    <div><p><b>100</b>without pertuzumab</p><p class="k"><i class="on"></i>Each solid cell is one event</p></div>
+    <div><p><b data-to="46">100</b>with pertuzumab</p><p class="k"><i></i>54 that did not happen</p></div>
+  </div>
+</figure>
+<section class="row duo">
+  <article>
+    <div class="art scene" data-art="seven"><canvas id="seven" role="img" aria-label="Seven glass slides, one from each trial, all read by the same line"></canvas></div>
+    <p class="for">CATALINA, 1,356 patients</p>
+    <h3>Seven trials, no retraining</h3>
+    <p>Researchers ran locked AI models on slides from triple-negative breast cancer trials. A higher immune score went with better survival. The authors see most use where no specialist score is available.</p>
+    <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42636839/">The Lancet Oncology, September 2026</a>
+  </article>
+  <article>
+    <div class="art scene" data-art="both"><canvas id="both" role="img" aria-label="Scored by eye, a link shows in one group. Scored by our AI, it shows in both"></canvas></div>
+    <p class="for">NSABP B-41, 262 patients</p>
+    <h3>A link to response in both groups</h3>
+    <p>The AI score was linked to a complete response before surgery, whether or not the cancer was driven by oestrogen. Scoring by eye showed the link in one group only.</p>
+    <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42135347/">npj Breast Cancer, May 2026</a>
+  </article>
+</section>
+<p class="row open"><b>Still open</b><span>All three look back at finished trials. New studies need to confirm the results before they guide care.</span></p>
+
+<div class="row strip" aria-hidden="true"><canvas id="strip2"></canvas></div>
+
+<section class="row head" id="questions" data-name="Who it is for">
+  <h2>Bring it a question</h2>
+  <p>The same reading helps three people who look at the same slide for different reasons.</p>
+</section>
+<section class="row who">
+  <article><div class="art scene" data-art="group"><canvas id="group" role="img" aria-label="Twenty-five round samples of tumour, one from each patient. Ten, rich in immune cells, turn blue and gather together"></canvas></div><p class="for">Drug developers</p><h3>Which patients did this trial really&nbsp;help?</h3><p>Go back to the slides from a finished trial and look for the group that gained.</p></article>
+  <article><div class="art scene" data-art="path"><canvas id="path" role="img" aria-label="A thin strand of tissue from a biopsy needle. A lens reads it from one end, and the stain turns into a drawing behind it"></canvas></div><p class="for">Oncologists</p><h3>Will this treatment help the person in front of me?</h3><p>Read the biology of one tumour before the first cycle, from tissue that already exists.</p></article>
+  <article><div class="art scene" data-art="count"><canvas id="count" role="img" aria-label="One field of cells. On one side the pink stain with each immune cell circled, on the other the drawing with each one numbered. Move the line to compare them"></canvas></div><p class="for">Pathologists</p><h3>Does the count hold up against my own eye?</h3><p>See every cell the software counted, and check it against the slide.</p></article>
+</section>
+
+<section class="name" id="name" data-name="Our name">
+  <div class="row told">
+    <p class="for">Why Case45</p>
+    <blockquote>“An ailment with which I&nbsp;will <span id="verdict">contend.”</span></blockquote>
+    <figure id="papyrus"><canvas id="scroll" role="img" aria-label="The papyrus, open at Case 45. A line runs from the quote to the verdict on the scroll."></canvas></figure>
+    <p>Some 3,600 years ago, an Egyptian scribe copied out 48 cases for surgeons. Case 45 describes bulging masses in the breast. It may be the oldest record of cancer.</p>
+    <p>The cases carry one of three verdicts: one I will treat, one I will contend with, one not to be treated. The scroll has no cure for Case 45. It still says <em>contend</em>. So do we.</p>
+    <p class="note">Edwin Smith Papyrus, translated by James Henry Breasted, 1930</p>
+  </div>
+</section>
+
+<section class="row facts" id="company" data-name="Company">
+  <article><h3>London and Houston</h3><p>Our team is in King’s Cross. Our CLIA-certified, CAP-accredited lab is in Houston, Texas.</p></article>
+  <article><h3>$7.4M seed</h3><p>Led by Modi Ventures, with Verve Ventures and MBX Capital. <a href="https://www.case45.com/seed">Read the announcement</a></p></article>
+  <article><h3>Khalid AbdulJabbar, PhD</h3><p>Founder and CEO, with Isaac, Haixi, Hermanni, Thomas, Marco and Jiaqi. <a href="https://jobs.case45.com">See open roles</a></p></article>
+</section>
+
+<canvas id="whole" role="img" aria-label="The whole glass slide, with a lens moving across the tissue"></canvas>
+<section class="row end"><h2>What would you ask a slide?</h2><a class="pill blue" href="mailto:info@case45.com">Get in touch</a></section>
+</main>
+
+<footer class="row foot"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"><p>5 Beaconsfield Street, King’s Cross<br>London N1C 4EW</p><p>2450 Holcombe Blvd, Suite J-234<br>Houston, TX 77021</p><p><a href="mailto:info@case45.com">info@case45.com</a><br><a href="mailto:ir@case45.com">ir@case45.com</a></p><p class="credit">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Case45.</p></footer>
+<script src="/for/case-45/slide.js" defer></script><script src="/for/case-45/scenes.js" defer></script><script src="/for/case-45/app.js" defer></script>
+</body>
+</html>
