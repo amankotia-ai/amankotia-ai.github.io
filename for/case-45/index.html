@@ -89,27 +89,23 @@
   <p>Most tests are built for one cancer and one treatment. Case45 uses a single model across solid tumours and drug classes. It is tested on trials it has never seen, with no retraining for each one.</p>
 </section>
 
-<section class="row head" id="evidence" data-name="Evidence">
-  <h2>Tested on real trials</h2>
-  <p>Three published studies, read from slides that already existed.</p>
-</section>
-<section class="row lead">
+<section class="row proof" id="evidence" data-name="Evidence">
   <div class="say">
-    <p class="for">APHINITY, 4,262 slides</p>
-    <h3><strong>54%</strong> fewer events with a second drug, in tumours our AI scored as rich in immune cells</h3>
+    <h2>Tested on real trials</h2>
+    <p>Three published studies, read from slides that already existed.</p>
+    <p>The largest is APHINITY, with 4,262 slides. After surgery for HER2-positive breast cancer, some patients had pertuzumab on top of standard treatment. On average it helped a little. In tumours rich in immune cells, it helped far more.</p>
   </div>
-  <div class="why">
-    <p>Some patients with HER2-positive breast cancer have pertuzumab on top of standard treatment after surgery. On average it helps a little. In these patients it helped far more.</p>
-    <p>Scoring by eye and by other software showed the same pattern.</p>
-    <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42636838/">The Lancet Oncology, September 2026</a>
-    <p class="note">An event is the cancer returning, a new cancer, or death. Tumours rich in immune cells, hazard ratio 0.46. <a href="https://sabcs.org/events/2025/general-session-1/">SABCS 2025</a></p>
-  </div>
+  <p class="big"><strong>54%</strong> fewer events with pertuzumab, in tumours our AI scored as rich in immune cells</p>
 </section>
 <figure class="pair" id="pair">
   <canvas id="events" role="img" aria-label="The same piece of tumour twice. On the left 100 cells are marked, one for each event without pertuzumab. On the right 46 are marked, and 54 are dotted outlines."></canvas>
   <div class="row nums">
     <div><p><b>100</b>without pertuzumab</p><p class="k"><i class="on"></i>Each solid cell is one event</p></div>
     <div><p><b data-to="46">100</b>with pertuzumab</p><p class="k"><i></i>54 that did not happen</p></div>
+  </div>
+  <div class="row fine">
+    <p>An event is the cancer returning, a new cancer, or death. Hazard ratio 0.46. Scoring by eye and by other software showed the same pattern.</p>
+    <p><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42636838/">The Lancet Oncology, September 2026</a><a class="ref" href="https://sabcs.org/events/2025/general-session-1/">SABCS 2025</a></p>
   </div>
 </figure>
 <section class="row duo">

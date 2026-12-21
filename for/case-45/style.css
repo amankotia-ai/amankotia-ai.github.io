@@ -3,7 +3,7 @@
 :root{--blue:#00378a;--b10:#e6ebf3;--b20:#ccd7e8;--b30:#b3c3dc;--b5:#f2f5f9;--ink:#000;--text:#333;--mute:#5c5c5c;--paper:#fff;--link:#235f63;
 --rule:#ccd7e8;--w:min(1160px,calc(100vw - 2*var(--gut)));--gut:max(20px,9.6vw);--pad:32px;--nav:64px}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 44px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 38px);-webkit-text-size-adjust:100%}
 body{font:400 17px/1.5 "Special Gothic",Helvetica,Arial,sans-serif;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip;font-feature-settings:"tnum"}
 img,canvas,svg{display:block}ol{list-style:none;padding:0}a{color:inherit}
 h1,h2,h3,blockquote{color:var(--ink);font-weight:400;text-wrap:balance}
@@ -81,18 +81,18 @@ main{background:radial-gradient(circle,#b3c3dc .8px,transparent 1.1px) center to
 .read strong{display:block;font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em;color:var(--blue)}.read strong::after{content:"%";font-size:.55em;margin-left:2px}
 .read span{font-size:15px;color:var(--text)}.read p{font-size:18px;line-height:1.4;color:var(--ink);min-height:2.8em;align-self:center}
 
-.lead{display:grid;grid-template-columns:1fr 1.32fr}
-.lead .say{padding:40px var(--pad) 48px;border-right:1px solid var(--rule)}
-.lead h3{font-size:27px;line-height:1.18;letter-spacing:-.014em;margin:18px 0 22px}
-.lead strong{display:block;font-weight:400;font-size:clamp(88px,9.4vw,136px);line-height:.86;letter-spacing:-.045em;color:var(--blue);margin:0 0 18px -5px}
-.lead h3~p+p{margin-top:12px}
+/* one result, told once: the words above and the picture below share the same middle line, so 54% stands over the half it describes */
+.proof{display:grid;grid-template-columns:1fr 1fr;padding:60px 0 40px}.proof>*{padding-inline:var(--pad)}
+.proof .say{display:flex;flex-direction:column}.proof h2{margin:-.17em 0 auto;padding-bottom:26px;white-space:nowrap}.proof .say p{font-size:18.5px;line-height:1.46;max-width:500px}.proof .say p+p{margin-top:12px}.proof h2+p{color:var(--ink)}
+.proof .big{color:var(--ink);font-size:clamp(23px,1.9vw,27px);line-height:1.2;letter-spacing:-.014em;max-width:530px;text-wrap:balance}
+.proof strong{display:block;font-weight:400;font-size:clamp(150px,15.4vw,222px);line-height:.74;letter-spacing:-.055em;color:var(--blue);margin:0 0 34px -.055em}
 .ref,.note a,.facts a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 .ref{display:inline-block;font-size:16px;margin-top:22px}
 figure{margin:0}
 .note{font-size:14px;line-height:1.45;color:var(--mute);margin-top:22px}
-.lead .why{padding:40px var(--pad) 44px;font-size:18.5px;line-height:1.48;max-width:640px}.lead .why p+p{margin-top:14px}.lead .why .note{font-size:15px;margin-top:20px}
-#events{display:block;width:100%;height:clamp(400px,36vw,620px);cursor:crosshair}
-.nums{display:grid;grid-template-columns:1fr 1fr}.nums>div{padding:24px var(--pad) 32px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}.nums>div+div{border-left:1px solid var(--rule)}
+#events{display:block;width:100%;height:clamp(340px,calc(100svh - 560px),36vw);cursor:crosshair}
+.nums{display:grid;grid-template-columns:1fr 1fr}.nums>div{padding:22px var(--pad) 18px;display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.fine{display:grid;grid-template-columns:1fr 1fr;padding:0 0 30px}.fine::before,.fine::after{display:none}.fine p{padding-inline:var(--pad);font-size:15px!important;line-height:1.45;display:block!important;color:var(--mute)!important}.fine .ref{margin:0 26px 0 0;font-size:15px}
 .pair p{color:var(--ink);font-size:18px;display:flex;align-items:baseline;gap:12px}
 .pair b{font-weight:400;font-size:64px;line-height:1;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
 .pair .k{font-size:15px;color:var(--mute);gap:9px;align-items:center}
@@ -128,10 +128,10 @@ em{font-style:normal;border-bottom:2px dotted}
 .foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
 
 @media(min-width:1001px) and (max-width:1220px){.told>p{max-width:350px}}
-@media(max-width:1000px){blockquote{font-size:clamp(50px,10vw,88px);margin-bottom:12px}#papyrus{position:relative;height:460px;margin-bottom:34px}.told>p{max-width:600px}.duo svg text{font-size:21px}.lead{grid-template-columns:1fr}.lead .say{border-right:0;padding-bottom:0}.lead .why{align-self:start}:root{--gut:20px;--pad:24px}.nav nav{gap:20px}.cells li{padding-inline:16px}.read{grid-template-columns:repeat(3,1fr);row-gap:20px}.read p{grid-column:1/-1}.foot{grid-template-columns:1fr 1fr}.who h3{font-size:22px}}
+@media(max-width:1000px){blockquote{font-size:clamp(50px,10vw,88px);margin-bottom:12px}#papyrus{position:relative;height:460px;margin-bottom:34px}.told>p{max-width:600px}.duo svg text{font-size:21px}.proof .say p{font-size:17px}.nums>div{display:block}.pair .k{margin-top:10px}:root{--gut:20px;--pad:24px}.nav nav{gap:20px}.cells li{padding-inline:16px}.read{grid-template-columns:repeat(3,1fr);row-gap:20px}.read p{grid-column:1/-1}.foot{grid-template-columns:1fr 1fr}.who h3{font-size:22px}}
 @media(max-width:720px){#papyrus{height:390px;margin-bottom:26px}:root{--gut:12px;--pad:18px;--nav:58px}.nav{padding:0 16px;justify-content:space-between}.nav nav{display:none}.logo img{height:36px}
 .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 104px;height:min(440px,54svh)}.side{grid-template:1fr/1fr 1fr;border-left:0;border-top:1px solid var(--blue)}
-.head,.who,.facts,.duo,.model{grid-template-columns:1fr}.model{gap:14px;padding-block:32px 36px}.nums>div{display:block;padding-block:18px 24px}.pair b{font-size:48px}.pair p{font-size:16px;flex-wrap:wrap}.pair .k{margin-top:8px;font-size:14px;flex-wrap:nowrap}#events{height:150vw}#seven{height:180px}#both{height:300px}.duo article+article{box-shadow:0 -1px var(--rule)}.open{grid-template-columns:1fr;gap:4px}.title h1{padding-block:24px 22px;font-size:clamp(44px,13vw,60px);white-space:normal}.title>div{display:block;padding-block:20px 26px}.title p{margin-bottom:20px}
+.head,.who,.facts,.duo,.model,.proof,.fine{grid-template-columns:1fr}.proof{padding:52px 0 32px;gap:44px}.proof h2{padding-bottom:18px;white-space:normal}.proof strong{font-size:44vw;margin-bottom:26px}.fine{gap:14px;padding-bottom:28px}.fine .ref{display:table;margin-top:6px}.model{gap:14px;padding-block:32px 36px}.nums>div{display:block;padding-block:18px 24px}.pair b{font-size:48px}.pair p{font-size:16px;flex-wrap:wrap}.pair .k{margin-top:8px;font-size:14px;flex-wrap:nowrap}#events{height:150vw}#seven{height:180px}#both{height:300px}.duo article+article{box-shadow:0 -1px var(--rule)}.open{grid-template-columns:1fr;gap:4px}.title h1{padding-block:24px 22px;font-size:clamp(44px,13vw,60px);white-space:normal}.title>div{display:block;padding-block:20px 26px}.title p{margin-bottom:20px}
 .head{padding:52px 0 32px;gap:16px}.ask{padding:28px 0 0;gap:12px}.ask p{font-size:17px}.strip{height:110px}.story{padding:56px 0 48px}.viewer{margin:36px 0 0;padding-inline:12px}.read p{min-height:0}
 .who article+article,.facts article+article{border-left:0;border-top:1px solid var(--rule)}.who article{padding-bottom:36px}.who canvas{height:calc(var(--w)*.94)}
 .glass{grid-template-columns:1fr}.label{flex-direction:row;padding:12px 14px;align-items:center;font-size:13px;gap:16px}.label img{width:36px;margin:0}#tissue{aspect-ratio:.86}
