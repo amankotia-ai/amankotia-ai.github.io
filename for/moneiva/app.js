@@ -135,25 +135,17 @@ const JOBS=[
 $('#posters').innerHTML=JOBS.map((j,i)=>`<article class="poster p-${j.img}${i?'':' on'}"><img src="/for/moneiva/img/${j.img}.webp" alt="${j.alt}" loading="lazy"><button class="head" aria-expanded="${!i}"><h3>${j.v}</h3><span class="def">${j.d}</span><span class="more">${ic('arrow')}</span></button><div class="slip">${j.ui}</div></article>`).join('');
 $$('.poster').forEach(p=>$('.head',p).onclick=()=>$$('.poster').forEach(q=>{const on=q==p;q.classList.toggle('on',on);$('.head',q).setAttribute('aria-expanded',on)}));
 
-/* ---------- built for how you run: one situation, two answers ---------- */
-const gate=up=>`<div class="gate${up?' up':''}"><img src="/for/moneiva/img/truck-blue.webp" alt=""><svg viewBox="0 0 150 190" aria-hidden="true"><path d="M92 62h58v128H92z" fill="#fff" stroke="#36100a" stroke-width="2"/><path d="M84 50h66v13H84z" fill="#36100a"/><path d="M106 82h44v42h-44z" fill="${up?'#ffe14a':'#36100a'}" stroke="#36100a" stroke-width="2"/><path d="M62 104h14v86H62z" fill="#36100a"/><g class="arm"><path d="M-76 108H70v12H-76z" fill="#fff" stroke="#36100a" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${-74+i*36} 109h18v10h-18z" fill="#b3341c"/>`).join('')}</g></svg></div>`;
-const DAYS=`<div class="days"><p>Settled in nine days</p><div>${Array.from({length:9},(_,i)=>`<i>${i+1}</i>`).join('')}</div></div>`;
-const CREDIT='<div class="credit"><p><span>Credit note</span><span>9:12 AM</span></p><b>$38.00</b><p><span>Riverbend Grocery</span><span>Sent</span></p></div>';
-const spokes=Array.from({length:8},(_,i)=>`<circle cx="${100+44*Math.cos(i*Math.PI/4)}" cy="${100+44*Math.sin(i*Math.PI/4)}" r="8" fill="#36100a"/>`).join('');
-const RIM=`<div class="rim"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#36100a"/><circle cx="100" cy="100" r="68" fill="#e9e4dc"/><circle cx="100" cy="100" r="68" fill="none" stroke="#b9aca2" stroke-width="5"/>${spokes}<circle cx="100" cy="100" r="22" fill="#b9aca2"/><path d="M121 91l14-3 5-14 13 1 6-8" fill="none" stroke="#b3341c" stroke-width="5"/></svg></div>`;
-const JOIN='<div class="join"><div class="who"><i>D</i><p><b>Dana, day dispatch</b><span>Joined the call in 12 seconds</span></p></div>'+TALK+'</div>';
-const VS=[
- ['Your best people','A truck is 40 minutes late to Cedar Hollow Foods.','Rebook the dock for tomorrow.',gate(0),'Call Pete at the gate. He’ll wait.','Learned from Dana, 14 years in dispatch',gate(1)],
- ['Your rules','Riverbend Grocery is short $38 of apples.','Open a claim and wait.',DAYS,'Credit it now. It’s under $50.','Learned from page 4 of your claims policy',CREDIT],
- ['Its limits','A driver asks if a cracked rim is safe to drive on.','Tell him it should be fine.',RIM,'Don’t guess. Get Dana on the line.','Safety calls always go to a person',JOIN]];
-const versus=$('#versus');
-versus.innerHTML=`<div class="v-ask"><div class="chan" role="group" aria-label="What Moneiva learns">${VS.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('')}</div><p class="v-q" aria-live="polite"></p></div><div class="v-side v-avg"></div><div class="v-side v-you"></div>`;
-function compare(i){const v=VS[i];$$('.chan button',versus).forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
-  $('.v-q',versus).innerHTML=`<span>${v[1]}</span>`;
-  $('.v-avg',versus).innerHTML=`<h3>AI that knows the industry</h3><p class="v-do">${v[2]}</p><div class="v-art">${v[3]}</div>`;
-  $('.v-you',versus).innerHTML=`<h3>AI that knows you</h3><p class="v-do">${v[4]}</p><p class="v-src">${v[5]}</p><div class="v-art">${v[6]}</div>`}
-$$('.chan button',versus).forEach(b=>b.onclick=()=>compare(+b.dataset.i));compare(0);
-new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){versus.classList.add('in');ob.disconnect()}},{threshold:.5}).observe(versus);
+/* ---------- built for your operation: the industry playbook, corrected by your own people ---------- */
+const PEN=['M0 6C18 3.5 34 6.800 52 5S84 3.200 100 4.600','M0 4.400C22 6.600 40 3.400 60 5.200S88 6.400 100 4','M0 5.600C14 4 38 5.800 58 4.200S86 5 100 5.800','M0 5C26 3.200 46 6.600 66 4.800S90 4 100 5.400'];
+const cut=(t,n)=>`<s>${t}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="${PEN[n]}" vector-effect="non-scaling-stroke"/></svg></s>`;
+const PLAY=[
+ ['Late truck','Rebook the dock for tomorrow.','Call Pete at the gate. He’ll wait.','Dana, 14 years in dispatch'],
+ ['Short order','Open a claim and wait.','Under $50? Credit it today.','Your claims policy, page 4'],
+ ['Cracked rim','Tell the driver what the manual says.','Don’t advise. Get a person.','Your safety team']];
+$('#sheet').innerHTML=`<header class="fix"><p>Dispatch playbook</p><p>${cut('Industry standard',3)}<ins>Northfork Logistics</ins></p></header>`
+ +PLAY.map((p,i)=>`<div class="fix"><h3>${p[0]}</h3><p>${cut(p[1],i)}<ins>${p[2]}</ins></p><small>${p[3]}</small></div>`).join('');
+const pen=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('fixed');pen.unobserve(x.target)}}),{threshold:.7,rootMargin:'0px 0px -8% 0px'});
+$$('#sheet .fix').forEach(f=>pen.observe(f));
 
 /* ---------- training: permissions recolour the day ---------- */
 const RULES=[['Confirm a pickup',96,'act'],['Chase a driver',58,'act'],['Move a dock appointment',28,'ask'],['Book a new carrier',16,'ask'],['Take a safety call',2,'watch',1]];
