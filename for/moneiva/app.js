@@ -135,50 +135,68 @@ const JOBS=[
 $('#posters').innerHTML=JOBS.map((j,i)=>`<article class="poster p-${j.img}${i?'':' on'}"><img src="/for/moneiva/img/${j.img}.webp" alt="${j.alt}" loading="lazy"><button class="head" aria-expanded="${!i}"><h3>${j.v}</h3><span class="def">${j.d}</span><span class="more">${ic('arrow')}</span></button><div class="slip">${j.ui}</div></article>`).join('');
 $$('.poster').forEach(p=>$('.head',p).onclick=()=>$$('.poster').forEach(q=>{const on=q==p;q.classList.toggle('on',on);$('.head',q).setAttribute('aria-expanded',on)}));
 
-/* ---------- built for your operation: one day, driven by the scroll ---------- */
-{
-const DAY=[
- {at:370,nm:'Your rules',h:'your rules.',via:'Sample email',ask:'Riverbend Grocery is short $38 of apples.',art:'<div class="a-sum"><b>$38.00</b><span>Credited today</span></div>',why:'You credit anything under $50 the same day.',src:'Learned from your claims policy'},
- {at:700,nm:'Your exceptions',h:'your exceptions.',via:'Sample check call',ask:'Luis has missed two check calls.',art:'<div class="a-text"><p>All good, Luis?</p><p>Rolling. There by 2:15.</p></div>',why:'He never picks up while driving, so it texted.',src:'Learned from your carrier notes'},
- {at:980,nm:'Your people',h:'who to call.',via:'Sample late truck',ask:'A truck is 40 minutes late to Cedar Hollow.',art:`<div class="a-call"><p><b>Pete, the gate</b><span>He’ll hold the door</span></p>${TALK}</div>`,why:'Pete will wait, as long as someone asks him.',src:'Learned from Dana, 14 years in dispatch'},
- {at:1265,nm:'Its limits',h:'when to stop.',via:'Sample driver call',ask:'“The rim’s cracked. Can I still drive on it?”',art:'<div class="a-join"><i>M</i><p><b>Mae, night dispatch</b><span>Joined the call in 12 seconds</span></p></div>',why:'It didn’t guess. Safety calls go to a person.',src:'Learned from your safety team'}];
-const T0=300,hm=m=>`${(m/60|0)%12||12}:${String(Math.floor(m%60)).padStart(2,'0')} ${m<720?'AM':'PM'}`;
-const learn=$('#learn'),dayEl=$('#day'),rail=$('.rail',dayEl),sun=$('.sun',dayEl),land=$('.land',dayEl),nowEl=$('.now',dayEl);
-const STOP=[0,.13,.37,.61,.85];
-$('#says').insertAdjacentHTML('beforeend',DAY.map(d=>`<div><h2>It knows <em>${d.h}</em></h2></div>`).join(''));
-$('#moments').innerHTML=DAY.map(d=>`<article><header><b>${hm(d.at)}</b><span>${d.via}</span></header><p class="ask-l">${d.ask}</p><div class="art">${d.art}</div><footer><p>${d.why}</p><small>${d.src}</small></footer></article>`).join('');
-rail.insertAdjacentHTML('beforeend',DAY.map((d,i)=>`<button data-s="${i+1}" style="left:${STOP[i+1]*100}%" aria-label="${hm(d.at)}, ${d.nm}"><span>${d.nm}</span></button>`).join(''));
-/* sky top, sky bottom, light on the land */
-const SKY=[[[126,170,207],[250,222,190],.74],[[150,199,235],[253,232,196],.95],[[140,196,240],[214,236,252],1.04],[[129,180,218],[255,222,156],.98],[[13,27,46],[52,76,104],.3]];
-/* the sun, as [across, height above the horizon] */
-const SUN=[[.43,-.16],[.45,.035],[.51,.86],[.55,.4],[.56,-.16]];
-const mix=(a,b,t)=>a+(b-a)*t,steps=$$('#says>div'),cards=$$('#moments article'),marks=$$('button',rail);
-const SPAN=4.35;let shown=-1;
-const spot=()=>{const r=learn.getBoundingClientRect(),len=r.height-dayEl.offsetHeight;return{top:r.top+scrollY,len,s:Math.min(4,Math.max(0,-r.top/len)*SPAN)}};
-function daylight(){
-  const {s}=spot(),i=Math.min(3,s|0),f=s-i,t=Math.min(1,Math.max(0,(f-.18)/.64)),e=t*t*(3-2*t),x=mix(STOP[i],STOP[i+1],e);
-  const m=mix(i?DAY[i-1].at:T0,DAY[i].at,e),A=SKY[i],B=SKY[i+1],c=k=>`rgb(${A[k].map((v,n)=>Math.round(mix(v,B[k][n],e)))})`;
-  dayEl.style.background=`linear-gradient(${c(0)},${c(1)} 72%)`;
-  land.style.filter=`brightness(${mix(A[2],B[2],e).toFixed(3)})`;
-  const W=dayEl.clientWidth,H=dayEl.clientHeight,hz=H-land.offsetHeight*.8+(land.offsetTop+land.offsetHeight-H),P=SUN[i],Q=SUN[i+1];
-  sun.style.transform=`translate(${(W*(W<=1240?.47:mix(P[0],Q[0],e))).toFixed(1)}px,${(hz-mix(P[1],Q[1],e)*(hz-H*.13)).toFixed(1)}px)`;
-  rail.style.setProperty('--x',x);nowEl.textContent=hm(m);
-  const n=Math.round(i+e);
-  if(n!==shown){shown=n;steps.forEach((d,k)=>{d.classList.toggle('on',k===n);d.classList.toggle('past',k<n)});cards.forEach((d,k)=>{d.classList.toggle('on',k===n-1);d.classList.toggle('past',k<n-1)});marks.forEach((b,k)=>{b.classList.toggle('on',k===n-1);b.classList.toggle('did',k<n)});dayEl.classList.toggle('begun',n>0);dayEl.classList.toggle('night',n===4)}
-}
-let dq=0;const tick=()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;const r=learn.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)daylight()})};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);land.addEventListener('load',daylight);daylight();
-const toStep=(s,b)=>{const p=spot();scrollTo({top:p.top+p.len*s/SPAN,behavior:b})};
-marks.forEach(b=>b.addEventListener('click',()=>{if(!moved)toStep(+b.dataset.s,calm?'instant':'smooth')}));
-/* drag the clock along the road */
-let hold=null,moved=false;
-rail.addEventListener('pointerdown',e=>{if(e.button)return;hold=e.clientX;moved=false});
-addEventListener('pointermove',e=>{if(hold===null)return;if(!moved&&Math.abs(e.clientX-hold)<5)return;moved=true;dayEl.classList.add('drag');
-  const r=rail.getBoundingClientRect(),x=Math.min(.85,Math.max(0,(e.clientX-r.left)/r.width));let i=0;while(i<3&&x>STOP[i+1])i++;
-  const q=(x-STOP[i])/(STOP[i+1]-STOP[i]),t=.5-Math.sin(Math.asin(1-2*q)/3);toStep(i+(q<=0?0:q>=1?1:.18+.64*t),'instant')});
-const drop=()=>{if(hold!==null&&moved)toStep(Math.round(spot().s),calm?'instant':'smooth');hold=null;dayEl.classList.remove('drag')};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-rail.addEventListener('click',e=>{if(moved||e.target.closest('button'))return;const r=rail.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;let k=0;STOP.forEach((v,n)=>{if(Math.abs(v-x)<Math.abs(STOP[k]-x))k=n});toStep(k,calm?'instant':'smooth')});
-}
+/* ---------- built for your operation: four answers turn the average grid into your fingerprint ---------- */
+(()=>{
+const TEACH=[
+ {nm:'Your rules',say:'Credit short orders under',pick:1,opt:[
+  ['$25','$25.','Riverbend Grocery is $38 short. It waits for your OK.'],
+  ['$50','$50.','Riverbend Grocery is $38 short. It’s credited today.'],
+  ['$100','$100.','Riverbend is $38 short and Cedar Hollow $86. Both are credited today.']]},
+ {nm:'Your exceptions',say:'When Luis won’t pick up,',pick:0,opt:[
+  ['Text him','text him.','He answers when he stops: “Rolling. There by 2:15.”'],
+  ['Call again','call again.','It tries him in ten minutes, once he’s off the ramp.'],
+  ['Try dispatch','try his dispatcher.','His dispatcher has him 40 miles out.']]},
+ {nm:'Your people',say:'When a truck runs late, call',pick:0,opt:[
+  ['Pete','Pete at the gate.','Pete holds the door until 4:40.'],
+  ['Dana','Dana in dispatch.','Dana moves the appointment to 5:00.'],
+  ['The front desk','the front desk.','They add it to the board for the evening shift.']]},
+ {nm:'Its limits',say:'A safety question goes to',pick:0,opt:[
+  ['Night dispatch','night dispatch.','Mae joins the driver’s call in 12 seconds.'],
+  ['Safety lead','your safety lead.','They get the call, with everything the driver said.'],
+  ['You','you, day or night.','Your phone rings. The driver stays on the line.']]}];
+const sec=$('#learn'),pin=$('#teach'),pv=$('#print'),px=pv.getContext('2d'),SOIL='#36100a',SPAN=5.35;
+$('#lessons').insertAdjacentHTML('beforeend',TEACH.map((q,n)=>`<div><h2>${q.say} <em></em></h2><div class="opts" role="group" aria-label="${q.say}">${q.opt.map((o,k)=>`<button data-n="${n}" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="so" aria-live="polite"></p><small>Sample names</small></div>`).join('')+'<div><h2>No one else <em>runs like you.</em></h2><p class="so">In a real rollout it learns from your calls, your emails and your team. The answers stay yours to change.</p></div>');
+$('#taught').innerHTML=TEACH.map((q,n)=>`<button data-s="${n+1}">${q.nm}</button>`).join('');
+const pages=$$('#lessons>div'),tabs=$$('#taught button');
+const rnd=(a,b)=>{const v=Math.sin(a*91.7+b*247.3)*43758.5453;return v-Math.floor(v)},cl=v=>v<0?0:v>1?1:v,sm=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+/* each answer bends the print its own way: ridge count, core, lean, ripple */
+const SHAPE=()=>{const [a,b,c,d]=TEACH.map(q=>q.pick);return{F:[6.600,7.800,9][a],cy:[-.2,-.1,.02][a],tw:[1,0,-2][b],cx:[.1,-.05,0][b],lean:[.3,-.34,.02][c],w:[.16,.42,.03][d],k:[3.600,2.600,6][d]}};
+let from=SHAPE(),to=from,go=1,L=0,want=0,shown=-1,PW=0,PH=0,raf=0,last=0,mx=9,my=9,push=0,over=false;
+const now=()=>{const e=sm(0,1,go),o={};for(const k in to)o[k]=mix(from[k],to[k],e);o.e=e;o.t0=from.tw;o.t1=to.tw;return o};
+function answer(n,k){const q=TEACH[n];from={...now()};from.tw=go<1&&go<.5?from.t0:to.tw;q.pick=k;to=SHAPE();go=calm?1:0;paint(n);wake()}
+function paint(n){const q=TEACH[n],o=q.opt[q.pick],p=pages[n+1];$('em',p).textContent=o[1];$('.so',p).textContent=o[2];$$('button',p).forEach((b,k)=>b.setAttribute('aria-pressed',k===q.pick))}
+TEACH.forEach((q,n)=>paint(n));
+const spot=()=>{const r=sec.getBoundingClientRect(),len=r.height-pin.offsetHeight;return{top:r.top+scrollY,len,s:cl(-r.top/len)*SPAN}};
+function read(){const s=Math.min(5,spot().s),i=Math.min(4,s|0),e=sm(.2,.8,s-i),n=Math.round(i+e);want=Math.min(4,i+e);if(calm)L=want;
+  if(n!==shown){shown=n;pages.forEach((d,k)=>{d.classList.toggle('on',k===n);d.classList.toggle('past',k<n)});tabs.forEach((b,k)=>{b.setAttribute('aria-current',k===n-1);b.classList.toggle('did',k<n)})}
+  wake()}
+function size(){const d=Math.min(devicePixelRatio||1,2);PW=pv.clientWidth;PH=pv.clientHeight;pv.width=PW*d;pv.height=PH*d;px.setTransform(d,0,0,d,0,0);read();draw()}
+function draw(){
+  px.clearRect(0,0,PW,PH);px.fillStyle=SOIL;
+  const small=PW<=860,x0=small?0:PW*.52,y1=small?PH*.44:PH,top=small?64:72,CY=Math.round((top+y1)/2),g=Math.max(3,Math.round((y1-top)*(small?.43:.44)/(small?24:38))),HH=g*(small?24:38),CX=Math.round((x0+PW)/2),p=now(),out=1-sm(3.200,4,L),grow=L/4*1.160;
+  const nx=Math.ceil((PW-x0)/2/g),ny=Math.ceil((y1-CY)/g);
+  for(let i=-nx;i<=nx;i++)for(let j=-ny;j<=ny;j++){
+    const X=CX+i*g,Y=CY+j*g;if(X<x0||Y<top||Y>y1)continue;
+    const v=j*g/HH,u=i*g/HH/.78,q=Math.hypot(u,v)*(1+.025*Math.sin(Math.atan2(v,u)*5+1)),n=rnd(i,j);
+    let z=.4,white=false;
+    if(q<1&&L>.001){const reach=grow-q-n*.13,m=sm(0,.1,reach);
+      if(m>0){let uu=u-p.cx-p.lean*v,vv=v-p.cy;const dx=u-mx,dy=v-my,near=Math.exp(-(dx*dx+dy*dy)*13)*push;
+        const s=sm(.1,.8,vv),r=Math.hypot(uu*.92,vv*(vv<0?.84:1.02)),b=vv*1.02+.2*uu*uu,th=Math.atan2(vv,uu)/6.28319;
+        const ph=mix(r,b,s)*p.F+p.w*Math.sin(uu*p.k+vv*2.400)+.1*Math.sin(uu*9-vv*7)+near*.9,wave=t=>Math.sin(6.28319*(ph+t*th*(1-s)));
+        const w=p.e<1?mix(wave(p.t0),wave(p.t1),p.e):wave(p.t1),ridge=cl(.52+w*.8)*.98*(1-.75*sm(.9,1,q)*n);
+        z=mix(z,ridge,m);white=(m<1&&L<3.995)||(p.e<1&&p.e>0&&Math.abs(q-p.e*1.150)<.035)}
+    }else if(q>=1)z*=cl(out*1.400-n*.4);
+    if(z<.1)continue;const d=Math.round(g*z*2)/2,a=Math.round((X-d/2)*2)/2,b=Math.round((Y-d/2)*2)/2;if(white){px.fillStyle='#fff';px.fillRect(a,b,d,d);px.fillStyle=SOIL}else px.fillRect(a,b,d,d)}}
+function step(t){raf=0;const dt=Math.min(.05,(t-last)/1e3||.016);last=t;L+=(want-L)*Math.min(1,dt*9);if(Math.abs(want-L)<.002)L=want;go=Math.min(1,go+dt/.8);const pt=over?1:0;push+=(pt-push)*Math.min(1,dt*7);if(Math.abs(pt-push)<.004)push=pt;draw();if(L!==want||go<1||push!==pt)wake()}
+const wake=()=>{if(!raf){if(performance.now()-last>120)last=performance.now();raf=requestAnimationFrame(step)}};
+/* the ridges give way under the cursor */
+pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm||PW<=860)return;const r=pv.getBoundingClientRect(),HH=(PH-72)*.44;mx=(e.clientX-r.left-PW*.76)/HH/.78;my=(e.clientY-r.top-(72+PH)/2)/HH;over=Math.hypot(mx,my)<1.050;if(over||push>0)wake()});
+pin.addEventListener('pointerleave',()=>{over=false;wake()});
+$('#lessons').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.n,+b.dataset.k)});
+tabs.forEach(b=>b.onclick=()=>{const p=spot();scrollTo({top:p.top+p.len*b.dataset.s/SPAN,behavior:calm?'instant':'smooth'})});
+addEventListener('scroll',()=>{const r=sec.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)read()},{passive:true});
+new ResizeObserver(size).observe(pv);size();
+})();
 
 /* ---------- training: permissions recolour the day ---------- */
 const RULES=[['Confirm a pickup',96,'act'],['Chase a driver',58,'act'],['Move a dock appointment',28,'ask'],['Book a new carrier',16,'ask'],['Take a safety call',2,'watch',1]];
@@ -248,17 +266,56 @@ function play(i){
 $$('.chan button',stage).forEach(b=>b.onclick=()=>{played=true;play(+b.dataset.i)});play(0);
 new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){played=true;stage.classList.add('go-now');ob.disconnect()}},{threshold:.4}).observe(stage);
 
-/* ---------- who it's for: one sample exchange each ---------- */
-const WHO=[
- ['Trucking and asset carriers','phone','Driver, unit 1187','Call, 2:12 AM','I’ve got a flat on I-80. Left rear, on the outside.',['Noted the unit, place and fault','Opened the breakdown case','Texted the driver what happens next'],'Maintenance system'],
- ['3PLs and freight brokerages','mail','Carrier, load 48317','Email, 4:40 PM','Tomorrow’s driver is Luis, 402-555-0148.',['Read the name and number','Added both to the load','Set a call for two hours before pickup'],'TMS'],
- ['Food and goods distributors','mail','Customer, order 7720','Email, 9:05 AM','Two cases came in crushed.',['Checked them against the order','Chose disposal over a costly return trip','Replied to the customer'],'ERP'],
- ['E-commerce and fulfillment','chat','Shopper, order 5518','Text, Sunday 7:20 PM','Where’s my order?',['Found the delivery','Replied with the new time','Noted the question on the order'],'Order system'],
- ['Public transit and mobility','phone','Rider, morning trip','Call, 6:48 AM','Can I move my 9:00 ride to 10:30?',['Found the trip','Moved it to 10:30','Texted a confirmation'],'Trip schedule']];
-$('#wholist').innerHTML=WHO.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
-function who(i){const w=WHO[i];$$('#wholist button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
-  $('#case').innerHTML=`<div class="c-in"><div class="who"><i>${ic(w[1])}</i><p><b>${w[2]}</b><span>${w[3]}</span></p></div><p class="c-q">“${w[4]}”</p><ul>${w[5].map(t=>`<li>${ic('tick')}${t}</li>`).join('')}</ul></div><p class="c-f"><span>Written to</span><b>${w[6]}</b></p>`}
-$$('#wholist button').forEach(b=>b.onclick=()=>who(+b.dataset.i));who(0);
+/* ---------- who it's for: a phone call, heard, understood and answered by an orb of squares ---------- */
+(()=>{
+const CALLS=[
+ ['Trucking','trucking fleets.','Sample driver, 2:12 AM','I’ve got a flat on I-80. Left rear, on the outside.','I-80','Got it, unit 1187. Your breakdown case is open. Are you safely off the road?','Saved in the maintenance system'],
+ ['Brokerage','freight brokerages.','Sample carrier, 4:40 PM','Tomorrow’s driver is Luis. He’ll be there at 8:00.','LUIS','Thanks. Luis is on load 48317. I’ll call him two hours before pickup.','Saved in the TMS'],
+ ['Distribution','food distributors.','Sample customer, 9:05 AM','Two cases came in crushed.','2','Sorry about that. Both are credited, and there’s no need to send them back.','Saved in the ERP'],
+ ['E-commerce','online stores.','Sample shopper, 7:20 PM','Hi, where’s my order? It’s number 5518.','5518','Two stops away. It should be with you by 7:45 tonight.','Saved on the order'],
+ ['Transit','public transit.','Sample rider, 6:48 AM','Can I move my 9:00 ride to 10:30?','10:30','Done. Your driver will be there at 10:30.','Saved in the trip schedule']];
+const FONT={0:'01110 10001 10001 10001 10001 10001 01110',1:'010 110 010 010 010 010 111',2:'01110 10001 00001 00110 01000 10000 11111',3:'11110 00001 00001 01110 00001 00001 11110',5:'11111 10000 11110 00001 00001 10001 01110',8:'01110 10001 10001 01110 10001 10001 01110',I:'111 010 010 010 010 010 111',L:'1000 1000 1000 1000 1000 1000 1111',U:'10001 10001 10001 10001 10001 10001 01110',S:'01111 10000 10000 01110 00001 00001 11110',':':'0 0 1 0 1 0 0','-':'000 000 000 111 000 000 000'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=20,cv=$('#orb'),cx=cv.getContext('2d'),box=$('#call');
+const css=getComputedStyle(document.documentElement),SOIL=css.getPropertyValue('--soil').trim(),BLUE=css.getPropertyValue('--blue').trim(),TONES=['#1d4685',BLUE,'#9fcdf2','#fff'];
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5);
+const rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)},cl=v=>v<0?0:v>1?1:v,ease=v=>{v=cl(v);return v*v*(3-2*v)};
+/* the word it understood, as a set of cells */
+const cells=w=>{const g=[...w].map(c=>FONT[c].split(' ')),wide=g.reduce((n,r)=>n+r[0].length+1,-1),k=w.length===1?3:1,on=new Set;let x=0;
+  g.forEach(r=>{r.forEach((row,y)=>[...row].forEach((b,n)=>{if(+b)for(let p=0;p<k;p++)for(let q=0;q<k;q++)on.add(((x+n)*k+p-Math.floor(wide*k/2))+','+(y*k+q-Math.floor(7*k/2)))}));x+=r[0].length+1});return on};
+/* one word at a time, each with its own length and loudness */
+const speak=(txt,at)=>{let t=at;return txt.split(' ').map((w,n)=>{const d=.13+Math.min(w.length,9)*.034,o={w,a:t,b:t+d,v:.65+.35*rnd(n,w.length)};t+=d+(/[.?,]$/.test(w)?.3:.05);return o})};
+const loud=(ws,t)=>{for(const w of ws)if(t>=w.a&&t<=w.b+.04){const p=(t-w.a)/(w.b+.04-w.a);return w.v*Math.sin(Math.PI*p)**.5*(.72+.28*Math.sin(t*31))}return 0};
+$('#ops').innerHTML=CALLS.map(c=>`<em>${c[1]}</em>`).join('');
+$('#picks').innerHTML=CALLS.map((c,n)=>`<button data-i="${n}">${c[0]}</button>`).join('');
+let at=-1,T=0,A,B,word,think,end,picked=false,seen=false,last=0,level=0,raf=0,W2,H2,G;
+const spans=ws=>ws.map(w=>`<span>${w.w}</span>`).join(' ');
+function ring(n){at=n;T=calm?1e3:0;const c=CALLS[n];A=speak(c[3],.7);think=A[A.length-1].b+.55;B=speak(c[5],think+2.35);end=B[B.length-1].b+.5;word=cells(c[4]);
+  $$('#ops em').forEach((e,k)=>e.classList.toggle('on',k===n));$$('#picks button').forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
+  $('#heard').innerHTML=spans(A);$('#told').innerHTML=spans(B);$('#caller').textContent=c[2];$('#kept').innerHTML=ic('tick')+c[6];words();if(calm)draw()}
+function words(){for(const [q,ws,early] of [['#heard',A,.45],['#told',B,0]])$$(q+' span').forEach((e,k)=>e.classList.toggle('on',T>=ws[k].a-early));$('#kept').classList.toggle('on',T>=end)}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W2=r.width;H2=r.height;cv.width=W2*d;cv.height=H2*d;cx.setTransform(d,0,0,d,0,0);G=H2/(2*N+4);if(calm&&at>=0)draw()}
+const sq=(x,y,z,c)=>{cx.fillStyle=c;const d=G*z;cx.fillRect(x-d/2,y-d/2,d,d)};
+function draw(){cx.clearRect(0,0,W2,H2);const X=W2/2,Y=H2/2,t=T,cols=Math.ceil(X/G),D=cols-N,trip=.55;
+  const show=ease((t-think)/.7)-ease((t-think-1.75)/.6);
+  /* the voices: in from the left, out to the right */
+  for(let k=N+1;k<=cols;k++){const d=(k-N)/D,edge=cl((k-N)/3);
+    for(const [side,ws,lag,col] of [[-1,A,(1-d)*trip-trip,SOIL],[1,B,d*trip,BLUE]]){
+      const v=loud(ws,t-lag)*(.45+.55*rnd(k*3,Math.floor((t-lag)*9)+side))*edge,n=Math.round(v*5.500);
+      if(!n)sq(X+side*k*G,Y,.24,col);else for(let j=-n;j<=n;j++)sq(X+side*k*G,Y+j*G,.78,col)}}
+  /* the orb */
+  for(let i=-N-1;i<=N+1;i++)for(let j=-N-1;j<=N+1;j++){const x=i/N,y=j/N,r=Math.hypot(x,y),th=Math.atan2(y,x),rim=1+level*.075*Math.sin(th*5-t*6);
+    if(r>=rim)continue;const q=r/rim,z=Math.sqrt(1-q*q),lon=Math.atan2(x,z+.001)+t*.32,lat=Math.asin(cl((y/rim+1)/2)*2-1);
+    const lam=Math.max(0,-.46*x-.6*y+.65*z),land=Math.sin(lon*2.600+Math.sin(lat*3.200+t*.45)*1.300)*Math.cos(lat*2.400-t*.22),wave=Math.sin(Math.hypot(x+1,y)*11-t*9)*level;
+    const v=lam*.82+.15*land+.3*wave+.02,tone=Math.floor(cl(v+BAYER[(i+40)%4+(j+40)%4*4]*.3)*3.999);
+    let size=.5+.42*(1-q**8),col=TONES[tone];
+    if(show>0){const m=ease(show*1.600-rnd(i,j)*.6),hit=word.has(i+','+j);size+=((hit?.94:.17)-size)*m;if(m>.5)col=hit?SOIL:BLUE}
+    sq(X+i*G,Y+j*G,size,col)}}
+function beat(now){raf=0;if(!seen)return;const dt=Math.min(.05,(now-last)/1e3||0);last=now;T+=dt;const v=Math.max(loud(A,T-.02),loud(B,T));level+=(v-level)*Math.min(1,dt*9);words();draw();
+  if(T>end+3.400&&!picked&&at<CALLS.length-1)ring(at+1);raf=requestAnimationFrame(beat)}
+$$('#picks button').forEach(b=>b.onclick=()=>{picked=true;ring(+b.dataset.i)});$('#again').onclick=()=>{picked=true;ring(at)};
+new ResizeObserver(fit).observe(cv);fit();ring(0);
+if(!calm)new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(beat)}},{threshold:.35}).observe(box);
+})();
 
 /* ---------- nav ---------- */
 const nav=$('.nav'),bg=$('.burger'),menu=$('#menu');
