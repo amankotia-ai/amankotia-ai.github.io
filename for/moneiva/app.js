@@ -60,31 +60,13 @@ function show(i){
   const S=STEPS[i],st=$('.d-st',desk);if(!st.firstChild)st.innerHTML=status(...S.s);else{st.firstChild.dataset.s=S.s[0];$('b',st).textContent=S.s[1]}
   $('.d-body',desk).innerHTML=`<div class="beat b${i}">${BODY[i]()}</div>`;hook();
   $$('.d-foot [data-i]',desk).forEach((b,n)=>{n==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.style.setProperty('--p',n<i||(n==i&&!playing)||i==4?1:0)});
-  if(i==4)playing=false;btn();drive(i);
+  if(i==4)playing=false;btn();
 }
 function btn(){const b=$('.play',desk),end=step==4;b.setAttribute('aria-label',playing?'Pause':end?'Play again':'Play');
   b.innerHTML=playing?'<svg viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>':end?'<svg viewBox="0 0 16 16"><path d="M8 3a5 5 0 1 0 5 5h-1.6A3.4 3.4 0 1 1 8 4.6V7l4-3.2L8 .6z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2v12l9-6z"/></svg>'}
-$('.play',desk).onclick=()=>{if(playing){left-=performance.now()-t0;playing=false;btn()}else if(step==4){playing=true;resetTrucks();show(0)}else{playing=true;const l=left;t0=performance.now();left=l>0?l:STEPS[step].ms;btn()}};
+$('.play',desk).onclick=()=>{if(playing){left-=performance.now()-t0;playing=false;btn()}else if(step==4){playing=true;show(0)}else{playing=true;const l=left;t0=performance.now();left=l>0?l:STEPS[step].ms;btn()}};
 $$('.d-foot [data-i]',desk).forEach(b=>b.onclick=()=>{playing=false;show(+b.dataset.i)});
 
-/* trucks: one eased run per scene, wheels turn with the distance covered */
-const WH=[83.5,163.5,758.5,837,1140].map(x=>[x/1216,227/260]);
-const T={A:mk('#truckA','truck-red'),B:mk('#truckB','truck-blue')};
-function mk(s,f){const el=$(s);const wheels=WH.map(([x,y])=>{const w=document.createElement('span');w.className='wheel';w.style.backgroundImage=`url(/for/moneiva/img/${f}.webp)`;w.dataset.x=x;w.dataset.y=y;el.append(w);return w});return{el,wheels,x:-1.15,from:-1.15,to:-1.15,t:0,d:1}}
-function sizeTrucks(){for(const t of[T.A,T.B]){const w=t.el.clientWidth,h=w*260/1216,r=w*25/1216;t.w=w;t.wheels.forEach(e=>{const x=e.dataset.x*w,y=e.dataset.y*h;Object.assign(e.style,{width:2*r+'px',left:x-r+'px',top:y-r+'px',backgroundSize:`${w}px ${h}px`,backgroundPosition:`${-(x-r)}px ${-(y-r)}px`})})}}
-const run=(t,to,d,e)=>{t.from=t.x;t.to=to;t.t=performance.now();t.d=calm?1:d*1000;t.e=e};
-const eOut=k=>1-(1-k)**3,eIO=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
-function place(t){const p=t.x*t.w;t.el.style.transform=`translate3d(${p}px,0,0)`;const a=p/(t.w*33/1216)*57.3;t.wheels.forEach(w=>w.style.transform=`rotate(${a}deg)`)}
-function resetTrucks(){T.A.x=T.B.x=T.A.to=T.B.to=-1.15}
-function drive(i){
-  const W=innerWidth, stop=innerWidth<=860?.1:(Math.max(40,(W-1280)/2)+20)/T.A.w;
-  $('#truckA').classList.toggle('stopped',i>=1);
-  if(i==0)run(T.A,stop-.32,6,eOut);
-  if(i==1)run(T.A,stop,2.2,eOut);
-  if(i==2||i==3){if(T.A.x<stop-.02)run(T.A,stop,1.5,eOut);T.B.x=T.B.to=T.B.from=-1.15}
-  if(i<2)T.B.x=T.B.to=T.B.from=-1.15;
-  if(i==4){if(T.A.x<stop-.02)T.A.x=T.A.from=T.A.to=stop;run(T.B,W/T.B.w-1.03,7,eIO)}
-}
 /* call audio, drawn in blocks; the played part fills in */
 const wr=rand(99),amp=Array.from({length:120},(_,i)=>{const env=Math.max(0,Math.sin(i*.31)+.55*Math.sin(i*.12+1)+.25);return Math.min(1,.04+env*(.4+.5*wr()))});
 function drawWave(now){const c=$('.wave',desk);if(!c)return;const d=2,w=c.clientWidth,h=c.clientHeight,g=8,b=6;if(c.width!=w*d){c.width=w*d;c.height=h*d}
@@ -94,21 +76,22 @@ function drawWave(now){const c=$('.wave',desk);if(!c)return;const d=2,w=c.client
 function tick(now){
   raf=requestAnimationFrame(tick);if(!seen)return;
   if(playing){const k=Math.min(1,1-(left-(now-t0))/STEPS[step].ms);const b=$(`.d-foot [data-i="${step}"]`,desk);b&&b.style.setProperty('--p',k);if(now-t0>=left&&step<4){byYou=false;show(step+1)}}
-  for(const t of[T.A,T.B])if(t.x!=t.to){const k=Math.min(1,(now-t.t)/t.d);t.x=t.from+(t.to-t.from)*(t.e||eOut)(Math.max(0,k));if(k>=1)t.x=t.to;place(t)}else place(t);
   drawWave(now);
 }
 /* pause the scene while it is off screen */
 let hid=0;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!seen){t0+=performance.now()-hid;seen=true}else if(!e.isIntersecting&&seen){hid=performance.now();seen=false}},{threshold:.02}).observe($('.hero'));
 
-/* ---------- the record ---------- */
-const diff=(a,b)=>`<s>${a}</s>${ic('arrow')}<b>${b}</b>`;
-const LOG=[
- ['12:30','phone','Called Ray, the driver','Two hours before pickup','41 seconds'],
- ['12:31','tms','Status changed','Blown tire, ready tomorrow',diff('Covered','At risk')],
- ['12:36','tms','Carrier changed','Approved by Dana, day dispatch',diff('Tallgrass','Kettle Creek')],
- ['','tms','Pickup moved','The dock held the slot',diff('2:30 PM','3:15 PM')],
- ['','mail','Told the shipper and customer','The truck changed','2 emails']];
-$('#log').innerHTML=LOG.map(r=>`<li><time>${r[0]}</time><i class="sys ${r[1]}">${ic(r[1])}</i><p><b>${r[2]}</b><span>${r[3]}</span></p><div class="chg">${r[4]}</div></li>`).join('');
+/* ---------- the record: pick a change, read the words behind it ---------- */
+const TALK=`<svg class="v-call" viewBox="0 0 638 118" aria-hidden="true">${Array.from({length:80},(_,i)=>{const m=Math.max(1,Math.round(amp[(i+16)%120]*15)|1);return Array.from({length:m},(_,k)=>`<path d="M${i*8} ${56-(m-1)*4+k*8}h6v6h-6z"/>`).join('')}).join('')}</svg>`;
+const SLOTS=`<div class="v-dock" role="img" aria-label="The dock's afternoon in 15 minute slots. The 2:30 slot is free again and 3:15 is booked. The dock closes at 4:30.">${Array.from({length:14},(_,n)=>`<i class="${n==6?'was':n==9?'now':[4,11,12].includes(n)?'free':''}">${n==6?'<b>2:30</b>':n==9?'<b>3:15</b>':n==0?'<b>1:00</b>':n==13?'<b>4:15</b>':''}</i>`).join('')}</div>`;
+const TRIP=`<div class="v-trip" role="img" aria-label="Pickup in Romeoville at 3:15 PM today, delivery in Des Moines at 8 AM tomorrow"><p><b>Romeoville</b>3:15 PM today</p><p><b>Des Moines</b>8:00 AM tomorrow</p></div>`;
+const REC=[
+ ['Truck','Out until tomorrow','On its way','12:30','R','Ray, the driver','Call, 41 seconds',TALK,'I blew a tire outside Joliet. The shop says tomorrow at the earliest.'],
+ ['Carrier','Kettle Creek','Tallgrass','12:36','D','Dana, day dispatch','Approved in Moneiva','<div class="v-truck"><img src="/for/moneiva/img/truck-blue.webp" alt=""></div>','Six miles away and $90 more. Book it.'],
+ ['Pickup','3:15 PM','2:30 PM','12:36','N','Nora, Romeoville dock','Call, 26 seconds',SLOTS,'3:15 works. We’ll hold a door for them.'],
+ ['Delivery','Still 8:00 AM','','12:37',0,'Moneiva','Email to the shipper and customer',TRIP,'The truck changed. Your delivery time didn’t.']];
+$('#log').innerHTML=REC.map((r,i)=>`<li${i?'':' class="on"'}><button aria-expanded="${!i}" aria-controls="why${i}"><span>${r[0]}<time>${r[3]}</time></span><b>${r[1]}</b>${r[2]?`<s>${r[2]}</s>`:'<em>On time</em>'}</button><div class="why" id="why${i}"><div class="who ${r[4]?'':'me'}"><i>${r[4]||'<svg viewBox="0 0 28 28"><use href="#mark"/></svg>'}</i><p><b>${r[5]}</b><span>${r[6]}</span></p></div><div class="proof">${r[7]}</div><p class="words">“${r[8]}”</p></div></li>`).join('');
+$$('#log button').forEach(b=>b.onclick=()=>$$('#log li').forEach(l=>{const on=l==b.parentElement;l.classList.toggle('on',on);$('button',l).setAttribute('aria-expanded',on)}));
 $('.log-top .d-st').innerHTML=status('ok','Covered');
 
 /* contour map: marching squares over smooth noise. The route runs west, Romeoville to Des Moines. */
@@ -147,7 +130,7 @@ const JOBS=[
   ui:`<div class="calls">${[['1:05','No answer'],['1:35','Voicemail'],['2:05','Marcus']].map((c,i)=>`<div class="${i==2?'hit':''}"><span class="bars">${bars(i)}</span><b>${c[1]}</b><time>${c[0]} PM</time></div>`).join('')}</div><div class="s-b"><p class="s-t"><b>New ETA, 5:20 PM</b></p><p class="s-d">Third call. The unload ran long.</p></div>`},
  {v:'Claim',d:'Shortages and damage. It turns the email thread into a claim.',img:'claim',alt:'A loading dock with a pallet of cartons, some crushed',
   ui:`<div class="cases" role="img" aria-label="312 cases: 306 good, 4 crushed, 2 missing">${Array.from({length:312},(_,i)=>`<i${odd.includes(i)?' class="o"':gone.includes(i)?' class="g"':''}></i>`).join('')}</div><div class="s-b"><p class="s-t"><b>306 of 312 cases</b></p><p class="s-key"><span><i class="o"></i>4 crushed</span><span><i class="g"></i>2 missing</span></p></div>`},
- {v:'Dispatch',d:'Breakdown calls, day or night. It logs the problem and gets help moving.',img:'dispatch',alt:'A tire service truck parked behind a stopped trailer on a prairie highway',
+ {v:'Dispatch',d:'Breakdown calls, day or night. It logs the problem and gets help moving.',img:'dispatch',alt:'An empty prairie highway with grain silos on the horizon',
   ui:`<div class="plan-w">${PLAN}</div><div class="s-b"><p class="s-t"><b>Left rear, outside tire</b></p><p class="s-d">I-80 west, mile 342. Help at 2:40 AM.</p></div>`}];
 $('#posters').innerHTML=JOBS.map((j,i)=>`<article class="poster p-${j.img}${i?'':' on'}"><img src="/for/moneiva/img/${j.img}.webp" alt="${j.alt}" loading="lazy"><button class="head" aria-expanded="${!i}"><h3>${j.v}</h3><span class="def">${j.d}</span><span class="more">${ic('arrow')}</span></button><div class="slip">${j.ui}</div></article>`).join('');
 $$('.poster').forEach(p=>$('.head',p).onclick=()=>$$('.poster').forEach(q=>{const on=q==p;q.classList.toggle('on',on);$('.head',q).setAttribute('aria-expanded',on)}));
@@ -169,25 +152,56 @@ const text=()=>`Hi Moneiva, we’d like to hand off ${job.value}. Can you show u
 job.onchange=()=>$('#jobt').textContent=job.value;
 ask.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:hello@moneiva.com?subject='+encodeURIComponent('A job for Moneiva')+'&body='+encodeURIComponent(text())});
 
-/* ---------- what it does: an interchange. Messages in, finished work out, one exit to a person ---------- */
+/* ---------- what it does: one message comes in, the road runs to every record it changes ---------- */
+const SYS=[['Transport','TMS'],['Warehouse','WMS'],['Orders','ERP'],['Finance','Billing']];
+const crate=(x,y)=>`<path d="M${x} ${y}h11v11h-11z" fill="#c69a63"/><path d="M${x+4} ${y}h3v11h-3z" fill="#e6c896"/>`;
+const GLYPH=[
+ '<path d="M8 40C16 18 28 46 40 14" fill="none" stroke="#36100a" stroke-width="7"/><path d="M8 40C16 18 28 46 40 14" fill="none" stroke="#ffe14a" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M4 36h8v8H4zM36 8h8v8h-8z" fill="#fff" stroke="#36100a" stroke-width="2"/>',
+ [0,1,2,3,4,5,6,7].map(n=>n<2?crate(5+n*14,6):crate(5+(n-2)%3*14,n<5?19:32)).join('')+'<path class="gap" d="M34 7h9v9h-9z" fill="none" stroke="#36100a" stroke-width="1.5" stroke-dasharray="2.5 2"/><g class="full">'+crate(33,6)+'</g>',
+ '<path d="M9 5h30v38H9z" fill="#fff" stroke="#36100a" stroke-width="2"/><path d="M15 14h18M15 21h18M15 37h18" stroke="#d9cfc3" stroke-width="3"/><path d="M12 25.5h24v7H12z" fill="#a9d5f6"/><path d="M15 29h12" stroke="#36100a" stroke-width="3"/>',
+ '<path d="M9 5h30v35l-5 3.5-5-3.5-5 3.5-5-3.5-5 3.5-5-3.5z" fill="#fff" stroke="#36100a" stroke-width="2"/><path d="M18.5 15h4v14h-4zM25.5 15h4v14h-4z" fill="#36100a"/>'];
+const CASES=[
+ ['mail','Email','Riverbend Grocery','Receiving, 9:05 AM','We’re two cases short on order 7720.',[['Delivered','Delivered, 2 short'],['24 cases out','22 received'],['Complete','2 cases owed'],['Invoice due','Invoice on hold']]],
+ ['phone','Call','Luis, the driver','Load 48302, 1:10 PM','I’m stuck in traffic. I won’t be there until 4:30.',[['Arrives 3:00','Arrives 4:30'],['Door 4 at 3:00','Door 4 at 4:30'],0,0]],
+ ['chat','Text','Kettle Creek','Carrier, 5:12 PM','We waited three hours at that dock.',[['No wait logged','3 hours waited'],0,0,['No detention','Detention to approve']]]];
+const stage=$('#flow');
+stage.innerHTML=`<svg class="roads" aria-hidden="true"></svg>
+ <div class="msg"><div class="chan" role="group" aria-label="How the message arrives">${CASES.map((c,i)=>`<button data-i="${i}">${ic(c[0])}${c[1]}</button>`).join('')}</div><div class="m-in" aria-live="polite"></div></div>
+ <div class="hub"><svg aria-label="Moneiva" role="img"><use href="#mark"/></svg></div>
+ <ul class="recs">${SYS.map((y,i)=>`<li><svg viewBox="0 0 48 48" aria-hidden="true">${GLYPH[i]}</svg><div><span>${y[0]}<small>${y[1]}</small></span><p></p></div></li>`).join('')}</ul>
+ <p class="team">Not sure? It goes to your team.</p>`;
+let kase=0,played=false;
 function flow(){
-  const el=$('#flow'),W=el.clientWidth,H=el.clientHeight,sm=W<720,k=sm?40:52,fs=sm?16:24,B=sm?72:136;
-  const cx=W*(sm?.46:.485),cy=H*(sm?.39:.42),xl=sm?88:236,xr=W-(sm?96:270),top=k/2+2,bot=cy*2-top,rw=sm?8:13;
-  const ys=n=>Array.from({length:n},(_,i)=>top+(bot-top)*i/(n-1));
-  const IN=[['phone','Calls'],['mail','Emails'],['chat','Texts']],OUT=sm?['TMS','Warehouse','ERP','Finance']:['Transport (TMS)','Warehouse (WMS)','Orders (ERP)','Finance'];
-  const inP=ys(3).map(y=>`M${xl} ${y}C${(xl+cx)/2} ${y} ${(xl+cx)/2} ${cy} ${cx} ${cy}`),outP=ys(4).map(y=>`M${cx} ${cy}C${(cx+xr)/2} ${cy} ${(cx+xr)/2} ${y} ${xr} ${y}`);
-  const ty=H-k/2-2,team=`M${cx} ${cy}V${ty}`,all=[...inP,...outP,team];
-  const car=(p,f,d,a,b)=>calm?'':`<rect x="-7" y="-7" width="14" height="14" fill="${f}" stroke="#36100a" stroke-width="2" opacity="0"><animateMotion path="${p}" dur="8s" begin="${d}s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;${a};${b};1"/><animate attributeName="opacity" dur="8s" begin="${d}s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;${a+.01};${b-.01};${b};1"/></rect>`;
-  const T=(x,y,t,a='start')=>`<text x="${x}" y="${y+fs*.35}" text-anchor="${a}" font-size="${fs}" letter-spacing="-.02em" fill="#36100a">${t}</text>`;
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Calls, emails and texts go into Moneiva. Finished work comes out in your transport, warehouse, order and finance systems. What it isn’t sure about goes to your team.">
-  <path d="${all.join('')}" fill="none" stroke="#36100a" stroke-width="${rw}"/><path d="${all.join('')}" fill="none" stroke="#ffe14a" stroke-width="${sm?1.5:2.5}" stroke-dasharray="${sm?'8 7':'13 11'}"/>
-  ${inP.map((p,i)=>car(p,'#a9d5f6',i*2.6,.02,.42)).join('')}${outP.map((p,i)=>car(p,'#bdf0bc',[0,2.6,5.2,2.6][i],.46,.86)).join('')}${car(team,'#e1dbff',5.2,.46,.8)}
-  ${ys(3).map((y,i)=>`<rect x="${sm?0:1}" y="${y-k/2}" width="${k}" height="${k}" rx="6" fill="#d8edfc"/><svg x="${k/2-(sm?9:11)}" y="${y-(sm?9:11)}" width="${sm?18:22}" height="${sm?18:22}" color="#36100a"><use href="#${IN[i][0]}"/></svg>${sm?'':T(k+18,y,IN[i][1])}`).join('')}
-  ${sm?ys(3).map((y,i)=>`<text x="0" y="${y+k/2+17}" font-size="14" fill="#73564e">${IN[i][1]}</text>`).join(''):''}
-  ${ys(4).map((y,i)=>`<rect x="${xr-7}" y="${y-7}" width="14" height="14" fill="#bdf0bc" stroke="#36100a" stroke-width="2"/>${T(xr+(sm?16:26),y,OUT[i])}`).join('')}
-  <rect x="${cx-7}" y="${ty-7}" width="14" height="14" fill="#e1dbff" stroke="#36100a" stroke-width="2"/>${T(cx+(sm?18:26),ty,sm?'Your team, if unsure':'Your team, when it isn’t sure')}
-  <rect x="${cx-B/2}" y="${cy-B/2}" width="${B}" height="${B}" rx="${sm?8:12}" fill="#36100a"/><svg x="${cx-B*.21}" y="${cy-B*.21}" width="${B*.42}" height="${B*.42}" fill="#fff"><use href="#mark"/></svg></svg>`;
+  const W=stage.clientWidth,H=stage.clientHeight,o=stage.getBoundingClientRect();
+  const box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,b:r.bottom-o.top,x:(r.left+r.right)/2-o.left,y:(r.top+r.bottom)/2-o.top}};
+  const m=box($('.msg',stage)),h=box($('.hub',stage)),R=$$('.recs li',stage).map(box),tm=box($('.team',stage)),sm=innerWidth<=860,w=sm?12:20;
+  let inn,out,team;
+  if(sm){
+    $('.team',stage).style.right='';
+    inn=`M${h.x} ${m.b-4}V${h.y}`;
+    out=R.map(b=>`M${h.x} ${h.y}V${b.y-14}Q${h.x} ${b.y} ${h.x+14} ${b.y}H${b.l+4}`);
+    team=`M${h.x} ${h.y}H${tm.l-12}`;
+  }else{
+    const tx=(h.r+R[0].l)/2;
+    inn=`M${m.r-4} ${h.y}H${h.x}`;
+    out=R.map(b=>{const d=Math.sign(b.y-h.y),q=Math.min(26,Math.abs(b.y-h.y)/2);return`M${h.x} ${h.y}H${tx-q}Q${tx} ${h.y} ${tx} ${h.y+d*q}V${b.y-d*q}Q${tx} ${b.y} ${tx+q} ${b.y}H${b.l+4}`});
+    team=`M${h.x} ${h.y}V${H+10}`;$('.team',stage).style.right=W-h.x+30+'px';
+  }
+  const all=[inn,...out,team].join(''),svg=$('.roads',stage);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path d="${all}" fill="none" stroke="#36100a" stroke-width="${w}"/><path d="${all}" fill="none" stroke="#8a6a5f" stroke-width="${sm?1.5:2}" stroke-dasharray="${sm?'6 6':'10 10'}"/><path class="run in" pathLength="1" d="${inn}"/>${out.map((d,i)=>`<path class="run out" data-i="${i}" pathLength="1" d="${d}"/>`).join('')}`;
+  mark();
 }
+function mark(){$$('.run.out',stage).forEach((p,i)=>p.classList.toggle('off',!CASES[kase][5][i]))}
+function play(i){
+  kase=i;const c=CASES[i];stage.dataset.k=i;stage.classList.remove('go-now');
+  $$('.chan button',stage).forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
+  $('.m-in',stage).innerHTML=`<p class="m-q">“${c[4]}”</p><p class="m-by"><b>${c[2]}</b><span>${c[3]}</span></p>`;
+  $$('.recs li',stage).forEach((l,n)=>{const v=c[5][n];l.classList.toggle('off',!v);$('p',l).innerHTML=v?`<s>${v[0]}</s><b>${v[1]}</b>`:'<i>No change</i>'});
+  mark();void stage.offsetWidth;if(played)stage.classList.add('go-now');
+}
+$$('.chan button',stage).forEach(b=>b.onclick=()=>{played=true;play(+b.dataset.i)});play(0);
+new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){played=true;stage.classList.add('go-now');ob.disconnect()}},{threshold:.4}).observe(stage);
 
 /* ---------- who it's for: one sample exchange each ---------- */
 const WHO=[
@@ -207,5 +221,5 @@ const open=o=>{menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o
 bg.onclick=()=>open(!menu.classList.contains('open'));menu.onclick=()=>open(false);addEventListener('keydown',e=>e.key=='Escape'&&open(false));
 addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>8||menu.classList.contains('open')),{passive:true});
 
-let rw=0;function layout(){edges();sizeTrucks();flow();map()}
-addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;layout();drive(step)});rw=innerWidth;layout();show(0);raf=requestAnimationFrame(tick);
+let rw=0;function layout(){edges();flow();map()}
+addEventListener('resize',()=>{if(innerWidth==rw)return;rw=innerWidth;layout()});rw=innerWidth;layout();show(0);raf=requestAnimationFrame(tick);
