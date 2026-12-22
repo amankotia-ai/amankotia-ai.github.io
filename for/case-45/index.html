@@ -18,7 +18,7 @@
 <script>window.__POSTHOG_QUIET__ = true;</script>
 <script defer src="/posthog-init.js"></script>
 <link rel="preload" href="/for/case-45/fonts/SpecialGothic-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/for/case-45/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/for/case-45/img/mark-black.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/for/case-45/style.css">
 </head>
 <body class="over">
@@ -43,9 +43,9 @@
   <h1>Zero-shot AI for precision&nbsp;oncology</h1>
   <div>
     <p>We predict cancer’s next move from the tumour slide almost every patient already has. <br>One model, with no retraining for each new cancer or drug.</p>
-    <a class="pill blue" href="#dive">See how it reads a slide <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a>
+    <a class="pill main" href="#dive">See how it reads a slide <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a>
   </div>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
 
 <section class="row zero" id="zero">
@@ -59,14 +59,14 @@
     </ul>
   </div>
   <div class="nought"><canvas id="nought" role="img" aria-label="A large zero made of 5,880 dots, one for each patient in the nine trials"></canvas><p><b>5,880</b>patients with early breast cancer. None were used to train it.</p></div>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 <script>/* phones open past the hero's lip, so the picture runs up behind the status bar */
 (() => { let free = false; const go = () => { if (!free && !location.hash && innerWidth <= 720 && scrollY < 64) scrollTo({ top: 64, behavior: 'instant' }); }; go(); for (const e of ['touchstart', 'wheel', 'keydown']) addEventListener(e, () => free = true, { once: true, passive: true }); for (const e of ['DOMContentLoaded', 'load', 'pageshow']) addEventListener(e, () => { go(); requestAnimationFrame(go); setTimeout(go, 150); }); })();</script>
 <section class="row facts why">
   <article><h3>One model, not one per drug</h3><p>Most AI in oncology learns from patient outcomes, one cancer and one treatment at a time. Ours is a single model across solid tumours and drug classes.</p></article>
   <article><h3>Ready for a drug with no history</h3><p>A new treatment has few outcomes to learn from. A zero-shot model does not have to wait for them.</p></article>
   <article><h3>Nothing changed to fit the trial</h3><p>No retraining, no fine-tuning, no moving the threshold. The model that read the last trial is the one that reads the next.</p></article>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
 <section class="dive" id="dive"><div class="pin">
   <header class="head ask" id="ask">
@@ -106,7 +106,7 @@
       <p id="say" aria-live="polite"></p>
     </div>
   </div>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
 <section class="row proof" id="evidence">
   <div class="say">
@@ -115,17 +115,17 @@
     <p>In APHINITY, the largest, adding pertuzumab after surgery helped a little on average. In tumours rich in immune cells, it helped far more.</p>
   </div>
   <p class="big"><strong>54%</strong> fewer events with pertuzumab, in tumours our AI scored as rich in immune cells</p>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 <figure class="pair" id="pair">
   <canvas id="events" role="img" aria-label="The same piece of tumour twice. On the left 100 cells are marked, one for each event without pertuzumab. On the right 46 are marked, and 54 are dotted outlines."></canvas>
-  <div class="row nums">
+  <div class="under"><div class="row nums">
     <div><p><b>100</b>without pertuzumab</p><p class="k"><i class="on"></i>Each solid cell is one event</p></div>
     <div><p><b data-to="46">100</b>with pertuzumab</p><p class="k"><i></i>54 that did not happen</p></div>
   </div>
   <div class="row fine">
     <p>An event is the cancer returning, a new cancer, or death. Hazard ratio 0.46. Scoring by eye and by other software showed the same pattern.</p>
     <p><a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42636838/">The Lancet Oncology, September 2026</a><a class="ref" href="https://sabcs.org/events/2025/general-session-1/">SABCS 2025</a></p>
-  </div>
+  </div><i class="dots" aria-hidden="true"></i></div>
 </figure>
 <section class="row duo">
   <article>
@@ -142,19 +142,19 @@
     <p>The AI score was linked to a complete response before surgery, whether or not the cancer was driven by oestrogen. Scoring by eye showed the link in one group only.</p>
     <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/42135347/">npj Breast Cancer, May 2026</a>
   </article>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
-<div class="row strip band" aria-hidden="true"><canvas id="band"></canvas></div>
+<div class="row strip band" aria-hidden="true"><canvas id="band"></canvas><i class="dots" aria-hidden="true"></i></div>
 
 <section class="row head" id="questions">
   <h2>Bring it a question</h2>
   <p>One slide, three people, three reasons to look.</p>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 <section class="row who">
   <article><div class="art scene" data-art="group"><canvas id="group" role="img" aria-label="Twenty-five round samples of tumour, one from each patient. Ten, rich in immune cells, turn blue and gather together"></canvas></div><p class="for">Drug developers</p><h3>Which patients did this trial really&nbsp;help?</h3><p>Go back to the slides from a finished trial and look for the group that gained, without training a model on the drug.</p></article>
   <article><div class="art scene" data-art="path"><canvas id="path" role="img" aria-label="A thin strand of tissue from a biopsy needle. A lens reads it from one end, and the stain turns into a drawing behind it"></canvas></div><p class="for">Oncologists</p><h3>Will this treatment help the person in front of me?</h3><p>Read the biology of one tumour before the first cycle, from tissue that already exists.</p></article>
   <article><div class="art scene" data-art="count"><canvas id="count" role="img" aria-label="One field of cells. On one side the pink stain with each immune cell circled, on the other the drawing with each one numbered. Move the line to compare them"></canvas></div><p class="for">Pathologists</p><h3>Does the count hold up against my own eye?</h3><p>See every cell the software counted, and check it against the slide.</p></article>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
 <section class="name" id="name">
   <div class="row told">
@@ -171,10 +171,10 @@
   <article><h3>London and Houston</h3><p>Our team is in King’s Cross. Our CLIA-certified, CAP-accredited lab is in Houston, Texas.</p></article>
   <article><h3>$7.4M seed</h3><p>Led by Modi Ventures, with Verve Ventures and MBX Capital. <a href="https://www.case45.com/seed">Read the announcement</a></p></article>
   <article><h3>Khalid AbdulJabbar, PhD</h3><p>Founder and CEO, with Isaac, Haixi, Hermanni, Thomas, Marco and Jiaqi. <a href="https://jobs.case45.com">See open roles</a></p></article>
-</section>
+<i class="dots" aria-hidden="true"></i></section>
 
 <canvas id="whole" role="img" aria-label="The whole glass slide, with a lens moving across the tissue"></canvas>
-<section class="row end"><h2>What would you ask a slide?</h2><a class="pill blue" href="mailto:info@case45.com">Get in touch</a></section>
+<section class="row end"><h2>What would you ask a slide?</h2><a class="pill main" href="mailto:info@case45.com">Get in touch</a><i class="dots" aria-hidden="true"></i></section>
 </main>
 
 <footer class="row foot"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"><p>5 Beaconsfield Street, King’s Cross<br>London N1C 4EW</p><p>2450 Holcombe Blvd, Suite J-234<br>Houston, TX 77021</p><p><a href="mailto:info@case45.com">info@case45.com</a><br><a href="mailto:ir@case45.com">ir@case45.com</a></p><p class="credit">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Case45.</p></footer>
