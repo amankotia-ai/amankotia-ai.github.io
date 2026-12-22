@@ -53,9 +53,9 @@
     <h2>It had never seen these patients</h2>
     <p>Zero-shot means no training or tuning on anyone in the trials.</p>
     <ul id="groups">
-      <li><i></i><b>4,262</b><span>APHINITY<br>One trial, <span style="white-space:nowrap">HER2-positive</span></span></li>
-      <li><i></i><b>1,356</b><span>CATALINA<br>Seven trials, <span style="white-space:nowrap">triple-negative</span></span></li>
-      <li><i></i><b>262</b><span>NSABP B-41<br>One trial, <span style="white-space:nowrap">HER2-positive</span></span></li>
+      <li><i></i><b>4,262</b><span><strong>APHINITY</strong><br>One trial, <span style="white-space:nowrap">HER2-positive</span></span></li>
+      <li><i></i><b>1,356</b><span><strong>CATALINA</strong><br>Seven trials, <span style="white-space:nowrap">triple-negative</span></span></li>
+      <li><i></i><b>262</b><span><strong>NSABP B-41</strong><br>One trial, <span style="white-space:nowrap">HER2-positive</span></span></li>
     </ul>
   </div>
   <div class="nought"><canvas id="nought" role="img" aria-label="A large zero made of 5,880 dots, one for each patient in the nine trials"></canvas><p><b>5,880</b>patients with early breast cancer. None were used to train it.</p></div>
@@ -68,37 +68,36 @@
   <article><h3>Nothing changed to fit the trial</h3><p>No retraining, no fine-tuning, no moving the threshold. The model that read the last trial is the one that reads the next.</p></article>
 <i class="dots" aria-hidden="true"></i></section>
 
+<div class="row joint" aria-hidden="true"></div>
 <section class="dive" id="dive"><div class="pin">
-  <header class="head ask" id="ask">
+  <header class="text ask" id="ask">
     <h2>What one slide can tell you</h2>
     <p>No new biopsy, no special stain. Just the slide made at diagnosis.</p>
   </header>
-  <div class="deep"><canvas id="plunge" role="img" aria-label="A camera moves from a whole glass slide, stained pink and purple, down to its single cells. The stain turns into a drawing as the software reads it."></canvas>
-    <div class="hud" id="hud"><strong id="hudn">0</strong><span id="hudl">cells found on this slide</span></div></div>
-  <ol class="row cells">
-    <li class="on"><b>01</b><div class="art" data-art="slide"></div><h3>The slide</h3><p>A thin slice of the tumour, dyed and scanned.</p></li>
-    <li><b>02</b><div class="art" data-art="cells"></div><h3>Every cell</h3><p>The software finds each cell and works out what kind it is.</p></li>
-    <li><b>03</b><div class="art" data-art="edge"></div><h3>Where they sit</h3><p>It measures how close immune cells get to the cancer.</p></li>
-    <li><b>04</b><div class="art" data-art="next"></div><h3>What comes next</h3><p>It predicts progression and response, with no retraining.</p></li>
+  <div class="deep"><canvas id="plunge" role="img" aria-label="Rows of glass slides, one of them with a blue end. A camera moves into that one, stained pink and purple, down to its single cells. The stain turns into a drawing as the software reads it."></canvas></div>
+  <ol class="steps">
+    <li class="on"><h3><button type="button"><b>1</b>The slide</button></h3><div class="more"><div class="in"><div class="art" data-art="slide"></div><p>A thin slice of the tumour, dyed and scanned.</p></div></div></li>
+    <li><h3><button type="button"><b>2</b>Every cell</button></h3><div class="more"><div class="in"><div class="art" data-art="cells"></div><strong id="hudn">0</strong><span>cells found on this slide</span><p>The software finds each cell and works out what kind it is.</p></div></div></li>
+    <li><h3><button type="button"><b>3</b>Where they sit</button></h3><div class="more"><div class="in"><div class="art" data-art="edge"></div><strong id="hudm">0%</strong><span>of its cancer cells have an immune cell within 30 µm</span><p>It measures how close immune cells get to the cancer.</p></div></div></li>
+    <li><h3><button type="button"><b>4</b>What comes next</button></h3><div class="more"><div class="in"><div class="art" data-art="next"></div><p>It predicts progression and response, with no retraining.</p></div></div></li>
   </ol>
 </div></section>
 
 <section class="row story">
   <div class="text">
     <h2>Where immune cells sit matters</h2>
-    <p>Inside the tumour, at its edge, or shut out. Drag, zoom, and <span class="mouse">point at</span><span class="touch">tap</span> any cell.</p>
+    <p>Inside the tumour, at its edge, or shut out. Drag around and <span class="mouse">point at</span><span class="touch">tap</span> any cell.</p>
   </div>
   <div class="viewer" id="viewer">
     <div class="tools">
       <div class="seg where" role="group" aria-label="Go to a pattern"><button aria-pressed="false">Inside</button><button aria-pressed="true">At the edge</button><button aria-pressed="false">Shut out</button></div>
-      <div class="seg layer" role="group" aria-label="What to show"><button aria-pressed="false">Stain</button><button aria-pressed="true">Cells</button><button aria-pressed="false">Distance</button></div>
     </div>
     <div class="glass">
       <div class="label"><img src="/for/case-45/img/mark-white.svg" alt=""><canvas id="map" title="Go to a place on the slide"></canvas><p>Solid tumour<br>H&amp;E stain</p><p>Case 045<br>Block A2</p></div>
       <div class="field">
         <canvas id="tissue" tabindex="0" role="img" aria-label="The slide under a microscope. Drag or use the arrow keys to move, plus and minus to zoom, and point at a cell to measure it."></canvas>
         <div class="card" id="card"></div>
-        <div class="zoom"><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M2.5 8h11"/></svg></button><button id="zall" aria-label="Show the whole slide"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div>
+        <div class="layer" role="group" aria-label="What to show"><button aria-pressed="false">Stain</button><button aria-pressed="true">Cells</button><button aria-pressed="false">Distance</button></div>
       </div>
     </div>
     <div class="read">
@@ -173,11 +172,23 @@
   <article><h3>Khalid AbdulJabbar, PhD</h3><p>Founder and CEO, with Isaac, Haixi, Hermanni, Thomas, Marco and Jiaqi. <a href="https://jobs.case45.com">See open roles</a></p></article>
 <i class="dots" aria-hidden="true"></i></section>
 
-<canvas id="whole" role="img" aria-label="The whole glass slide, with a lens moving across the tissue"></canvas>
-<section class="row end"><h2>What would you ask a slide?</h2><a class="pill main" href="mailto:info@case45.com">Get in touch</a><i class="dots" aria-hidden="true"></i></section>
+<div class="row joint" aria-hidden="true"></div>
 </main>
 
-<footer class="row foot"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"><p>5 Beaconsfield Street, King’s Cross<br>London N1C 4EW</p><p>2450 Holcombe Blvd, Suite J-234<br>Houston, TX 77021</p><p><a href="mailto:info@case45.com">info@case45.com</a><br><a href="mailto:ir@case45.com">ir@case45.com</a></p><p class="credit">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Case45.</p></footer>
+<div class="close" id="close">
+<section>
+  <div class="float">
+    <canvas id="whole" role="img" aria-label="The whole glass slide, floating on the page, with three findings drawn out of the tissue"></canvas>
+    <ul class="asks" id="asks">
+      <li><strong></strong><span>cells found on this slide</span></li>
+      <li><strong></strong><span>of its cancer cells have an immune cell within 30 µm</span></li>
+      <li><strong></strong><span>of its immune cells sit at the edge of the tumour</span></li>
+    </ul>
+  </div>
+  <h2>What would you ask a slide?</h2><a class="pill main" href="mailto:info@case45.com">Get in touch</a>
+</section>
+<footer class="foot"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"><p>5 Beaconsfield Street, King’s Cross<br>London N1C 4EW</p><p>2450 Holcombe Blvd, Suite J-234<br>Houston, TX 77021</p><p><a href="mailto:info@case45.com">info@case45.com</a><br><a href="mailto:ir@case45.com">ir@case45.com</a></p><p class="credit">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Case45.</p></footer>
+</div>
 <script src="/for/case-45/slide.js" defer></script><script src="/for/case-45/scenes.js" defer></script><script src="/for/case-45/hero.js" defer></script><script src="/for/case-45/smooth.js" defer></script><script src="/for/case-45/app.js" defer></script>
 </body>
 </html>
