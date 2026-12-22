@@ -70,7 +70,7 @@ main{background:radial-gradient(circle,#b3c3dc .8px,transparent 1.1px) center to
 .zero h2{margin-top:-.17em;max-width:11.5em;text-wrap:balance}.zero .say>p{font-size:19px;line-height:1.46;color:var(--ink);max-width:500px;margin-top:24px}
 .zero ul{list-style:none;margin:auto 0 0;padding:36px 0 0;width:fit-content}.zero li{display:grid;grid-template-columns:14px 118px 1fr;gap:14px;align-items:center;padding:15px 0;font-size:16px;line-height:1.36;cursor:default}
 .zero li:first-child{padding-top:0}.zero li:last-child{padding-bottom:0}.zero li+li{background:repeating-linear-gradient(90deg,#a9bcd9 0 5px,transparent 5px 10px) 0 0/100% 1px no-repeat}
-.zero li i{width:14px;height:14px;border-radius:50%;background:var(--blue)}.zero li+li i{background:#6687b9}.zero li+li+li i{background:#a9bcd9}.zero li b{font-weight:400;font-size:38px;line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.zero li i{width:14px;height:14px;border-radius:50%;background:#1b2f8d}.zero li+li i{background:#e0408f}.zero li+li+li i{background:#f79fcb}.zero li b{font-weight:400;font-size:38px;line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
 .nought{position:relative}#nought{display:block;width:100%;height:clamp(520px,48vw,700px)}
 .nought p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:178px;text-align:center;font-size:17px;line-height:1.36;color:var(--ink)}.nought b{display:block;font-weight:400;font-size:58px;line-height:1;letter-spacing:-.035em;color:var(--blue);margin-bottom:12px}
 .seg{display:flex;width:max-content;max-width:100%;margin:0 auto 28px;padding:4px;border:1px solid var(--rule);border-radius:26px;gap:2px;background:#fff}
@@ -227,9 +227,22 @@ html{-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 @media(prefers-reduced-motion:reduce){.ink,.ink>div{animation:none}.card45,.hero .whole canvas{transition:none}}
 
 /* short intros: no word left alone on a last line */
-.head p,.say>p,.told>p:not(.for){text-wrap:balance}
+.told>p:not(.for){text-wrap:balance}
+/* a section title and its subtitle run to about the same width: the subtitle is never clearly wider than the title, or much narrower */
+.head p{max-width:none;text-wrap:balance}
+/* side by side: the subtitle ends as far from the right edge as the title starts from the left, on the title's last baseline */
+@media(min-width:721px){.head{grid-template-columns:max-content minmax(0,1fr);align-items:last baseline}.head p{padding-left:0;text-align:right}}
+.zero .say>p{max-width:clamp(250px,25.6vw,368px);text-wrap:pretty}.proof .say p{max-width:clamp(300px,29.2vw,420px);text-wrap:balance}.proof .say h2+p{font-size:clamp(17px,1.46vw,21px);max-width:300px;text-wrap:balance}
+.text p{max-width:430px;margin-inline:auto;text-wrap:balance}
+@media(min-width:1001px){.head h2{white-space:nowrap}.head p{font-size:17.5px}.text{width:max-content;max-width:100%}.text h2{white-space:nowrap}.text p{max-width:none;font-size:clamp(16px,1.39vw,20px);margin-top:22px}}
+@media(max-width:720px){.zero .say>p{max-width:250px}.head p{max-width:calc(236px + 2*var(--pad))}.proof .say p{max-width:none}.proof .say h2+p{font-size:17px}.text p{max-width:225px;text-wrap:wrap}}
 
 /* on a phone Safari starts the page under the status bar and only scrolled content shows behind it. So the picture is 64px taller there and the page opens already scrolled past that lip (script in index.html). Safari paints a flat strip there if anything full width is pinned at the top, even a clear bar, so over the picture the menu is not pinned: it sits 64px down and scrolls with it. The soft fade behind the clock takes the page background colour (white gives a white haze), so while the picture is up the page is the picture's own dark violet, and white again once the white bar arrives */
 :root{--lip:0px}#top{scroll-margin-top:calc(6px - var(--nav) - var(--lip))}
 @media(max-width:720px){:root{--lip:64px}.hero{height:calc(clamp(360px,62svh,600px) + var(--nav) + var(--lip))}body.over{background:#2d1c65}main{background-color:#fff}.foot{background:#fff}.nav{transition:none}.over .nav{position:relative;top:var(--lip)}body:not(.over) .nav{animation:bar .28s cubic-bezier(.22,.8,.2,1)}}
 @keyframes bar{from{transform:translateY(-100%)}}@media(prefers-reduced-motion:reduce){body:not(.over) .nav{animation:none!important}}
+
+/* why Case45: room to breathe, above and below the words and round the scroll */
+.name .row{padding-block:clamp(120px,9.4vw,152px)}.name blockquote{margin:28px 0 52px}.told>p+p{margin-top:20px}.name .note{margin-top:40px!important}
+@media(max-width:1000px){.name .row{padding-block:104px}.name blockquote{margin:24px 0 32px}#papyrus{margin-bottom:48px}}
+@media(max-width:720px){.name .row{padding-block:84px}.name blockquote{margin:20px 0 26px}#papyrus{margin-bottom:38px}.name .note{margin-top:32px!important}}
