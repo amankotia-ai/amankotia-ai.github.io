@@ -229,6 +229,7 @@ html{-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 /* short intros: no word left alone on a last line */
 .head p,.say>p,.told>p:not(.for){text-wrap:balance}
 
-/* on a phone Safari starts the page under the status bar and only scrolled content shows behind it. So the picture is 64px taller there and the page opens already scrolled past that lip (script in index.html); the body colour tints the strip for anyone who pulls back to the very top */
+/* on a phone Safari starts the page under the status bar and only scrolled content shows behind it. So the picture is 64px taller there and the page opens already scrolled past that lip (script in index.html). Safari paints a flat strip there if anything full width is pinned at the top, even a clear bar, so over the picture the menu is not pinned: it sits 64px down and scrolls with it. Do not give the body a colour here: Safari picks it up for the strip */
 :root{--lip:0px}#top{scroll-margin-top:calc(6px - var(--nav) - var(--lip))}
-@media(max-width:720px){:root{--lip:64px}.hero{height:calc(clamp(360px,62svh,600px) + var(--nav) + var(--lip))}body.over{background:#1c1256}main{background-color:#fff}.foot{background:#fff}}
+@media(max-width:720px){:root{--lip:64px}.hero{height:calc(clamp(360px,62svh,600px) + var(--nav) + var(--lip))}.nav{transition:none}.over .nav{position:relative;top:var(--lip)}body:not(.over) .nav{animation:bar .28s cubic-bezier(.22,.8,.2,1)}}
+@keyframes bar{from{transform:translateY(-100%)}}@media(prefers-reduced-motion:reduce){body:not(.over) .nav{animation:none!important}}

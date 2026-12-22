@@ -61,7 +61,7 @@
   <div class="nought"><canvas id="nought" role="img" aria-label="A large zero made of 5,880 dots, one for each patient in the nine trials"></canvas><p><b>5,880</b>patients with early breast cancer. None were used to train it.</p></div>
 </section>
 <script>/* phones open past the hero's lip, so the picture runs up behind the status bar */
-(() => { let free = false; const go = () => { if (!free && !location.hash && innerWidth <= 720 && scrollY < 64) scrollTo({ top: 64, behavior: 'instant' }); }; go(); addEventListener('touchstart', () => free = true, { once: true, passive: true }); addEventListener('pageshow', () => { go(); requestAnimationFrame(go); }); })();</script>
+(() => { let free = false; const go = () => { if (!free && !location.hash && innerWidth <= 720 && scrollY < 64) scrollTo({ top: 64, behavior: 'instant' }); }; go(); for (const e of ['touchstart', 'wheel', 'keydown']) addEventListener(e, () => free = true, { once: true, passive: true }); for (const e of ['DOMContentLoaded', 'load', 'pageshow']) addEventListener(e, () => { go(); requestAnimationFrame(go); setTimeout(go, 150); }); })();</script>
 <section class="row facts why">
   <article><h3>One model, not one per drug</h3><p>Most AI in oncology learns from patient outcomes, one cancer and one treatment at a time. Ours is a single model across solid tumours and drug classes.</p></article>
   <article><h3>Ready for a drug with no history</h3><p>A new treatment has few outcomes to learn from. A zero-shot model does not have to wait for them.</p></article>
