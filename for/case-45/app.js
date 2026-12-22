@@ -16,20 +16,6 @@ function live(id, draw, still = 3) {
 }
 const dot = (x, a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); };
 
-/* hero, right: a stepped curve, solid until today, dotted after */
-const steps = (() => { const r = rng(7), a = [], b = []; let p = 1, q = 1; for (let i = 0; i <= 34; i++) { a.push(p); b.push(q); p -= r() * .017; q -= r() * .042; } return [a, b]; })();
-live('curve', (x, w, h, t) => {
-  const m = Math.max(16, w * .08), W = w - 2 * m, H = h - 2 * m, now = .56, k = calm ? 1 : (.34 + .66 * ease(clamp((t % 11) / 4.5))), out = calm ? 1 : Math.min(clamp((11 - t % 11) / .8), clamp((t % 11) / .8));
-  x.strokeStyle = T(.2); x.lineWidth = 1; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(m, m + H * i / 4 + .5); x.lineTo(w - m, m + H * i / 4 + .5); x.stroke(); }
-  x.globalAlpha = out;
-  steps.forEach((s, n) => { const y = v => m + H * (1 - v) * 1.02, X = i => m + W * i / 34;
-    for (let i = 0; i < 34; i++) { const u = i / 34; if (u > k) break; const e = Math.min(X(i + 1), m + W * k), fut = u >= now;
-      if (!fut) { x.strokeStyle = B; x.lineWidth = n ? 1.5 : 2.4; x.beginPath(); x.moveTo(X(i), y(s[i])); x.lineTo(e, y(s[i])); if (u + 1 / 34 <= k) x.lineTo(e, y(s[i + 1])); x.stroke(); }
-      else { x.fillStyle = B; for (let q = X(i) + 2; q < e; q += 5) dot(x, q, y(s[i]), n ? .9 : 1.3); for (let q = y(s[i]) + 4; q < y(s[i + 1]) - 1; q += 5) dot(x, X(i + 1), q, n ? .9 : 1.3); } } });
-  const nx = m + W * now; if (k > now) { x.strokeStyle = B; x.lineWidth = 1; x.beginPath(); x.moveTo(nx + .5, m); x.lineTo(nx + .5, m + H); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(nx, m, 4.5, 0, TAU); x.fill(); x.stroke(); x.fillStyle = B; x.beginPath(); x.arc(nx, m, 4.5, Math.PI / 2, -Math.PI / 2); x.fill(); }
-  x.globalAlpha = 1;
-}, 4.6);
-
 /* the nought: 5,880 dots, one per patient in the nine trials. Open until the line has read them. The three studies share the ring by size */
 (() => { const c = $('#nought'); if (!c) return; const x = c.getContext('2d'), N = [4262, 1356, 262], INK = [B, '#6687b9', '#a9bcd9'], all = 5880, li = $$('#groups li'), r = rng(11);
   let pts = [], w = 0, h = 0, D = 1, gap = 5, t = calm ? 9 : 0, on = false, raf = 0, last = 0, hot = -1;

@@ -23,37 +23,69 @@ const glass = (v, dims = 1) => { const G = Slide.GLASS, x = v.x, z = v.cam.z, X 
 
 Slide.ready(D => {
 const P = D.places;
+/* cells counted so far, column by column */
+const cum = new Float32Array(1537); for (let x = 0; x < 1536; x++) { let n = 0; for (let y = 0; y < 896; y++) { const k = Slide.kind(x, y) & 15; if (k && k !== 4) n++; } cum[x + 1] = cum[x] + n; }
+
+/* what the model reads in a round patch of tissue: how many cells of each kind, and one plain line on where the immune cells are */
+const read = (cx, cy, R) => { const n = [0, 0, 0]; let inn = 0, edge = 0; for (let j = Math.floor(cy - R) - 1; j <= cy + R + 1; j++) for (let i = Math.floor(cx - R) - 1; i <= cx + R + 1; i++) { const q = Slide.site(i, j); if (Math.hypot(q[0] - cx, q[1] - cy) > R + .12) continue; const k = real(i, j); if (k === 1) n[0]++; else if (k === 2) { n[1]++; const d = Slide.sd(...q); if (d > 1.1) inn++; else if (d > -2.6) edge++; } else if (k === 3) n[2]++; }
+  const [c, m] = n; return [n, ...(!c ? (m ? [`No cancer here, just connective tissue and ${m > 5 ? 'immune cells' : m > 1 ? 'a few immune cells' : 'one immune cell'}.`, 'No cancer'] : ['No cancer here, just connective tissue.', 'No cancer']) : !m ? ['No immune cell has reached this part of the tumour.', 'No immune cells'] : m < 3 ? ['Hardly any immune cells have reached this part of the tumour.', 'Hardly any'] : inn > 2 && inn > m * .35 ? ['Immune cells have got in among the cancer.', 'Inside'] : edge ? [inn ? 'Immune cells line the edge here, and a few have got inside.' : 'Immune cells are gathered at the edge of the tumour.', 'At the edge'] : inn ? ['A few immune cells have got into the tumour.', 'Inside'] : ['Immune cells are close by, but kept out of the tumour.', 'Shut out'])]; };
 
 /* hero: opens on one cancer cell, pulls back until it is one of thousands. A lens then reads along the tumour edge */
-const look = { x: 0, y: 0 };
+const look = Slide.look = { x: 0, y: 0 };
 (() => {
   const E = edgePoint(...P[1]), C0 = near(E[0], E[1], k => k === 1, 9), C = Slide.site(...C0); let L = [...E], dir = 1, ptr = null, show = 0, slip = 0; look.x = L[0]; look.y = L[1];
   const v = Slide.view($('#front'), (v, dt) => {
     const big = v.w > 700, zf = big ? Math.max(8, v.w / 128) : 6.4, k = calm ? 1 : ez(v.t / 6.2), R = Math.min(v.h * .3, v.w * .24, 168);
     v.cam = { ...fly({ x: C[0], y: C[1], z: Math.min(v.w, v.h) * .62 }, { x: C[0] + (big ? 4 : 0), y: C[1], z: zf }, k), today: 0 }; v.cam.today = v.cam.x + v.w * .3 / zf;
-    v.draw(); if (k < .9) return; show = calm ? 1 : Math.min(1, show + dt / .7);
+    look.r = R / (zf * 4.4); look.hot = !!ptr; v.draw(); if (k < .9) { if (ptr) v.t += dt * 3; return; } show = calm ? 1 : Math.min(1, show + dt / .7);
     const bx = v.w * .5 / zf - R / zf * .9, by = v.h * .5 / zf - R / zf * .9;
     if (ptr) { L[0] += (v.wx(ptr[0]) - L[0]) * (1 - Math.exp(-dt * 9)); L[1] += (v.wy(ptr[1]) - L[1]) * (1 - Math.exp(-dt * 9)); }
     else if (!calm) { const gx = Slide.sd(L[0] + .7, L[1]) - Slide.sd(L[0] - .7, L[1]), gy = Slide.sd(L[0], L[1] + .7) - Slide.sd(L[0], L[1] - .7), g = Math.hypot(gx, gy) || 1, s = Slide.sd(...L), sp = 1.5 * dt; L[0] += (-gy / g * dir) * sp - gx / g * cl(s, -3, 3) * dt; L[1] += (gx / g * dir) * sp - gy / g * cl(s, -3, 3) * dt; slip -= dt; if (slip < 0 && (Math.abs(L[0] - v.cam.x) > bx * .8 || Math.abs(L[1] - v.cam.y) > by)) { dir = -dir; slip = 4; } }
-    look.x = L[0]; look.y = L[1]; const r = R * ez(show); if (r > 2) lens(v, v.X(L[0]), v.Y(L[1]), r, { x: L[0], y: L[1], z: zf * 4.4, today: v.cam.today });
+    look.x = L[0]; look.y = L[1]; look.on = show; look.u = v.X(L[0]) / v.w; look.w = v.Y(L[1]) / v.h; const r = R * ez(show); if (r > 2) lens(v, v.X(L[0]), v.Y(L[1]), r, { x: L[0], y: L[1], z: zf * 4.4 });
   });
-  const c = $('#front'); if (!v || !c) return; c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); ptr = [(e.clientX - r.left) * v.w / r.width, (e.clientY - r.top) * v.h / r.height]; if (calm) v.size(); }); c.addEventListener('pointerleave', () => { ptr = null; const e = edgePoint(...L); L = [...e]; });
+  const c = $('#front'); if (!v || !c) return; c.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); ptr = [(e.clientX - r.left) * v.w / r.width, (e.clientY - r.top) * v.h / r.height]; if (calm) v.size(); }); let lift = 0; c.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const r = c.getBoundingClientRect(); ptr = [(e.clientX - r.left) * v.w / r.width, (e.clientY - r.top) * v.h / r.height]; if (calm) v.size(); clearTimeout(lift); lift = setTimeout(() => { ptr = null; L = [...edgePoint(...L)]; }, 5000); });
+  c.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; ptr = null; const q = edgePoint(...L); L = [...q]; });
+})();
+
+/* in its corner, the read: it follows the lens */
+(() => { const box = $('#said'); if (!box) return; const [line, tally] = box.children, num = [...tally.querySelectorAll('b')]; let at = [1e9, 0], say = '', brief = '', held = 9, last = 0;
+  const tick = now => { const dt = Math.min(.2, (now - last) / 1000); if (dt < .07) return requestAnimationFrame(tick); last = now; held += dt; const r = document.hidden || scrollY > innerHeight || !look.r || !(look.on > .5);
+    if (!r && Math.hypot(look.x - at[0], look.y - at[1]) > .04) { at = [look.x, look.y]; const [n, s, b] = read(...at, look.r); n.forEach((v, i) => num[i].textContent !== String(v) && (num[i].textContent = v)); look.next = [s, b]; box.classList.add('on'); }
+    const q = look.next; if (!r && q && q[0] !== say && (q[1] !== brief || held > 1) && held > (look.hot ? .25 : .6)) { [say, brief] = q; held = 0; line.textContent = say; if (!calm) line.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); }
+    requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();
+
+/* above that: what the model reads under the lens. Every cell in it is sorted by kind and counted, then said in one plain line */
+(() => { const KEY = ['cancer', 'immune', 'connective'], G = Array.from({ length: 90 }, () => ({ k: -1, a: 0 })), hover = matchMedia('(hover:hover)').matches, deck = document.body.classList.contains('deck');
+  let at = [1e9, 0, 0], n = [0, 0, 0], say = '', brief = '', next = '', held = 9, wait = 0;
+  const cell = (x, k, X, Y, p, i) => { const a = (i * 137.5 % 360) / 360 * TAU; if (k === 0) { x.beginPath(); x.arc(X, Y, p * .43, 0, TAU); x.fillStyle = '#e6ebf3'; x.fill(); x.strokeStyle = '#6687b9'; x.lineWidth = 1; x.stroke(); x.beginPath(); x.ellipse(X + Math.cos(a) * p * .05, Y + Math.sin(a) * p * .05, p * .19, p * .145, a, 0, TAU); x.fillStyle = '#6687b9'; x.fill(); } else if (k === 1) { x.beginPath(); x.arc(X, Y, p * .43, 0, TAU); x.fillStyle = B; x.fill(); x.beginPath(); x.arc(X - p * .13, Y - p * .13, p * .1, 0, TAU); x.fillStyle = '#99afd0'; x.fill(); } else { x.beginPath(); x.ellipse(X, Y, p * .46, p * .14, -.42, 0, TAU); x.fillStyle = '#6687b9'; x.fill(); } };
+  Slide.view($('#reading'), (v, dt) => { const x = v.x, small = v.h < 205, s = cl(Math.min(v.h / 291, v.w / 330), .74, 2.6), pad = small ? 12 : 22, big = 1 / s; if (!look.r) return; held += dt; wait += dt;
+    if (at[0] > 1e8 || (wait > .07 && Math.hypot(look.x - at[0], look.y - at[1]) > .04) || at[2] !== look.r) { at = [look.x, look.y, look.r]; wait = 0; [n, ...next] = read(...at); let i = 0; n.forEach((c, k) => { for (let q = 0; q < c && i < 90; q++, i++) if (G[i].k !== k) { G[i].k = k; G[i].a = calm || !dt ? 1 : 0; } }); for (; i < 90; i++) G[i].k = -1; }
+    /* the sentence waits for the lens to settle, so it never flickers */ if (next && next[0] !== say) { const wrong = !n[0] !== (brief === 'No cancer') || (n[0] && !n[1]) !== (brief === 'No immune cells') || (n[0] && n[1] > 0 && n[1] < 3) !== (brief === 'Hardly any'); if (wrong || held > (look.hot ? .3 : 1.4) || !say) { [say, brief] = next; held = 0; } } 
+    x.fillStyle = '#fff'; x.fillRect(0, 0, v.w, v.h); x.textAlign = 'left'; const y0 = small ? 13 : 46 * s, p = small ? Math.min(12.4, (v.w - pad * 2) / 14) : Math.min((v.w - pad * 2) / 18, 20 * s), cols = Math.floor((v.w - pad * 2 + .5) / p), rows = Math.max(3, Math.ceil(Math.PI * (look.r + .12) ** 2 * 1.04 / cols));
+    G.forEach((g, i) => { if (g.k < 0) return; g.a = Math.min(1, g.a + dt * 6 + (calm ? 1 : 0)); cell(x, g.k, pad + (i % cols + .5) * p, y0 + (Math.floor(i / cols) + .5) * p, p * .92 * (.4 + .6 * ez(g.a)), i); });
+    if (small) { const g = x.createLinearGradient(0, v.h - 48, 0, v.h - 32); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, v.h - 48, v.w, 48); x.font = `19px ${FONT}`; x.fillStyle = B; x.fillText(brief, 12, v.h - 11); return; }
+    x.font = `${15 * Math.min(1.1, s + .08)}px ${FONT}`; x.fillStyle = '#5c5c5c'; x.fillText(deck ? 'Reading under the lens' : hover ? look.hot ? 'Reading under your mouse' : 'Move your mouse over the tissue' : look.hot ? 'Reading under the lens' : 'Tap the tissue to read it', pad + 1, 30 * s);
+    const y1 = y0 + p * rows + 36 * s, step = (v.w - pad * 2) / 3; KEY.forEach((t, k) => { const X = pad + step * k; x.fillStyle = B; x.font = `${32 * s}px ${FONT}`; x.fillText(n[k], X, y1); x.fillStyle = '#5c5c5c'; x.font = `${Math.max(12.5, 14 * s)}px ${FONT}`; x.fillText(t, X + 1, y1 + 19 * s); });
+    x.fillStyle = B; x.font = `${22 * s}px ${FONT}`; const W = v.w - pad * 2, L = ['']; say.replace(/ (\S+)$/, '\u00a0$1').split(' ').forEach(w => { const t = (L[L.length - 1] + ' ' + w).trim(); if (x.measureText(t).width > W) L.push(w); else L[L.length - 1] = t; }); L.forEach((t, i) => x.fillText(t, pad, y1 + 56 * s + i * 27 * s)); });
 })();
 
 /* beside it: the cell under the lens, and how far it sits from the nearest immune cell */
-(() => { let cur = null, link = null, age = 9, shown = 0, cx = look.x, cy = look.y;
-  Slide.view($('#flock'), (v, dt) => { age += dt; const small = v.h < 160, a = 1 - Math.exp(-dt * 2.2); if (dt) { cx += (look.x - cx) * a; cy += (look.y - cy) * a; } else { cx = look.x; cy = look.y; }
-    if (age > 2.6 || !cur) { const c = near(look.x, look.y, k => k === 1, 8); if (c && String(c) !== String(cur)) { const n = Slide.nearest(...c); if (n) { cur = c; link = n; shown = 0; } } age = 0; }
-    shown = calm ? 1 : Math.min(1, shown + dt / .8); v.cam = { x: cx, y: cy + (small ? 0 : .9), z: small ? 20 : 34, flip: 1 }; v.draw(); const x = v.x; if (!link) return;
+(() => { let cur = null, link = null, age = 9, shown = 0, cx = look.x, cy = look.y, cz = 0, was = 0;
+  Slide.view($('#flock'), (v, dt) => { age += dt; const small = v.h < 160, a = 1 - Math.exp(-dt * (look.hot ? 7 : 2.2)); const z0 = small ? 20 : 34, foot = small ? 34 : 92; let tx = look.x, ty = look.y + (small ? 0 : .9), tz = z0;
+    /* a long measure pulls the camera back until both ends are in view */
+    if (link) { const p = Slide.site(...cur), q = Slide.site(...link.at), w = Math.abs(p[0] - q[0]), h = Math.abs(p[1] - q[1]), fit = Math.min(z0, (v.w - 80) / Math.max(w, .1), (v.h - foot - (small ? 26 : 60)) / Math.max(h, .1)), k = cl((link.um / 12 - 2.5) / 1.5, 0, 1); tz = mix(z0, fit, k); tx = mix(tx, (p[0] + q[0]) / 2, k); ty = mix(ty, (p[1] + q[1]) / 2 + foot / 2 / tz, k); }
+    if (dt && cz) { cx += (tx - cx) * a; cy += (ty - cy) * a; cz += (tz - cz) * a; } else { cx = tx; cy = ty; cz = tz; }
+    if (age > (look.hot ? .5 : 2.6) || !cur || (look.r && age > .08 && Math.hypot(cur[0] + .5 - look.x, cur[1] + .5 - look.y) > look.r)) { const c = near(look.x, look.y, (k, i, j) => k === 1 && (!look.r || Math.hypot(i + .5 - look.x, j + .5 - look.y) < look.r - .4), 8); if (!c) cur = link = null; else if (String(c) !== String(cur)) { const n = Slide.nearest(...c); if (n) { was = link ? mix(was, link.um, ez(shown)) : 0; cur = c; link = n; shown = 0; } } age = 0; }
+    shown = calm ? 1 : Math.min(1, shown + dt / .8); v.cam = { x: cx, y: cy, z: cz, flip: 1 }; v.draw(); const x = v.x, H = small ? 34 : 86, g = x.createLinearGradient(0, v.h - H * 1.5, 0, v.h - H * .75); g.addColorStop(0, 'rgba(0,55,138,0)'); g.addColorStop(1, B); if (!link) { x.fillStyle = g; x.fillRect(0, v.h - H * 1.5, v.w, H * 1.5); x.textAlign = 'left'; x.fillStyle = small ? '#fff' : '#ccd7e8'; x.font = `15px ${FONT}`; x.fillText(small ? 'Nothing to measure' : 'No cancer cell here to measure', small ? 12 : 24, v.h - (small ? 12 : 19)); return; }
     const p = Slide.site(...cur), q = Slide.site(...link.at), k = ez(shown), X = v.X(p[0]), Y = v.Y(p[1]), X2 = v.X(q[0]), Y2 = v.Y(q[1]); x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(X, Y); x.lineTo(mix(X, X2, k), mix(Y, Y2, k)); x.stroke(); x.beginPath(); x.arc(X, Y, 5, 0, TAU); x.fill(); x.beginPath(); x.arc(X2, Y2, v.cam.z * .3 + 6, 0, TAU); x.globalAlpha = k; x.lineWidth = 1.6; x.stroke(); x.globalAlpha = 1;
-    const H = small ? 34 : 86, g = x.createLinearGradient(0, v.h - H * 1.5, 0, v.h - H * .75); g.addColorStop(0, 'rgba(0,55,138,0)'); g.addColorStop(1, B); x.fillStyle = g; x.fillRect(0, v.h - H * 1.5, v.w, H * 1.5); x.fillStyle = '#fff'; x.textAlign = 'left'; const t = Math.round(link.um * k) + ' µm';
+    x.fillStyle = g; x.fillRect(0, v.h - H * 1.5, v.w, H * 1.5); x.fillStyle = '#fff'; x.textAlign = 'left'; const t = Math.round(mix(was, link.um, k)) + ' µm';
     if (small) { x.font = `19px ${FONT}`; x.fillText(t, 12, v.h - 11); } else { x.font = `44px ${FONT}`; x.fillText(t, 22, v.h - 42); x.font = `15px ${FONT}`; x.fillStyle = '#ccd7e8'; x.fillText('to the nearest immune cell', 24, v.h - 19); } });
 })();
 
 /* the dive: scroll takes the camera from the whole glass to single cells and back out to the edge */
 (() => {
   const box = $('#dive'); if (!box) return; const ol = box.querySelector('ol'), li = [...box.querySelectorAll('li')], hud = $('#hud'), hn = $('#hudn'), hl = $('#hudl'), ask = $('#ask'); let q = -1, step = -1;
-  const E = edgePoint(P[1][0] - 30, P[1][1] - 10), S = D.stats, cum = new Float32Array(1537); for (let x = 0; x < 1536; x++) { let n = 0; for (let y = 0; y < 896; y++) { const k = Slide.kind(x, y) & 15; if (k && k !== 4) n++; } cum[x + 1] = cum[x] + n; } const all = cum[1536];
+  const E = edgePoint(P[1][0] - 30, P[1][1] - 10), S = D.stats; const all = cum[1536];
   const lines = []; for (let j = -46; j < 46; j++) for (let i = -90; i < 90; i++) { const a = Math.floor(E[0]) + i, b = Math.floor(E[1]) + j; if ((Math.imul(a, 73856093) ^ Math.imul(b, 19349663)) % 6 || real(a, b) !== 1) continue; const n = Slide.nearest(a, b); if (n && n.um < 70) lines.push([Slide.site(a, b), Slide.site(...n.at), n.um, Math.hypot(i, j)]); }
   const tags = [[innerWidth > 700 ? -5.6 : 6, innerWidth > 700 ? -3.4 : -3, 1, 'Cancer cell'], [5.4, 3, 2, 'Immune cell'], [-9, innerWidth > 700 ? 4.6 : 1.9, 3, 'Connective tissue']], stops = [.02, .5, .69, .97];
   let pick = null, cx = 0;

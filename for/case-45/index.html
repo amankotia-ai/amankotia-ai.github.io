@@ -30,9 +30,10 @@
 </header>
 
 <main id="main">
-<div id="top" class="stage" role="img" aria-label="A drawing of a tumour slide: packed cancer cells, immune cells gathered at their edges, and the tissue between. A round lens moves along the tumour edge and shows the cells there. On the right, dotted lines show where the edge may go next.">
+<div id="top" class="stage" role="img" aria-label="A drawing of a tumour slide: packed cancer cells, immune cells gathered at their edges, and the tissue between. A round lens moves along the tumour edge and shows the cells there. In the corner, what the model reads under it: the cells counted by kind, and one line on where the immune cells are. On the right, the glass slide itself, stained pink and purple, standing in the sun and throwing its colours across a white table. Below that, one cancer cell measured to its nearest immune cell.">
   <canvas id="front"></canvas>
-  <div class="side"><canvas id="curve"></canvas><canvas id="flock"></canvas></div>
+  <div id="said"><p></p><p><span><b>0</b> cancer</span><span><b>0</b> immune</span><span><b>0</b> connective</span></p></div>
+  <div class="side"><canvas id="sunlit"></canvas><canvas id="flock"></canvas></div>
 </div>
 
 <section class="row title">
@@ -173,6 +174,6 @@
 </main>
 
 <footer class="row foot"><img src="/for/case-45/img/logo.svg" alt="Case45" width="150" height="41"><p>5 Beaconsfield Street, King’s Cross<br>London N1C 4EW</p><p>2450 Holcombe Blvd, Suite J-234<br>Houston, TX 77021</p><p><a href="mailto:info@case45.com">info@case45.com</a><br><a href="mailto:ir@case45.com">ir@case45.com</a></p><p class="credit">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Case45.</p></footer>
-<script src="/for/case-45/slide.js" defer></script><script src="/for/case-45/scenes.js" defer></script><script src="/for/case-45/app.js" defer></script>
+<script src="/for/case-45/slide.js" defer></script><script src="/for/case-45/scenes.js" defer></script><script src="/for/case-45/sun.js" defer></script><script src="/for/case-45/app.js" defer></script>
 </body>
 </html>
