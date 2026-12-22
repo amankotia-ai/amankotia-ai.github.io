@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="icon" href="/for/mechademy/mark.svg" type="image/svg+xml">
 <title>Mechademy homepage concept by Abhishek Mankotia</title>
 <meta name="description" content="An independent homepage concept for Mechademy, software that watches turbines and compressors and says what is failing, why, and what to do.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/for/mechademy/style.css"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},8000)}</script></head><body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/for/mechademy/style.css"><script>if(matchMedia("(pointer:coarse)").matches||innerWidth<=760)document.documentElement.classList.add("sh");if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},8000)}</script></head><body>
 <canvas id="gl" role="img" aria-label="A gas turbine and compressor drawn in thousands of dabs, one for each reading. As you scroll, it shows how Mechademy finds a sticking seal."></canvas><svg id="lines" aria-hidden="true"></svg>
 <header><a class="logo" href="#s0" aria-label="Mechademy"></a><nav><a href="#s1">A real case</a><a href="#s4">Turbomechanica</a><a href="#s6">What we catch</a><a class="cta" href="https://www.mechademy.com/book-a-demo">Book a demo</a></nav></header>
 <main>
@@ -28,7 +28,7 @@
   <article class="c"><button aria-expanded="false"><span class="pills"><i class="dk" data-sym="gearbox"></i><b class="dk">Gearbox GB-201</b><b class="vt">Change settings</b><u></u></span><strong>Running at the limit of its oil cooler</strong><small>Long spells, whenever extra gas arrives.</small></button><div class="more"><dl><dt>Why</dt><dd>More gas is arriving than the station needs, so the gearbox slips and heats its oil.</dd><dt>Do</dt><dd>Change the control settings. No new parts are needed.</dd></dl><span class="acts"><b>Create work order</b><b>Ask an engineer</b></span></div></article>
   <article class="c"><button aria-expanded="false"><span class="pills"><i class="dk" data-sym="meter"></i><b class="dk">Flow meter</b><b class="lt">Recalibrate</b><u></u></span><strong>The flow reading is drifting</strong><small>Slow, steady, and easy to miss.</small></button><div class="more"><dl><dt>Why</dt><dd>The machine around it says one flow, and the meter says another.</dd><dt>Do</dt><dd>Recalibrate it on the next round.</dd></dl><span class="acts"><b>Create work order</b><b>Ask an engineer</b></span></div></article>
  </div></div></section>
-<section id="s5" class="tall"><div class="in"><div class="t tl"><h2>Fixed on<br>a Wednesday.</h2></div>
+<section id="s5" class="tall"><div class="in"><div class="t tl"><h2>Fixed on <br>a Wednesday.</h2></div>
  <div class="t bl"><div class="c job"><span class="pills"><i class="dk" data-sym="compressor"></i><b class="dk">Compressor K-201</b><b class="mt" id="jobst">Planned stop</b><u></u></span><strong id="jobt">Replace the drive end seal</strong><ol id="days"><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li></ol><small id="jobm">New seal is on the bench</small></div></div>
  <p class="t tr">The old seal lasted the six months. A surprise failure would have meant at least 14 days down.</p></div></section>
 <section id="s6"><div class="in"><div class="t bl"><h2>The gearbox that<br>kept breaking.</h2><p>It ran inside its limits and still failed. Within a week we saw it spending long spells at the limit of its oil cooler. New settings, no new hardware.</p></div></div></section>
@@ -43,9 +43,9 @@
  <div class="tag" data-s="0" data-at="5.05" data-p="5.02,.5,.0" data-d="-10,-120"><span class="pills"><b class="dk">Other end</b><b class="lt">Normal</b></span></div>
  <div class="tag key" data-s="1" data-p="1.3,.45,.3" data-d="120,-70"><span class="pills"><b class="dk">Dry gas seal</b><b class="mt">Watching</b></span><strong>Vent pressure, a little high</strong><small>No alarm</small></div>
  <div class="tag key" data-s="2" data-p="6,3.75,0" data-lift="1" data-d="0,-70"><span class="pills"><b class="wt">The model</b></span></div>
- <div class="tag" data-s="2" data-p="6,-.2,0" data-d="0,-90"><span class="pills"><b class="dk">Your machine</b></span></div>
+ <div class="tag key" data-s="2" data-p="6,-.2,0" data-d="0,-90"><span class="pills"><b class="dk">Your machine</b></span></div>
  <div class="tag key" data-s="3" data-p="-4.2,.02,0" data-d="-20,-90"><span class="pills"><b class="mt">First sign</b></span></div>
- <div class="tag" data-s="3" data-p="4.6,.9,0" data-d="-40,-66"><span class="pills"><b class="dk">Planned stop</b></span></div>
- <div class="tag" data-s="3" data-p="-1,2.66,0" data-d="-30,-52"><span class="pills"><b class="wt">Alarm level</b></span></div>
+ <div class="tag key" data-s="3" data-p="4.6,.9,0" data-d="-40,-66"><span class="pills"><b class="dk">Planned stop</b></span></div>
+ <div class="tag key" data-s="3" data-p="-1,2.66,0" data-d="-30,-52" data-m="-44,36"><span class="pills"><b class="wt">Alarm level</b></span></div>
 </div>
 <script src="/for/mechademy/kit.js"></script><script src="/for/mechademy/shapes.js"></script><script src="/for/mechademy/main.js"></script></body></html>
