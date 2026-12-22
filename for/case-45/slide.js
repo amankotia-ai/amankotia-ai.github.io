@@ -6,7 +6,7 @@ const VS = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 const FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
-uniform sampler2D uCells, uFar, uDuct, uSd; uniform vec2 uRes, uCam, uOrg; uniform float uZ, uD, uStain, uFront, uMeasure, uToday, uGrow, uLive; uniform vec3 uInk, uPaper; uniform vec3 uSel;
+uniform sampler2D uCells, uFar, uDuct, uSd; uniform vec2 uRes, uCam, uOrg; uniform float uZ, uD, uStain, uFront, uMeasure, uToday, uGrow, uLive; uniform vec3 uInk, uPaper; uniform vec4 uBack; uniform float uArt; uniform vec3 uSel;
 out vec4 o;
 const ivec2 N = ivec2(1536, 896); const float FS = 3.6;
 uint hs(ivec2 p){ uint n = uint(p.x) * 374761393u + uint(p.y) * 668265263u; n = (n ^ (n >> 13)) * 1274126177u; return n ^ (n >> 16); }
@@ -20,20 +20,35 @@ float smin(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; re
 float edge(vec2 p){ vec2 q = p - .5, i = floor(q), f = q - i, w0 = f * (-.5 + f * (1. - .5 * f)); vec2 s = (1. - f); vec2 a0 = s * s * s / 6., a1 = (4. - 6. * f * f + 3. * f * f * f) / 6., a3 = f * f * f / 6., a2 = 1. - a0 - a1 - a3; vec2 g0 = a0 + a1, g1 = a2 + a3, h0 = i - .5 + a1 / g0 , h1_ = i + 1.5 + a3 / g1; vec2 T = 1. / vec2(N); h0 = (h0 + 0.) * T; h1_ = h1_ * T;
   return (textureLod(uSd, vec2(h0.x, h0.y), 0.).r * g0.x + textureLod(uSd, vec2(h1_.x, h0.y), 0.).r * g1.x) * g0.y + (textureLod(uSd, vec2(h0.x, h1_.y), 0.).r * g0.x + textureLod(uSd, vec2(h1_.x, h1_.y), 0.).r * g1.x) * g1.y; }
 float edgeFine(vec2 p){ vec2 q = p - .5, i = floor(q), f = q - i, s = 1. - f; vec4 X = vec4(s.x * s.x * s.x, 4. - 6. * f.x * f.x + 3. * f.x * f.x * f.x, 4. - 6. * s.x * s.x + 3. * s.x * s.x * s.x, f.x * f.x * f.x) / 6., Y = vec4(s.y * s.y * s.y, 4. - 6. * f.y * f.y + 3. * f.y * f.y * f.y, 4. - 6. * s.y * s.y + 3. * s.y * s.y * s.y, f.y * f.y * f.y) / 6.; float a = 0.; for (int v = 0; v < 4; v++) for (int u = 0; u < 4; u++) a += X[u] * Y[v] * texelFetch(uSd, clamp(ivec2(i) + ivec2(u - 1, v - 1), ivec2(0), N - 1), 0).r; return a; }
+vec4 farB(vec2 p){ vec2 q = p - .5, i = floor(q), f = q - i, s = 1. - f; vec2 a0 = s * s * s / 6., a1 = (4. - 6. * f * f + 3. * f * f * f) / 6., a3 = f * f * f / 6., a2 = 1. - a0 - a1 - a3, g0 = a0 + a1, g1 = a2 + a3, T = 1. / vec2(N), h0 = (i - .5 + a1 / g0) * T, h1_ = (i + 1.5 + a3 / g1) * T; return (textureLod(uFar, h0, 0.) * g0.x + textureLod(uFar, vec2(h1_.x, h0.y), 0.) * g1.x) * g0.y + (textureLod(uFar, vec2(h0.x, h1_.y), 0.) * g0.x + textureLod(uFar, h1_, 0.) * g1.x) * g1.y; }
 float ln(float d, float w){ return 1. - smoothstep(w * uD * .5 - .55, w * uD * .5 + .55, abs(d) * uZ); } // d in cells, w in css pixels
 float dots(float d, float t, float gap, float r){ float s = exp2(floor(log2(gap * uD / uZ) + .5)); float u = (fract(t / s) - .5) * s; return 1. - smoothstep(r * uD - .55, r * uD + .55, length(vec2(u, d)) * uZ); }
 float flow(vec2 p){ return 13. * vn(p / 54. + 3.) + 2.2 * vn(p / 15. + 40.) + p.y * .36 + p.x * .1; }
 vec3 stain(float H, float E){ return exp(-(H * vec3(.62, .72, .27) * 1.35 + E * vec3(.05, .62, .27) * .95)) * vec3(.992, .985, .99); }
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+// the slide as a flat print: inks step inwards from the edge of the tumour
+vec3 hx(int c){ return vec3(float((c >> 16) & 255), float((c >> 8) & 255), float(c & 255)) / 255.; }
+float st(float e, float d){ return smoothstep(-.7, .7, (d - e) * uZ); }
+vec3 paintIt(vec2 p, float z, float S, bool inT, bool imm, vec2 sp, float bs, float ink, float a1, float a2, float psi){
+  float close = smoothstep(8., 20., z), w = S + (vn(p * .13 + 9.) - .5) * 2.6 * smoothstep(.5, 4., abs(S)) + (vn(p * .5) - .5) * .5, R = length(sp);
+  vec2 q = rot(a1 * 6.283) * sp; q.y /= .66 + .28 * a1; float nuc = 1. - smoothstep(-.6, .6, (length(q) - .17 - .08 * a2) * uZ), wall = ln(bs, 1.) * close; vec3 c, n;
+    if (inT) { c = mix(hx(0xe0408f), hx(0xa8359c), st(1.6, w)); c = mix(c, hx(0x6f2f9f), st(4., w)); c = mix(c, hx(0x412c98), st(7.5, w)); c = mix(c, hx(0x1b2f8d), st(12., w)); n = mix(hx(0xffc4de), hx(0xe79ad0), st(1.6, w)); n = mix(n, hx(0xb58ae0), st(4., w)); n = mix(n, hx(0x8f94ea), st(7.5, w)); c = mix(c, n, nuc * .85); c = mix(c, n, wall * .6); }
+    else { c = mix(hx(0xf79fcb), hx(0xfbbddb), st(-6.5, w)); c = mix(c, hx(0xffdcec), st(-2.6, w)); c = mix(c, hx(0xdb4f9b), ink * .8); }
+    if (imm) { c = mix(c, inT ? hx(0xffffff) : hx(0xffe9f3), 1. - smoothstep(-.6, .6, (R - .42) * uZ)); c = mix(c, hx(0x0a2a80), 1. - smoothstep(-.6, .6, (R - .32) * uZ)); }
+  return c; }
 void main(){
   vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) - uOrg; vec2 p = uCam + (frag - uRes * .5) / uZ; float z = uZ / uD;
   float jx = (vn(p * .22) - .5) * 7.; float read = 1. - uStain; if (uStain > 0. && uFront > -9000.) read = smoothstep(-.6, .6, (uFront - p.x) * max(z * .3, .12));
   // seen from far away
   vec4 f = vec4(0.); vec2 uv = p / vec2(N); if (all(greaterThan(uv, vec2(0.))) && all(lessThan(uv, vec2(1.)))) f = textureLod(uFar, uv, max(0., log2(1.3 / uZ)));
+  float here = 1.;
+  if (uBack.a > 0.) { // the whole tumour on their blue: smooth edges, and the unevenness real stain has
+    f = farB(p); here = smoothstep(.05, .16, f.r + f.a); float ps = flow(p), st = vn(vec2(ps * 1.5, dot(p, vec2(.09, .05)))), cl = vn(p / 34. + 8.), fi = vn(p * .8 + 50.), md = vn(p / 7. + 21.), T_ = smoothstep(-1.2, 1.2, edge(p));
+    f.r *= mix(1., .56 + .5 * cl + .34 * md + .34 * fi, T_); f.a *= mix(.5 + .62 * st + .34 * cl, .8 + .5 * cl, T_); f.r += .22 * (1. - smoothstep(0., 2.2, abs(edge(p) - .8))) * smoothstep(.3, .6, md); }
   float gone = smoothstep(-14., 14., p.x + jx * 2. - uToday);
   float fa = mix(f.g, f.b, uMeasure); fa *= mix(1., .16, gone);
   vec3 farR = mix(uPaper, uInk, fa), farS = stain(f.r * 1.05, f.a * .62);
-  float k = smoothstep(2.1, 4.6, z); vec3 nearR = farR, nearS = farS;
+  farS = mix(farS, uBack.rgb, uBack.a * (1. - here)); float k = smoothstep(2.1, 4.6, z); vec3 nearR = farR, nearS = farS;
   if (k > 0.) {
     int j0 = int(floor(p.y)); float m = 1e9; ivec2 id = ivec2(0); vec2 sp = vec2(0.);
     for (int v = -1; v < 2; v++) { int r = j0 + v, i0 = int(floor(p.x + .25 - .5 * float(r & 1))); for (int u = -1; u < 2; u++) { ivec2 c = ivec2(i0 + u, r); vec2 s = site(c) - p; float d = dot(s, s); if (d < m) { m = d; id = c; sp = s; } } }
@@ -77,7 +92,7 @@ void main(){
       ink = mix(ink, 1., ln(eS, 2.1) * step(eS, 0.) * step(S, 0.) * (1. - gone));
     }
     if (kd == 0) { ink = 0.; H = 0.; E = 0.; }
-    nearR = mix(uPaper, uInk, ink); nearS = stain(H, E);
+    if (uArt > 0. && uStain > 0. && kd > 0) farS = paintIt(p, z, edgeFine(p), inT, imm, sp, bs, ink, a1, a2, psi); nearR = mix(uPaper, uInk, ink); nearS = stain(H, E); if (kd == 0) nearS = mix(nearS, uBack.rgb, uBack.a); if (uArt > 0. && kd > 0) nearS = farS;
     if (uSel.z > 0. && id == ivec2(uSel.xy)) { nearR = mix(uInk, uPaper, ink * .0); nearR = mix(nearR, uPaper, step(R, .3) * .9 * float(base != 2) + ln(bs - .06, 1.4)); }
   }
   vec3 c = mix(mix(farS, nearS, k), mix(farR, nearR, k), read);
@@ -108,7 +123,7 @@ function render(x, X, Y, w, h, D, c) {
   const W = Math.ceil(w * D), H = Math.ceil(h * D); if (W < 1 || H < 1) return; if (glc.width < W || glc.height < H) { glc.width = Math.max(glc.width, W); glc.height = Math.max(glc.height, H); }
   gl.viewport(0, glc.height - H, W, H); gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uOrg, 0, H - glc.height); gl.uniform2f(U.uCam, c.x, c.y); gl.uniform1f(U.uZ, c.z * D); gl.uniform1f(U.uD, D);
   gl.uniform1f(U.uStain, c.stain || 0); gl.uniform1f(U.uFront, c.front ?? -9999); gl.uniform1f(U.uMeasure, c.measure || 0); gl.uniform1f(U.uToday, c.today ?? 1e6); gl.uniform1f(U.uGrow, c.grow || 0);
-  gl.uniform3fv(U.uInk, c.flip ? WHITE : NAVY); gl.uniform3fv(U.uPaper, c.flip ? NAVY : WHITE); gl.uniform3f(U.uSel, c.sel ? c.sel[0] : 0, c.sel ? c.sel[1] : 0, c.sel ? 1 : 0);
+  gl.uniform3fv(U.uInk, c.flip ? WHITE : NAVY); gl.uniform3fv(U.uPaper, c.flip ? NAVY : WHITE); gl.uniform4f(U.uBack, 0, 55 / 255, 138 / 255, c.back ? 1 : 0); gl.uniform1f(U.uArt, c.art || 0); gl.uniform3f(U.uSel, c.sel ? c.sel[0] : 0, c.sel ? c.sel[1] : 0, c.sel ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3); x.drawImage(glc, 0, 0, W, H, X, Y, w, h);
 }
 /* a canvas that runs only while it is on screen. frame(v, dt) may return false to say nothing changed */
