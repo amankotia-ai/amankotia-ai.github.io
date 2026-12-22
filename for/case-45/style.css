@@ -246,3 +246,9 @@ html{-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .name .row{padding-block:clamp(120px,9.4vw,152px)}.name blockquote{margin:28px 0 52px}.told>p+p{margin-top:20px}.name .note{margin-top:40px!important}
 @media(max-width:1000px){.name .row{padding-block:104px}.name blockquote{margin:24px 0 32px}#papyrus{margin-bottom:48px}}
 @media(max-width:720px){.name .row{padding-block:84px}.name blockquote{margin:20px 0 26px}#papyrus{margin-bottom:38px}.name .note{margin-top:32px!important}}
+
+/* the title over the slide starts and ends where the slide does */
+@media(min-width:721px){#ask{padding-inline:0;padding-bottom:0}#ask h2{padding-left:0;margin-left:-.01em}#ask p{padding-right:0}}
+
+/* the quiet band between sections */
+.strip.band{height:96px}@media(max-width:720px){.strip.band{height:72px}}
