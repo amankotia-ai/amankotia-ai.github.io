@@ -6,7 +6,7 @@ const VS = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 const FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
-uniform sampler2D uCells, uFar, uDuct, uSd; uniform vec2 uRes, uCam, uOrg; uniform float uZ, uD, uStain, uFront, uMeasure, uToday, uGrow, uLive; uniform vec3 uInk, uPaper; uniform vec4 uBack; uniform float uArt; uniform vec3 uSel;
+uniform sampler2D uCells, uFar, uDuct, uSd; uniform vec2 uRes, uCam, uOrg; uniform float uZ, uD, uStain, uFront, uMeasure, uToday, uGrow, uLive; uniform vec3 uInk, uPaper; uniform vec4 uBack; uniform float uArt, uReal; uniform vec3 uSel;
 out vec4 o;
 const ivec2 N = ivec2(1536, 896); const float FS = 3.6;
 uint hs(ivec2 p){ uint n = uint(p.x) * 374761393u + uint(p.y) * 668265263u; n = (n ^ (n >> 13)) * 1274126177u; return n ^ (n >> 16); }
@@ -45,6 +45,12 @@ void main(){
   if (uBack.a > 0.) { // the whole tumour on their blue: smooth edges, and the unevenness real stain has
     f = farB(p); here = smoothstep(.05, .16, f.r + f.a); float ps = flow(p), st = vn(vec2(ps * 1.5, dot(p, vec2(.09, .05)))), cl = vn(p / 34. + 8.), fi = vn(p * .8 + 50.), md = vn(p / 7. + 21.), T_ = smoothstep(-1.2, 1.2, edge(p));
     f.r *= mix(1., .56 + .5 * cl + .34 * md + .34 * fi, T_); f.a *= mix(.5 + .62 * st + .34 * cl, .8 + .5 * cl, T_); f.r += .22 * (1. - smoothstep(0., 2.2, abs(edge(p) - .8))) * smoothstep(.3, .6, md); }
+  if (uReal > 0. && f.r + f.a > .004) { // the section as the eye sees it on the glass: uneven dye, crowded cells as grain, a knife's fine lines, one small fold
+    float L = log2(1. / uZ), e = edge(p), T_ = smoothstep(-3., 3., e), ps = flow(p), big = vn(p / 150. + 4.), md = vn(p / 38. + 8.), sm = vn(p / 11. + 21.), gr = vn(p / 3.4 + 50.), fib = vn(vec2(ps * .34, dot(p, vec2(.06, .04)))) * .6 + .4 * vn(p / 6. + 70.), pale = smoothstep(.5, .78, vn(p / 64. + 33.)), sp = vn(p / 1.7 + 9.), knife = vn(vec2(dot(p, vec2(.93, .37)) / 5.5, dot(p, vec2(-.37, .93)) / 420.));
+    vec4 g = f; g.r *= mix(1.1, (.5 + .5 * md + .4 * sm + .36 * gr + .34 * (sp - .5)) * (1. - .42 * pale), T_) * (.72 + .56 * big); g.r += T_ * .16 * smoothstep(9., 0., e) + (1. - T_) * .34 * smoothstep(.62, .82, md) * gr * (.4 + 1.2 * sp);
+    g.a *= mix(.34 + .86 * fib + .3 * md, .7 + .5 * md + .5 * pale, T_) * (.8 + .4 * big); g.ra *= .93 + .14 * knife;
+    float fx = dot(p - vec2(985., 560.), vec2(.52, .854)) + 9. * (vn(p / 60.) - .5), fy = dot(p - vec2(985., 560.), vec2(.854, -.52)); g.ra *= 1. + .45 * smoothstep(7., 1., abs(fx)) * smoothstep(110., 20., abs(fy));
+    g.ra *= 1. + .3 * smoothstep(.9, .25, f.r + f.a) * step(.06, f.r + f.a); f = mix(f, g, uReal); }
   float gone = smoothstep(-14., 14., p.x + jx * 2. - uToday);
   float fa = mix(f.g, f.b, uMeasure); fa *= mix(1., .16, gone);
   vec3 farR = mix(uPaper, uInk, fa), farS = stain(f.r * 1.05, f.a * .62);
@@ -105,10 +111,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start() {
   glc = document.createElement('canvas'); gl = glc.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
   if (!gl) { bad = true; document.documentElement.classList.add('nogl'); return; }
+  const w = new Worker(new URL('slide-worker.js', here)); // first: it grows the slide while the shader compiles
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
   const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
   for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); U[a.name] = gl.getUniformLocation(p, a.name); }
-  const w = new Worker(new URL('slide-worker.js', here)); w.onmessage = e => { data = e.data; load(); w.terminate(); waits.splice(0).forEach(f => f(data)); views.forEach(v => v.wake()); };
+  w.onmessage = e => { data = e.data; load(); w.terminate(); waits.splice(0).forEach(f => f(data)); views.forEach(v => v.wake()); };
 }
 function load() {
   const { NX, NY } = data, tex = (u, f) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); f(); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); }, filt = (a, b) => { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, a); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, b); };
@@ -123,7 +130,7 @@ function render(x, X, Y, w, h, D, c) {
   const W = Math.ceil(w * D), H = Math.ceil(h * D); if (W < 1 || H < 1) return; if (glc.width < W || glc.height < H) { glc.width = Math.max(glc.width, W); glc.height = Math.max(glc.height, H); }
   gl.viewport(0, glc.height - H, W, H); gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uOrg, 0, H - glc.height); gl.uniform2f(U.uCam, c.x, c.y); gl.uniform1f(U.uZ, c.z * D); gl.uniform1f(U.uD, D);
   gl.uniform1f(U.uStain, c.stain || 0); gl.uniform1f(U.uFront, c.front ?? -9999); gl.uniform1f(U.uMeasure, c.measure || 0); gl.uniform1f(U.uToday, c.today ?? 1e6); gl.uniform1f(U.uGrow, c.grow || 0);
-  gl.uniform3fv(U.uInk, c.flip ? WHITE : NAVY); gl.uniform3fv(U.uPaper, c.flip ? NAVY : WHITE); gl.uniform4f(U.uBack, 0, 55 / 255, 138 / 255, c.back ? 1 : 0); gl.uniform1f(U.uArt, c.art || 0); gl.uniform3f(U.uSel, c.sel ? c.sel[0] : 0, c.sel ? c.sel[1] : 0, c.sel ? 1 : 0);
+  gl.uniform3fv(U.uInk, c.flip ? WHITE : NAVY); gl.uniform3fv(U.uPaper, c.flip ? NAVY : WHITE); gl.uniform4f(U.uBack, 0, 55 / 255, 138 / 255, c.back ? 1 : 0); gl.uniform1f(U.uArt, c.art || 0); gl.uniform1f(U.uReal, c.real || 0); gl.uniform3f(U.uSel, c.sel ? c.sel[0] : 0, c.sel ? c.sel[1] : 0, c.sel ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3); x.drawImage(glc, 0, 0, W, H, X, Y, w, h);
 }
 /* a canvas that runs only while it is on screen. frame(v, dt) may return false to say nothing changed */
