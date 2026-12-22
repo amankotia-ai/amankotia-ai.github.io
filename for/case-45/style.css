@@ -263,11 +263,6 @@ html{-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 .dots::before,.dots::after{content:"";position:absolute;top:0;bottom:0;width:calc((100vw - var(--w))/2);background:radial-gradient(circle,#d6d6d6 .8px,transparent 1.1px) 0 0/16px 16px round}
 .dots::before{left:calc(50% - 50vw)}.dots::after{right:calc(50% - 50vw)}
 
-/* the one number in colour: the tumour's own inks from the hero, deep blue to hot pink. The padding gives the paint room past the tight line, and the margins take it back */
-.proof strong{width:fit-content;padding:.12em;margin:-.12em 0 calc(34px - .12em) -.175em;color:transparent;background:linear-gradient(97deg,#1b2f8d 9%,#582d9c 36%,#a8359c 62%,#e0408f 90%);-webkit-background-clip:text;background-clip:text}
-@media(max-width:720px){.proof strong{margin-bottom:calc(26px - .12em)}}
-@media(forced-colors:active){.proof strong{background:none;color:CanvasText}}
-
 /* the zero is nearly a circle, and its column is the wider one, so it comes up close to the words */
 @media(min-width:721px){.zero{grid-template-columns:.84fr 1.16fr}.nought{align-self:center}}
 @media(min-width:1001px){.zero{grid-template-columns:minmax(0,452fr) minmax(0,706fr)}#nought{height:clamp(480px,48vw,700px)}}
