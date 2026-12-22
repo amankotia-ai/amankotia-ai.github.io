@@ -30,6 +30,20 @@ live('curve', (x, w, h, t) => {
   x.globalAlpha = 1;
 }, 4.6);
 
+/* the nought: 5,880 dots, one per patient in the nine trials. Open until the line has read them. The three studies share the ring by size */
+(() => { const c = $('#nought'); if (!c) return; const x = c.getContext('2d'), N = [4262, 1356, 262], INK = [B, '#6687b9', '#a9bcd9'], all = 5880, li = $$('#groups li'), r = rng(11);
+  let pts = [], w = 0, h = 0, D = 1, gap = 5, t = calm ? 9 : 0, on = false, raf = 0, last = 0, hot = -1;
+  const pack = () => { const b = Math.min(h / 2 - 8, w * .6), a = Math.min(b * .84, w / 2 - 4), k = .5, k2 = .6, grid = s => { const o = [], v = s * Math.sqrt(3) / 2; for (let j = -Math.ceil(b / v); j * v <= b; j++) for (let i = -Math.ceil(a / s) - 1; i * s <= a + s; i++) { const X = i * s + (j & 1 ? s / 2 : 0), Y = j * v; if ((X / a) ** 2 + (Y / b) ** 2 <= 1 && (X / (a * k)) ** 2 + (Y / (b * k2)) ** 2 >= 1) o.push([X, Y]); } return o; };
+    let lo = 1, hi = 20; for (let n = 0; n < 24; n++) { const m = (lo + hi) / 2; grid(m).length >= all ? lo = m : hi = m; } gap = lo; pts = grid(lo); while (pts.length > all) pts.splice(Math.floor(r() * pts.length), 1);
+    const turn = p => (Math.atan2(p[0] / a, -p[1] / b) + TAU) % TAU; pts.sort((p, q) => turn(p) - turn(q)); pts.a = a; pts.b = b; };
+  const paint = () => { x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, w, h); const u = ease(clamp((t - .3) / 3.4)), F = (u * 2 - 1) * (pts.a + 8), R = gap * .36; let i = 0;
+    N.forEach((n, g) => { const full = new Path2D(), open = new Path2D(); for (const e = i + n; i < e; i++) { const [X, Y] = pts[i], q = X < F ? full : open; q.moveTo(w / 2 + X + R, h / 2 + Y); q.arc(w / 2 + X, h / 2 + Y, R, 0, TAU); } x.globalAlpha = hot < 0 || hot === g ? 1 : .22; x.fillStyle = INK[g]; x.fill(full); x.strokeStyle = B; x.lineWidth = .55; x.stroke(open); }); x.globalAlpha = 1;
+    if (u > 0 && u < 1) { x.fillStyle = B; const y = pts.b + 6; x.fillRect(w / 2 + F - 1, h / 2 - y, 2, y * 2); } };
+  const loop = n => { raf = 0; t += Math.min(.05, (n - last) / 1000 || 0); last = n; paint(); if (on && t < 4) raf = requestAnimationFrame(loop); };
+  new ResizeObserver(() => { D = Math.min(devicePixelRatio || 1, 3); w = c.clientWidth; h = c.clientHeight; if (!w) return; c.width = w * D; c.height = h * D; pack(); paint(); }).observe(c);
+  new IntersectionObserver(e => { on = e[0].intersectionRatio > .45; if (on && !raf && t < 4) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { threshold: [0, .5] }).observe(c);
+  li.forEach((l, g) => { l.addEventListener('pointerenter', () => { hot = g; paint(); }); l.addEventListener('pointerleave', () => { hot = -1; paint(); }); }); })();
+
 /* strip 1: the logo unrolled. Bands thin out to the right while cells cross them */
 const drift = (() => { const r = rng(5); return Array.from({ length: 210 }, () => [r(), r(), r(), r()]); })();
 live('strip1', (x, w, h, t) => {
@@ -159,6 +173,4 @@ if (!window.Slide?.ok) $$('[data-to]').forEach(e => e.textContent = e.dataset.to
   if (!seen) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { seen = true; o.disconnect(); } }, { threshold: .45 }).observe(box);
 })();
 
-/* section bar */
-(() => { if (!$('#bar')) return; const secs = $$('[data-name]'), nm = $('#barname'), ln = $('#barline'), bar = $('#bar'); let q = 0; const upd = () => { q = 0; const y = bar.getBoundingClientRect().bottom + 60; let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < y) i = k; }); nm.textContent = secs[i].dataset.name; const a = secs[i].getBoundingClientRect().top, z = secs[i + 1] ? secs[i + 1].getBoundingClientRect().top : $('main').getBoundingClientRect().bottom - innerHeight + y; ln.style.transform = `scaleX(${clamp((y - 68 - a) / (z - a || 1))})`; }; addEventListener('scroll', () => q ||= requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); upd(); })();
 })();
