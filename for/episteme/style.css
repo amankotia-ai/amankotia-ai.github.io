@@ -1,0 +1,141 @@
+/* Episteme Prognostics: open or shut.
+   One ground, one dark moment, one red close. Three type sizes: headline, text, small.
+   Commissioner's flare axis goes from plain to flared: text is set shut (0), headlines are set open (100). */
+@font-face{font-family:Commissioner;src:url(fonts/Commissioner-VF.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Commissioner Open";src:url(fonts/Commissioner-Open.woff2) format("woff2");font-weight:440}
+:root{--glass:#e5eae7;--white:#fbfcfb;--ink:#240a0e;--soft:rgb(36 10 14/.68);--red:#c00000;--ver:#ec4a2c;--saf:#f8ac42;
+  --m:clamp(20px,5vw,80px);--g:clamp(12px,1.7vw,24px);--v:clamp(104px,13vw,210px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Commissioner,system-ui,sans-serif;font-variation-settings:"FLAR" 0,"VOLM" 0;color:var(--ink);background:var(--glass);-webkit-font-smoothing:antialiased;overflow-x:clip}
+canvas{display:block;width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--ver);outline-offset:4px;border-radius:4px}
+h1,h2{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:440;letter-spacing:-.022em;text-wrap:balance}
+h1,h2{font-size:clamp(32px,3.9vw,60px);line-height:1.08}
+p{text-wrap:pretty}
+ul,ol{list-style:none;padding:0}
+#science,#evidence,#biopharma,#people{scroll-margin-top:clamp(56px,9vh,96px)}
+.small{font-size:15px;color:var(--soft)}
+/* everything you read is the ink at 68 percent; headlines, numbers and links stay solid */
+.hero .say p,.science p,#steps p,.lead,.proof h2~p,.both p{color:var(--soft)}.tally b,.proof h2~p a:not(:hover){color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin:0 var(--m);position:relative}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+
+/* the switch: the chosen word has an open cell, the other a shut one */
+.sw{display:flex;gap:26px}
+.sw button{font:inherit;color:var(--soft);background:none;border:0;padding:10px 0;display:flex;align-items:center;gap:11px;cursor:pointer;transition:color .3s;line-height:1.3}
+.sw i{width:16px;height:16px;border-radius:4.5px;background:var(--ink);transform:scale(.36);transition:transform .45s cubic-bezier(.4,0,.1,1),background .3s,box-shadow .45s}
+.sw button:hover{color:var(--ink)}
+.sw [aria-pressed=true]{color:var(--ink)}.sw [aria-pressed=true] i{transform:none;background:var(--ver);box-shadow:0 0 0 4px rgb(236 74 44/.2)}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding-top:24px}
+.nav .logo img{height:56px;width:auto;display:block;margin-left:-4px}
+.nav nav{display:flex;gap:clamp(18px,2.3vw,34px);font-size:16px}
+.nav nav a{text-decoration:none;padding:10px 0}
+.menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;font-size:17px;padding:12px 0 12px 16px}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:-8px;top:100%;background:var(--white);border-radius:12px;padding:8px;min-width:190px}.menu a{display:block;padding:11px 14px;text-decoration:none}
+
+/* hero */
+.hero{position:relative;height:max(640px,100svh);overflow:hidden}
+.hero canvas{position:absolute;inset:0;height:100%}
+.hero .grid{height:100%;align-content:end;align-items:end;padding-bottom:clamp(28px,5.4vh,60px);pointer-events:none}
+.hero .grid>*{pointer-events:auto}
+.hero .say{grid-column:6/13;grid-row:1}
+h1{font-size:clamp(38px,min(4.5vw,8svh),84px);line-height:1.02}h1 span{display:block}
+.hero .say p{margin-top:18px;max-width:31em}
+.flip{grid-column:1/5;grid-row:1;margin-bottom:-9px}
+.flip{width:fit-content;position:relative;isolation:isolate}
+.flip>p{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+
+/* problem */
+.count{padding:clamp(72px,8vw,130px) 0 var(--v);overflow:hidden}
+.count h2{grid-column:1/9;position:relative;z-index:1}.count .garden+.grid{align-items:last baseline}.count .garden+.grid h2{color:var(--red)}.count .small{grid-column:9/13;text-wrap:balance}
+.garden{position:relative;height:53vw;margin:-11vw 0 clamp(20px,2vw,36px)}.garden canvas{position:absolute;inset:0;height:100%}
+
+/* science */
+.science{padding:0 0 var(--v)}
+.science h2{grid-column:1/13;font-size:clamp(32px,4.5vw,84px)}
+.strands{position:relative;height:clamp(460px,43vw,840px);margin:clamp(20px,2.4vw,40px) 0 clamp(24px,3vw,52px)}.strands canvas{position:absolute;inset:0;height:100%}
+.science p{grid-column:8/13}
+
+/* the test */
+.test{background:var(--saf);height:340vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#slide{position:absolute;inset:0;height:100%}
+#steps{position:absolute;inset:clamp(56px,9vh,96px) var(--m) clamp(36px,7vh,76px);display:grid}
+#steps li{grid-area:1/1;display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:end;opacity:0;transition:opacity .35s}
+#steps li.on{opacity:1;transition:opacity .6s .3s}
+#steps .tally{grid-column:1/3;margin-top:10px}#steps li:has(.tally){grid-template-rows:1fr auto auto}#steps li:has(.tally) h2{align-self:start}#steps h2{grid-column:1/3;font-size:clamp(32px,4.5vw,84px)}
+.tally{font-size:15px}.tally span{display:block}.tally b{font-weight:400}.tally i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#c81410;margin-right:10px}.tally span+span i{background:#ffe6a4}
+
+/* report */
+/* the ground changes one cell at a time */
+.turn{position:relative;pointer-events:none}.turn canvas{position:static;display:block;width:100%}.turn.in{margin:calc(clamp(28px,3vw,48px) - var(--v)) 0 -1px}.turn.out{margin:-1px 0 calc(clamp(20px,2vw,32px) - var(--v))}
+.report{position:relative;overflow-x:clip;padding:var(--v) 0;--w:clamp(430px,44.5vw,740px)}
+.report .grid{grid-template-rows:auto auto 1fr auto}
+.report h2{grid-column:1/6}.lead{grid-column:1/5;margin-top:22px}
+.lie{grid-column:6/13;grid-row:1/5;justify-self:end;width:var(--w);aspect-ratio:1/1.294}
+.spare{grid-column:1/6;margin:0 0 0 calc(var(--m)*-1);cursor:pointer}
+.more{grid-column:1/6}.more .small{margin-top:14px;max-width:24em}
+#paper{position:absolute;inset:0;height:100%;pointer-events:none}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* evidence */
+.proof{padding:0 0 var(--v)}
+.side{grid-column:1/5;display:flex;flex-direction:column}.side p{margin-top:22px;max-width:22em}.side p+p{font-size:15px;margin-top:14px}
+.lanes{grid-column:6/13;padding-top:.6em}
+.lanes>div+div{margin-top:clamp(28px,3.1vw,48px)}
+.lanes div p{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.lanes b{font-weight:500;font-size:22px}.lanes span{font-size:15px;color:var(--soft)}
+.lanes .yrs{display:grid;grid-template-columns:repeat(4,1fr);text-align:right;font-size:15px;color:var(--soft);margin-top:18px}.yrs span{border-right:1px solid rgb(192 0 0/.5);padding-right:9px;line-height:1.1}
+
+/* tCAM-seq and biopharma */
+.both{padding:0 0 var(--v)}
+.both h2{grid-column:1/13;position:relative;z-index:1;font-size:clamp(32px,4.5vw,84px)}
+.wings{position:relative;height:58vw;margin:-11.4vw 0 -14.9vw;pointer-events:none}.wings canvas{position:absolute;inset:0;height:100%}
+.both .grid{align-items:last baseline}.both p{grid-column:1/5;text-wrap:pretty}.go{grid-column:10/13;justify-self:end;color:var(--red)}button.go{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline 1px;text-underline-offset:.22em}
+
+/* people */
+.people{padding:0 0 var(--v)}
+.people h2{grid-column:1/12;margin-bottom:clamp(36px,4.6vw,76px);text-wrap:pretty}
+.people h3{grid-column:1/5;font-size:18px;font-weight:400;color:var(--soft);margin-top:28px}
+.people ul{grid-column:5/13;margin-top:28px}
+.people li{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);padding:3px 0}.people b{font-weight:400}.people span{color:var(--soft)}
+
+/* end */
+.end{background:var(--red);color:#fff;padding-bottom:clamp(28px,3vw,44px);overflow-x:clip;scroll-margin-top:clamp(24px,5vw,96px)}
+#close{position:relative;height:clamp(240px,33vw,540px);margin-top:clamp(-96px,-5vw,-24px)}
+.end .grid{padding-top:clamp(12px,2vw,32px)}
+.end h2{grid-column:1/13}
+.end ul{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g);margin:clamp(48px,6vw,100px) 0 clamp(56px,7vw,112px)}
+.end li span{display:block;font-size:15px;color:#ffd0c8}.end li a{font-size:clamp(18px,1.55vw,23px);text-decoration:none}.end li a:hover{text-decoration:underline}.end a:hover{color:#fff}
+.adr,.li{font-size:15px;color:#ffd0c8}.adr{grid-column:1/9}.li{grid-column:9/13}
+
+@media(max-width:1168px){.lie{aspect-ratio:1/1.66}}
+@media(max-width:1000px){
+  .nav nav{display:none}.menu{display:block}
+  .science p{grid-column:5/13}
+  .side,.lanes{grid-column:1/13}.lanes{margin-top:44px}.side p{max-width:34em}
+}
+@media(max-width:720px){
+  body{font-size:17px}
+  .nav{padding-top:14px}.nav .logo img{height:50px}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(100px + 98vw)}
+  .hero .grid{height:auto;padding-bottom:32px}
+  .hero .say,.flip{grid-column:1/13;grid-row:auto}.flip{order:-1;margin:0 0 20px}
+  h1{font-size:min(8vw,52px)}.hero .say p{margin-top:14px}
+  .count{padding-top:56px}.count .grid h2,.count .small{grid-column:1/13}.count .small{margin-top:16px}.garden{height:146vw;margin-top:4vw}
+  .science p,.both p,.people h2,.people h3,.people ul{grid-column:1/13}
+  #steps li{display:flex;flex-direction:column;align-items:flex-start}#steps li h2+p{margin-top:auto}.tally{margin-top:10px}
+  .report{--w:calc(100vw - var(--m)*2)}.report .grid{display:flex;flex-direction:column}.lead{margin-top:14px}.lie{margin-top:32px}.spare{order:2;height:66vw;margin:14px 0 6px calc(var(--m)*-1 - 26vw)}.more{order:3}
+  .lanes div p{display:block}.lanes b,.lanes span{display:block}
+  .wings{height:118vw;margin:6px 0 34px}.go{grid-column:1/13;justify-self:start;margin-top:18px}
+  .people h3{margin-top:36px;font-size:17px}.people ul{margin-top:8px}.people li{grid-template-columns:1fr;padding:7px 0;line-height:1.35}
+  .end ul{grid-template-columns:1fr;row-gap:22px}.adr,.li{grid-column:1/13}.li{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.credit{grid-column:1/13;font-size:15px;color:#ffd0c8;margin-top:22px}
