@@ -4,7 +4,7 @@ import { readings } from './butterfly.js';
 import { garden } from './flowers.js';
 import { organs } from './organs.js';
 import { sequence, TALLY } from './test.js';
-import { field } from './close.js';
+import { flight, tops } from './flight.js';
 import { ground } from './ground.js';
 import { letters } from './letter.js';
 import { REPORTS, count } from './print.js';
@@ -75,5 +75,5 @@ $$('.lanes canvas').forEach(cv => {
 $$('.turn canvas').forEach((c, i) => ground(c, i));
 
 /* ---------- close ---------- */
-field($('#close'), $('.end'), { rise: .2 });
+{ const h = $('.end h2'); flight($('#flight'), $('.end'), { feel: $('#feel'), when: h, perch: tops(h, [0, 3, 5, 7, 11, 14, 16, 20, 22, 25]), sky: y => y * .8 }); }
 document.fonts.ready.then(() => { plan = null; H.paint(); });
