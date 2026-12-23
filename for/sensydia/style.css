@@ -20,7 +20,7 @@ h1{position:absolute;left:-.05em;top:14svh;font-size:min(8.8vw,17svh);line-heigh
 .lede{position:absolute;left:0;bottom:var(--m);width:clamp(300px,25vw,440px);display:grid;gap:12px}
 .listen h2{position:absolute;left:0;top:14svh}.listen p{text-wrap:balance;position:absolute;left:0;bottom:var(--m);width:clamp(280px,22vw,400px)}
 .last h2{position:absolute;left:0;top:14svh}.foot{position:absolute;left:0;right:0;bottom:var(--m);display:grid;grid-template-columns:minmax(0,32em) 1fr auto;column-gap:32px;row-gap:12px;align-items:end}.foot .controls{grid-column:3}.foot .fine{grid-column:1/-1}.foot .switch{width:220px}
-.ticks{position:absolute;inset:0;opacity:0;transition:opacity .4s;z-index:2}.ticks.on{opacity:1}.ticks span{position:absolute;left:0;top:0;font-size:clamp(13px,1vw,16px);white-space:nowrap}
+
 .card{padding:clamp(22px,2.1vw,40px);display:grid;gap:clamp(16px,1.6vw,28px)}
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:8px}.sw button{height:48px;padding:0 18px 0 13px;border-radius:8px;background:#fff;display:flex;align-items:center;gap:10px}.sw button:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c)}.sw [aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .cross{opacity:0;transition:opacity .4s}.cross .v,.cross .h{position:absolute;background:var(--ink);left:0;top:0;opacity:.8}.cross .v{width:1px;height:100%}.cross .h{height:1px;width:100%;left:calc(var(--m) + 27vw)}.cross b{position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.cross span{position:absolute;left:0;top:0;background:#fff;padding:6px 11px;border-radius:3px;font-size:14px;white-space:nowrap}

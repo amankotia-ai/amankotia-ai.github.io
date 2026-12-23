@@ -26,8 +26,8 @@ $$('#key button').forEach((b,i)=>{const set=v=>()=>{pick=v;$('#big').textContent
 
 /* The scroll scene. One idea: sound comes in to the sensor as rings; from above, the rings straighten into a chart.
    60 pictures of the sensor, one drawing on the ground, three lines of copy. Sizes are read on resize only, never while scrolling. */
-const turn=await(await fetch('/for/sensydia/turn.json')).json(),tc=$('#turn'),tx=tc.getContext('2d'),wc=$('#wave'),ticks=$('.ticks'),steps=$$('.step').map(e=>[e,+e.dataset.in,+e.dataset.out]),paint=Heat.direct(wc);
-const N=turn.length,pic=[],tk=[0,1,2,3].flatMap(n=>[[n,.17,phone.matches?'First':'First sound'],[n,.585,phone.matches?'Second':'Second sound']]).map(([n,p,s])=>{const e=document.createElement('span');e.textContent=s;ticks.append(e);return[e,n,p]});
+const turn=await(await fetch('/for/sensydia/turn.json')).json(),tc=$('#turn'),tx=tc.getContext('2d'),wc=$('#wave'),steps=$$('.step').map(e=>[e,+e.dataset.in,+e.dataset.out]),paint=Heat.direct(wc);
+const N=turn.length,pic=[];
 let M,cur=-1,shown=-1,beatT=.1,last=null,topY=0;
 const measure=()=>{const s=$('.stage'),e=$('#top');M={W:s.clientWidth,H:s.clientHeight,L:e.offsetHeight-s.clientHeight,y:e.offsetTop,m:phone.matches};shown=-1;
   const{W,H,m}=M,d=Math.min(devicePixelRatio||1,2);M.h=m?Math.min(H*.62,W*1.18):Math.min(H*1.12,W*.70);M.w=M.h*1.25;tc.width=Math.round(M.w*d);tc.height=Math.round(M.h*d);tc.style.width=M.w+'px';tc.style.height=M.h+'px';
@@ -56,7 +56,6 @@ function scene(t){
   if(on){const real=(ac.currentTime-t00)/BT+.07,e=real-beatT-Math.round(real-beatT);beatT+=dt/BT+e*Math.min(1,dt*6)}else if(!calm)beatT+=dt*.30;if(still)beatT=.1+t*.3;
   const cm=q(2)*M.h*z,len=mixv(m?5.2:6.2,m?11:8.6,flat),d=Math.min(devicePixelRatio||1,1.25);
   paint(wc,'wave',t,{bg:'#f4f4f3',dpr:1.25,q:[ox*d,oy*d,cm*d,mixv(q(3),1,flat),flat,beatT%64,press0,mixv(m?11:14,60,flat),len,m?2:1.2,...(m?[-2,-1,H*.27*d,H*.40*d,H*.74*d,H*.84*d]:[W*.20*d,W*.50*d,-2,-1,9e4,9.1e4])]});
-  const show=p>.80;ticks.classList.toggle('on',show);if(show){const y=oy+cm*(m?5.4:3.9)+8;tk.forEach(([e,j,ph])=>{const u=((ph+j-beatT)%4+4)%4,x=ox+(2.6+len*u)*cm;e.style.transform=`translate(${x}px,${y}px) translateX(-50%)`;e.style.opacity=x>W+60?0:cl((x-ox-cm*4.4)/40)})}
   return cur!==goal;
 }
 let press0=0;measure();
