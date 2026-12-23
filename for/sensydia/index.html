@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sensydia homepage concept by Abhishek Mankotia</title>
+<meta name="description" content="An independent homepage and brand concept for Sensydia, which assesses heart pressure by sound. Investigational use only.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sensydia homepage concept by Abhishek Mankotia">
+<meta property="og:description" content="An independent homepage and brand concept for Sensydia, which assesses heart pressure by sound. Investigational use only.">
+<meta property="og:url" content="https://www.amankotia.com/for/sensydia">
+<meta property="og:image" content="https://www.amankotia.com/for/sensydia/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white heart sound sensor at the center of stacked paper rings, yellow to blue, with a heartbeat cut into their edges">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.__POSTHOG_QUIET__ = true;</script>
+<script defer src="/posthog-init.js"></script>
+<link rel="preload" href="/for/sensydia/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/for/sensydia/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/for/sensydia/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="demo" id="top">
+  <a class="at" id="demo" style="top:130svh"></a><a class="at" id="sound" style="top:calc(100% - 100svh - 2px)"></a>
+  <div class="stage">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <canvas id="turn" role="img" aria-label="A white Sensydia sensor with a blue plug. As you scroll you rise above it, and the rings of sound around it straighten into a chart of the heartbeat."></canvas>
+    <div class="ticks" aria-hidden="true"></div>
+    <header class="nav">
+      <a href="#top" aria-label="Sensydia home"><img src="/for/sensydia/img/logo-black.svg" alt="Sensydia" width="104" height="18"></a>
+      <nav aria-label="Main"><a href="#demo">The sensor</a><a href="#kit">The system</a><a href="#readings">Readings</a><a href="#studies">Studies</a></nav>
+      <a class="btn" href="mailto:info@sensydia.com">Contact</a>
+    </header>
+    <div class="step hero" data-in="-1" data-out=".11"><h1>Pressure has<br>a sound.</h1>
+      <div class="lede"><p>The Cardiac Performance System is designed to assess pulmonary pressure by listening to the heart. No catheter.</p><p class="fine">Investigational Use Only. CPS is not yet FDA-authorized.</p></div></div>
+    <div class="step listen" data-in=".24" data-out=".54"><h2>It listens<br>through the skin.</h2><p>Every heartbeat sends sound through the chest. Four small sensors pick it up.</p></div>
+    <div class="step last" data-in=".73" data-out="2"><h2>Listen to the<br>second sound.</h2>
+      <div class="foot"><p>Lub, dub. The dub is two valves closing. The later one guards the way to the lungs, and when pressure there is high it can close louder.</p>
+      <div class="controls"><div class="switch" role="radiogroup" aria-label="Pressure in the lungs"><button role="radio" aria-checked="true" data-p="0">Normal</button><button role="radio" aria-checked="false" data-p="1">High</button></div><button class="play" id="play" aria-pressed="false">Hear the beat</button></div>
+      <p class="fine">Illustration, not patient data.</p></div></div>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="two"><h2>Everything it needs<br>fits on a table.</h2><p>Four sensors, ECG electrodes, a paper guide and a tablet. Made for the office, where therapy decisions happen.</p></div>
+  <picture><source media="(max-width:760px)" srcset="/for/sensydia/img/table-s.webp?v=4k"><img class="flat" src="/for/sensydia/img/table.webp?v=4k" srcset="/for/sensydia/img/table-m.webp?v=4k 1920w,/for/sensydia/img/table-l.webp?v=4k 2880w,/for/sensydia/img/table.webp?v=4k 3840w" sizes="100vw" width="3840" height="3214" alt="The whole system laid out on a gray measuring mat in soft window light: a tablet, four sensors with colored plugs, three electrodes and the paper placement guide. The four cables run side by side off the mat and down the page." loading="lazy"></picture>
+</section>
+
+<section class="readings" id="readings">
+  <h2>Pressure first.<br>Then the rest of the heart.</h2>
+  <div class="panel">
+    <article class="t c8"><div class="tx"><h3>Pulmonary artery pressure</h3><b>High</b><p>Used to diagnose pulmonary hypertension and to spot heart failure getting worse.</p><em>Investigational</em></div>
+      <div class="gr" id="ln"><canvas data-heat="line" aria-label="Pressure over two weeks, rising to high"></canvas><div id="x"><i></i><span></span></div><div class="ax"><i>Two weeks ago</i><i>Today</i></div></div></article>
+    <article class="t c4 tall flow"><h3>Pulmonary capillary wedge pressure</h3><b>High</b><div class="gr"><canvas data-heat="swell" data-q=".72" aria-hidden="true"></canvas><div class="ax"><i>Low</i><i>High</i></div></div><p>Shows how well the left side of the heart is coping.</p><em>Investigational</em></article>
+    <article class="t c4 tall"><h3>Ejection fraction</h3><b>57<small>%</small></b><div class="gr"><canvas data-heat="chamber" aria-hidden="true"></canvas></div><p>The share of blood the heart sends out with each beat.</p><em>Algorithm 510(k) cleared in 2018, on first-generation hardware</em></article>
+    <article class="t c4 tall"><h3>Average heart rate</h3><b>79<small>bpm</small></b><div class="gr"><canvas data-heat="orb" aria-hidden="true"></canvas></div><p>Read from the ECG at the same time. One mark for each beat.</p><em>Demo patient</em></article>
+    <article class="t c4 tall flow"><h3>Cardiac output</h3><b>4.2<small>L/min</small></b><div class="gr"><canvas data-heat="stream" aria-hidden="true"></canvas></div><p>How much blood the heart moves in a minute.</p><em>Investigational</em></article>
+  </div>
+</section>
+
+<section class="studies" id="studies">
+  <div class="two"><h2>One heartbeat<br>for each person.</h2><p class="tally"><b id="big">1,275</b><span id="what">people so far</span></p></div>
+  <canvas id="people" data-heat="people" data-bg="#f4f4f3" role="img" aria-label="One glow for each person. 225 at UPMC, 50 at the University of Minnesota, 1,000 in the pivotal study, and 1,000 more planned for ACOUSTIC-1."></canvas>
+  <ul class="key" id="key">
+    <li><button><i class="k1"></i><b>225</b><span>UPMC</span></button></li>
+    <li><button><i class="k2"></i><b>50</b><span>University of Minnesota</span></button></li>
+    <li><button><i class="k3"></i><b>1,000</b><span>Pivotal study, ten sites</span></button></li>
+    <li><button><i class="k4"></i><b>1,000</b><span>ACOUSTIC-1, planned</span></button></li>
+  </ul>
+</section>
+
+<section class="box" id="box">
+  <picture><source media="(max-width:760px)" srcset="/for/sensydia/img/box-p.webp"><img src="/for/sensydia/img/box.webp" srcset="/for/sensydia/img/box-m.webp 1920w,/for/sensydia/img/box-l.webp 2880w,/for/sensydia/img/box.webp 3840w" sizes="100vw" width="3840" height="1960" alt="An open box seen from above. In the tray, four sensors sit in the cutouts of a white paper guide marked M, with three electrodes beside it. Rings pressed into the tray spread from the sensors and continue into the lid as bands of yellow, coral, pink and blue. The lid reads: Pick a guide by height. XS under 66 inches, S 66 to 68, M 68 to 71, L 71 to 74, XL over 74." loading="lazy"></picture>
+  <div class="bt"><h2>Packed the way<br>it is worn.</h2><p>The sensors sit in the guide, spaced as they go on the chest. Pick the size that fits, and the box has already shown you where each sensor goes.</p></div>
+</section>
+
+<section class="code" id="code">
+  <b>1036T</b>
+  <div><h2>The billing code is already here.</h2><p>Since July 1, 2026, Category III CPT® code 1036T describes a non-invasive assessment of pulmonary pressure from the heart’s sound and electrical signals.</p><p class="fine">CPT® is a registered trademark of the American Medical Association.</p></div>
+</section>
+
+<section class="close" id="contact">
+  <canvas class="fill" data-heat="rings" data-k=".9" aria-hidden="true"></canvas>
+  <div class="card"><blockquote>“Cardiologists treating heart failure need the right metric, in the right place, at the right time.”</blockquote>
+  <p>Anthony Arnold, CEO</p>
+  <a class="btn big" href="mailto:info@sensydia.com">Talk to Sensydia</a></div>
+  <footer><img src="/for/sensydia/img/logo-black.svg" alt="Sensydia" width="104" height="18"><span>25020 Avenue Stanford, Suite 50, Valencia, CA 91355</span><span>Investigational Use Only. CPS is not yet FDA-authorized.</span><span class="by">Independent design concept by <a href="https://www.amankotia.com">Abhishek Mankotia</a>. Not made or approved by Sensydia.</span></footer>
+</section>
+</main>
+<script src="/for/sensydia/heat.js"></script>
+<script type="module" src="/for/sensydia/app.js"></script>
+</body>
+</html>
