@@ -15,7 +15,7 @@ const base={lw:0,a:0,p:1,l:0,lp:1,f:1,sh:1,al:1,lc:INK,fc:CREAM,z:0};
 function build(){
  for(const k of['hero','end']){const m=T[k]=new Map,full=tall?844:820,sp=svh/U,K=cl(sp/full,.8,1.35),k1=K<1?Math.pow(K,1.3):K,up=k==='hero'?y=>y>0?y*k1:y:y=>y>full/2?y+sp-full:y>0?y*Math.min(1,k1)*(low?.6:1):y,wd=k==='hero'?Math.pow(K,.6):Math.min(1,K);LX(k).forEach(([id,x,y,w,a=0],i)=>{if(Math.abs(x)-w*.55>W/2/U)return;const s=who(id);if(s)m.set(id,{...base,x:W/2+x*U,y:svh-up(y)*U,w:w*wd*U,a:a*Math.PI/180,z:i,sh:Math.abs(x)*U-w*wd*U*.46>W/2?0:1})})}   // no shadow from a food that is off the screen
  {const m=T.shelf=new Map,R=LX('shelf'),box=$('#shelves');box.innerHTML='';labs=[];let gapX=0;const Hr=L.rows[tall?'tall':'wide'];rowsW=[];
-  R.forEach((row,ri)=>{const[yb,hmax]=Hr[ri],y=yb*svh/(tall?844:820),hr=document.createElement('hr');hr.style.top=y+16*U+'px';box.append(hr);let x=L.start[ri]*U;
+  R.forEach((row,ri)=>{const[yb,h0]=Hr[ri],y=yb*svh/(tall?844:820),hmax=tall&&!ri?Math.min(h0,(y-14-$('.see .top p').getBoundingClientRect().bottom+$('.see .in').getBoundingClientRect().top)/1.05/U):h0,hr=document.createElement('hr');hr.style.top=y+16*U+'px';box.append(hr);let x=L.start[ri]*U;
    row.filter(([k])=>ART[k]).forEach(([k,c,h,st='full'])=>{const o=place(k,0,0,100),w=100*h*hmax*U*(low?.86:1)/o.h,ov=L.pack[k]||.9,gw=w*(1+(c-1)*ov),x0=x;for(let q=0;q<c;q++){const id=q?k+'#'+q:k,s=who(id);m.set(id,{...base,x:x0+w/2+q*w*ov,y:y+(q%2?3:0)*U,w,z:100+ri*60+q,sh:.8,low:st==='low'&&q>0,gone:st==='empty'})}
     const e=document.createElement('div');e.className='lab'+(st==='empty'?' zero':'');e.style.top=y+18*U+'px';e.innerHTML=`<b>${NAME[k]}</b><span>${st}</span>`;box.append(e);labs.push([e,x0+gw/2]);if(st==='empty')gapX=x0+gw/2;x+=gw+(tall?9:20)*U});rowsW.push(x)});
   walk=Math.max(0,gapX-W*(tall?.47:.40))}
@@ -29,7 +29,7 @@ function build(){
    if(i.className==='e'){add(base_-fs*.385,fs*.345,fs*.46,Math.PI/2);add(base_+fs*.012,fs*.42,fs*.56,Math.PI/2)}else add(base_+fs*.01,fs*.74,fs*.62)})}
  /* on a small screen the headline and its sentence come down to rest just above the tallest food under them */
  {const t=$('#top'),p=$('.lede');t.style.setProperty('--drop','0px');if(tall){const b=p.getBoundingClientRect(),end=b.bottom-$('#top .in').getBoundingClientRect().top;let y=svh;for(const[id,o]of T.hero){const q=place(id.split('#')[0],0,0,o.w);if(o.x+o.w/2>b.left&&o.x-o.w/2<b.right)y=Math.min(y,o.y-q.h)}t.style.setProperty('--drop',Math.max(0,y-end-13*U)+'px')}}
- text()}
+ text();hang()}
 let labs=[],walk=0,rowsW=[];const eye=()=>cl((sy-O.see[0]-svh*.10)/(svh*2.35)),panX=()=>-walk*io(cl((eye()-.10)/.90)*.98+.02*eye());
 /* where a grocery waits when a scene has no place for it */
 const away=(s,o,dirn)=>{const r=(s.i*97%31)/31;return{...o,x:o.x+(o.x-W/2)*.5+(r-.5)*120*U,y:dirn>0?svh+place(s.n,0,0,o.w).h*1.25+r*120*U:-o.w*.2-r*160*U,a:o.a+(r-.5)*.9,sh:0}};
@@ -39,31 +39,49 @@ let words={};function text(){const fs=parseFloat(getComputedStyle($('#head')).fo
  mk('some','Something’s',0);mk('none','Nothing’s',0);mk('miss','missing.',1);$('#top').style.setProperty('--mr',words.miss.box[0]+words.miss.box[2]-fs*.07+'px')}
 /* ---------- time ---------- */
 let sy=scrollY,t0=0,t1=0,sig='',ready=false,mx=0,my=0,tx=0,ty=0;const vis=(e)=>e.getBoundingClientRect().top;
-const secs={hero:$('#top'),see:$('#see'),tell:$('#tell'),desk:$('#desk'),nums:$('#nums'),end:$('#end')};let O={};const offs=()=>{for(const k in secs)O[k]=[secs[k].offsetTop,secs[k].offsetHeight]};new ResizeObserver(()=>{if(ready)offs()}).observe(document.body);
+const secs={hero:$('#top'),store:$('#store'),see:$('#see'),tell:$('#tell'),desk:$('#desk'),nums:$('#nums'),end:$('#end')};let O={};const offs=()=>{for(const k in secs)O[k]=[secs[k].offsetTop,secs[k].offsetHeight]};new ResizeObserver(()=>{if(ready)offs()}).observe(document.body);
 const lerpS=(a,b,t)=>{const o={...(t<.5?a:b)};for(const k of['x','y','a','p','l','lp','f','sh','al','lw'])o[k]=mix(a[k],b[k],t);o.w=a.w*Math.pow(b.w/a.w,t);o.lc=a.lc.map((v,i)=>mix(v,b.lc[i],t));o.fc=a.fc.map((v,i)=>mix(v,b.fc[i],t));o.z=t<.5?a.z:b.z;return o};
 function state(s,now){const V=svh,y=sy,id=s.id;const h=T.hero.get(id),f=T.shelf.get(id),g=T.tell.get(id),n=T.nums.get(id),e=T.end.get(id);const r=(s.i*53%29)/29;
  let hs=h&&{...h},m0=T.hero.get(s.n);
- if(hs){const i=h.z,lt=Math.min((now-t0)/1000-.25-i*.034,(now-(s.tl||now))/1000),pt=lt-.42;hs.lp=still?1:out(lt/.7);hs.l=still?0:.9*(1-sm((pt-.5)/.5));hs.p=(still?1:sm(pt/1.05));hs.sh=(still?1:sm(pt/.8));if(!still&&lt<0)hs.f=0;const q=s.miss;hs.p*=1-q;hs.l=Math.max(hs.l,sm(q*1.6));hs.sh*=1-.9*q;if(q>.01){hs.lc=RED;hs.lw=2.1*U*q}const N=LX('hero').length,dp=(i/N-.35)*13*U,G=T.hero.get('lemon');hs.x-=tx*dp;hs.y-=ty*dp*.4;const q0=still?0:sm(y/(V*.95)),zf=1+q0*(.34+.30*i/N),gy=G.y-G.w*.3;hs.x=G.x+(hs.x-G.x)*zf;hs.y=gy+(hs.y-gy)*zf;hs.w*=zf}
+ if(hs){const i=h.z,lt=Math.min((now-t0)/1000-.25-i*.034,(now-(s.tl||now))/1000),pt=lt-.42;hs.lp=still?1:out(lt/.7);hs.l=still?0:.9*(1-sm((pt-.5)/.5));hs.p=(still?1:sm(pt/1.05));hs.sh=(still?1:sm(pt/.8));if(!still&&lt<0)hs.f=0;const q=s.miss;hs.p*=1-q;hs.l=Math.max(hs.l,sm(q*1.6));hs.sh*=1-.9*q;if(q>.01){hs.lc=RED;hs.lw=2.1*U*q}const N=LX('hero').length,dp=(i/N-.35)*13*U,G=T.hero.get('lemon');hs.x-=tx*dp;hs.y-=ty*dp*.4;const q0=still?0:sm(y/(V*.95)),zf=1-q0*.16,gy=G.y-G.w*.3;hs.x=G.x+(hs.x-G.x)*zf;hs.y=gy+(hs.y-gy)*zf;hs.w*=zf}
  let fs;if(f){const px=panX(),sc=scanX(),q=f.gone?0:1-sm((sc-f.x-px)/(.8*f.w)+.5);fs={...f,x:f.x+px};const d=1-q;if(f.gone){const k=sm((sc-f.x-px)/(.8*f.w)+.5);fs.p=0;fs.f=k;fs.l=k;fs.lp=k;fs.lc=RED;fs.lw=1.6*U;fs.sh=0;fs.al=1}else if(f.low){fs.p=0;fs.l=d*.5;fs.f=d;fs.sh=0;fs.lc=INK}else{fs.p=q;fs.l=d*.92;fs.sh=f.sh*(.35+.65*q)}}
- // hero to shelf
- const a0=O.hero[0]+V*.42,a1=O.see[0]+V*.02,b0=O.tell[0]-V*.98,b1=O.tell[0]+V*.05,c0=O.end[0]-V*.95,c1=O.end[0]+V*.12;
+ // the heap falls into the store, the store is read, and then its shelves come up close
+ const h0=V*.26,h1=O.store[0]-V*.22,[a0,a1]=near(),b0=O.tell[0]-V*.98,b1=O.tell[0]+V*.05,c0=O.end[0]-V*.95,c1=O.end[0]+V*.12;
  const tr=(p,k=.38)=>io((p*(1+k)-r*k));
- if(y<b0){const p=cl((y-a0)/(a1-a0)),t=tr(p);if(p<=0)return hs;let A=hs,B=fs;if(!A&&!B)return;
-   if(!A){const src=m0&&s.n!==id?{...m0,al:0,p:1}:{...B,...away(s,B,1)};A={...src};if(s.n!==id&&m0){A.al=0}}if(!B)B={...A,...away(s,A,r>.5?1:-1),p:A.p};
-   if(!fs&&t>=1)return;const o=lerpS(A,B,t),k=Math.sin(Math.PI*t);o.y-=k*(40+90*r)*U;o.a+=k*(r-.5)*.5;o.sh*=1-.75*k;o.w*=1+.06*k;if(s.n!==id)o.al=sm(t*5);return o}
+ if(y<a0){const p=cl((y-h0)/(h1-h0)),t=tr(p,.42);if(p<=0)return hs;const q=hs&&spot(id);if(!hs||t>=1&&(!q||laid>.98))return;const o=lerpS(hs,{...hs,...(q||away(s,hs,1)),sh:0},t),k=Math.sin(Math.PI*t);o.y-=k*(30+70*r)*U;o.a+=k*(r-.5)*.4;o.sh*=1-.6*k;if(q)o.al=1-sm((t-.84)/.15)*sm((laid-.72)/.24)*shopIn;return o}
+ if(y<b0){if(!fs)return;const p=cl((y-a0)/(a1-a0)),t=tr(p,.30);if(t>=1)return fs;const q=!f.gone&&spot(id),A=q?{...fs,...q,p:0,l:.92,f:1,lp:1,sh:0,al:sm(t*9)}:{...fs,...away(s,fs,1),al:f.gone?0:1},o=lerpS(A,fs,t),k=Math.sin(Math.PI*t);o.y-=k*(10+34*r)*U;o.a+=k*(r-.5)*.22;return o}
  if(y<O.nums[0]-V*1.3){const p=cl((y-b0)/(b1-b0)),t=tr(p,.3);if(g){const B={...g};const st=cl((y-(O.tell[0]+V*2.35))/(V*1.05));B.p=sm(st);B.l=1-sm((st-.62)/.38);B.sh=.9*sm(st);B.lp=1;const o=lerpS(fs||B,B,t);o.y+=Math.min(0,vis($('#tell .in')));o.big=t>.12;o.sh*=1-sm(-vis($('#tell .in'))/(V*.35));return o}
    if(!fs||t>=1)return;const o=lerpS(fs,{...fs,...away(s,fs,1),p:fs.p,l:fs.l},io(p*1.5-r*.5));if(f.gone)o.al=1-t;return o}
  // the zeros, then everything back
  {let A;if(n){A={...n};const st=(y-O.nums[0]-V*.05)/(V*1.0)*7.6-(n.ord-1);A.p=sm(st/1.5);A.l=.9*(1-.6*A.p);A.y+=Math.max(0,vis($('#nums .in')))}const p=cl((y-c0)/(c1-c0)),t=tr(p,.45);if(p<=0)return A;let B=e&&{...e};if(!A&&!B)return;if(!A)A={...B,...away(s,B,r>.3?1:-1)};if(!B)B={...A,...away(s,A,-1)};const o=lerpS(A,B,t),k=Math.sin(Math.PI*t);o.sh*=1-.7*k;o.a+=k*(r-.5)*.6;o.y+=Math.min(0,vis($('#end .in')));return o}}
 const scanX=()=>mix(-.12*W,(tall?.80:.655)*W,sm(eye()/.42));
+/* ---------- the store and its ceiling camera ---------- */
+const white=S.tex((()=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,4,4);return c})());const DEN=new Room(S),SHOP='/for/shopperai/art/store',SW={wide:[-92,118],tall:[-92,48]};let shop,shopIn=0,laid=0,at1=[0,0,1];const near=()=>[O.see[0]-svh,O.see[0]-svh*.02],Vw=()=>tall?'tall':'wide',mid=()=>tall&&W>svh*.8;   // mid: a small window that is wider than a phone, so the wide picture with the camera on the right
+/* f0: where the picture sits, f1: so close that the two shelves on its back wall lie on the two shelves of the next section, lens: where the camera hangs, clear of the words */
+function hang(){const cv=Vw(),v=mid()?'wide':cv,m=STORE[v],cam=STORE[cv],[bw]=m.base,k=svh/(800*U),z=mid()?Math.max(U,W/1500):tall?Math.max(U,W/680):U*(k>1?Math.pow(k,.6):1),foot=v==='tall'?(svh/z<760?818:844):800,f0=[W/2-bw/2*z,svh-foot*z,z],[y1,y2]=m.boards,R=L.rows[Vw()],h=i=>R[i][0]*svh/(tall?844:820)+16*U,z1=(h(1)-h(0))/(y2-y1);
+ const first=L.shelf[Vw()][0][0][0],x0=Math.min(...m.foods[first].map(b=>b[0]));let cx=W/2+(m.lens[0]-bw/2)*U,cy=m.lens[1]*U;if(mid()){cx=W*.76;cy=Math.max(150*U,svh*.27)}else if(tall){const b=$('#store .in').getBoundingClientRect().top;cy=Math.max(...$$('.beat p').map(p=>p.getBoundingClientRect().bottom-b))+92*U}else cy+=Math.max(0,svh-800*U)*.3;
+ shop={v,cv,m,look:cam,sw:mid()?[-98,64]:SW[v],f0,f1:[L.start[0]*U-x0*z1,h(0)-y1*z1,z1],lens:[cx,cy],C:DEN.world(m,(cx-f0[0])/z,(cy-f0[1])/z,m.depth)};const c=[0,1,2].map(i=>m.crate[i]-shop.C[i]);shop.lemon=Math.atan2(c[0],c[1])*180/Math.PI}
+const zoom=(a,b,q)=>{const z=a[2]*Math.pow(b[2]/a[2],q),w=Math.abs(b[2]-a[2])<1e-6?q:(z-a[2])/(b[2]-a[2]);return[mix(a[0],b[0],w),mix(a[1],b[1],w),z]};
+function where(y){const[a0,a1]=near(),h0=svh*.26,h1=O.store[0]-svh*.22;if(y<h1){const c=[W*.5,svh*.6],k=1.42,f=shop.f0,b=[c[0]+(f[0]-c[0])*k,c[1]+(f[1]-c[1])*k,f[2]*k];return zoom(b,f,out((y-h0)/(h1-h0)))}return y>a0?zoom(shop.f0,shop.f1,io((y-a0)/(a1-a0)*.98)):shop.f0}
+const spot=id=>{let[n,q]=id.split('#');if(n==='zorange')n='orange';const m=shop.m,b=n==='lemon'?m.lemon:m.foods[n]?.[+q||0];if(!b)return;const f=at1,w=(b[2]-b[0])*f[2]*(n==='lemon'?.34:1);return{x:f[0]+(b[0]+b[2])/2*f[2],y:f[1]+b[3]*f[2]-(n==='lemon'?.22*(b[3]-b[1])*f[2]:0),w,a:0}};
+let beat=-1;
+function store(now){const V=svh,st=O.store[0],[a0,a1]=near(),y=sy,m=shop.m,t=DEN.T[shop.v];at1=where(y);const live=t&&!t.then;shopIn=live?(still?1:sm((now-t.at)/700)):0;
+ laid=sm((y-(st-V*1.22))/(V*.92));const p=laid*(1-sm((y-a0-V*.14)/(V*.66))),go=cl((y-st-V*.98)/(V*1.22)),[l0,l1]=shop.sw,lead=go<=0?l0:mix(l0,l1,go),reach=5*sm((y-st-V*.74)/(V*.26)),lit=1-sm((go-.86)/.14);
+ if(p>0&&live)DEN.draw(shop.v,m,{f:at1,C:shop.C,lead:y<st?-180:lead,reach:lit>0?reach:0,lit,p,al:shopIn});
+ const k=still?(y>st-V*.4&&y<a0+V*.3?1:0):out((y-(st-V*.60))/(V*.52))*(1-io((y-a0)/(V*.5))),c=S.T['cam-'+shop.cv],cm=shop.look;shop.cam=()=>{if(k<=0||!c||c.then)return;const[x0,y0,x1,y1]=cm.cam,[cx,cy]=shop.lens,u=y>a0?mix(1,at1[2]/shop.f0[2],1)*U:U,dy=(1-k)*(cy+70*U);S.draw({...base,box:[cx+(x0-cm.lens[0])*u,cy-dy+(y0-cm.lens[1])*u,(x1-x0)*u,(y1-y0)*u],tex:c,p:1,sh:0,sd:2})};
+ const b=y<st-V*.03||y>a0+V*.02?-1:y<st+V*.72?0:y<st+V*1.98?1:2;if(b!==beat){beat=b;$$('.beat').forEach((e,i)=>e.classList.toggle('on',i===b))}
+ /* the two shelf lines are carried across, from the back wall to the next section */
+ const pin=y>=O.see[0]-1;$('#see').classList.toggle('on',pin);shop.rails=()=>{const q=sm((y-a0-V*.05)/(V*.2));if(q>0&&!pin)for(const b of m.boards)S.draw({...base,box:[-9,at1[1]+b*at1[2]-1+q,W+18,2],tex:{a:white},text:1,p:1,lc:INK,al:q})};
+ const e=$('#mark'),on=lead>shop.lemon+4&&y>st&&y<a0+V*.04;e.classList.toggle('on',on);if(on){const q=m.lemon,f=at1;e.style.transform=`translate(calc(${f[0]+(q[0]+q[2])/2*f[2]}px - 50%),calc(${f[1]+(q[1]+q[3])/2*f[2]}px - 50%))`}}
 let last=0,big=null,moved=0;
 function frame(now){requestAnimationFrame(frame);if(!ready)return;const dt=Math.min(50,now-last)/1000;last=now;sy=still?scrollY:mix(sy,scrollY,1-Math.exp(-dt*11));if(Math.abs(sy-scrollY)<.2)sy=scrollY;tx=mix(tx,mx,1-Math.exp(-dt*5));ty=mix(ty,my,1-Math.exp(-dt*5));
  for(const s of cast.values())if(s.miss!==s.want){const v=dt/.95;s.miss=still?s.want:s.want>s.miss?Math.min(1,s.miss+v):Math.max(0,s.miss-v)}
- {let k=sy+'|'+tx.toFixed(3)+'|'+ty.toFixed(3)+'|'+W+'|'+H+'|'+(big&&!big.then)+'|'+vis($('#top .in'));for(const s of cast.values())k+=s.tex?s.miss:'-';if(k===sig&&t1&&now-t1>4200&&now-moved>1500)return;if(k!==sig){sig=k;moved=now}}
+ {let k=sy+'|'+tx.toFixed(3)+'|'+ty.toFixed(3)+'|'+W+'|'+H+'|'+(big&&!big.then)+'|'+vis($('#top .in'))+'|'+(shop&&DEN.T[shop.v]&&!DEN.T[shop.v].then&&S.T['cam-'+shop.cv]&&!S.T['cam-'+shop.cv].then);for(const s of cast.values())k+=s.tex?s.miss:'-';if(k===sig&&t1&&now-t1>4200&&now-moved>1500)return;if(k!==sig){sig=k;moved=now}}
  S.begin();const V=svh,any=[...cast.values()].some(s=>s.want&&T.hero.has(s.id)),wo=1-sm((sy-V*.30)/(V*.62)),A=still?1:sm(((now-t0)/1000-.05)/1.0),step=(k,on)=>{const w=words[k];w.p=still?on:on>w.p?Math.min(on,w.p+dt/.9):Math.max(on,w.p-dt/.55);return w.p};
+ store(now);
  if(sy<V*1.1){const up=Math.min(0,vis($('#top .in')));for(const[k,on]of[['some',any?1:0],['none',any?0:1],['miss',1]]){const p=Math.min(step(k,(now-t0)>60?on:0),1)*wo;if(p>0)S.draw({...words[k],box:[words[k].box[0]-tx*3,words[k].box[1]+up,words[k].box[2],words[k].box[3]],p,text:1,lc:INK,sh:0})}}
- const D=[];for(const s of cast.values()){const o=state(s,now);if(o&&s.tex){o.s=s;D.push(o)}}D.sort((a,b)=>a.z-b.z);for(const o of D){const b=place(o.s.n,o.x,o.y,o.w);o.s.at=b;S.draw({...o,...b,tex:o.big&&big&&!big.then?big:o.s.tex,sd:o.s.sd})}
- dom(now)}
+ shop.rails();const D=[];for(const s of cast.values()){const o=state(s,now);if(o&&s.tex){o.s=s;D.push(o)}}D.sort((a,b)=>a.z-b.z);for(const o of D){const b=place(o.s.n,o.x,o.y,o.w);o.s.at=b;S.draw({...o,...b,tex:o.big&&big&&!big.then?big:o.s.tex,sd:o.s.sd})}
+ shop.cam();dom(now)}
 /* ---------- the words that go with it ---------- */
 const says=[[0,'Nobody knows&nbsp;yet.'],[.55,'Now Noa&nbsp;does.'],[1.45,'Someone’s on&nbsp;it.'],[2.45,'The lemons are&nbsp;back.']];let step=-1;
 /* Safari colours the status bar and its toolbar from the page's own ground, so it follows the section on screen */
@@ -101,6 +119,7 @@ $('#win').onclick=async e=>{const t=e.target.closest('button');if(!t)return;if(t
 if(!still){const p=$('.lede');p.innerHTML=p.innerHTML.trim().split(/ +/).map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')}
 (async()=>{await document.fonts.load('700 100px H');await document.fonts.ready;$('#head').innerHTML='Something’s<br>missing.';S.size();offs();build();const lm=cast.get('lemon');if(lm)lm.want=lm.miss=1;
  const get=async s=>{try{s.tex=await S.load(s.n,dir());s.tl=performance.now()}catch(e){}};t0=performance.now();ready=true;requestAnimationFrame(frame);document.documentElement.classList.add('go');await Promise.all([...T.hero.keys()].map(id=>get(cast.get(id))));t1=performance.now();
+ const shopLoad=()=>Promise.all([DEN.load(shop.v,SHOP),S.load('cam-'+shop.cv,SHOP)]).catch(()=>{});window.__shop=shopLoad;await shopLoad();
  const rest=[...cast.values()].filter(s=>!s.tex);let i=0;await Promise.all([0,1,2,3].map(async()=>{while(i<rest.length)await get(rest[i++])}));ART.lemonbig&&S.load('lemonbig','/for/shopperai/art').then(t=>big=t).catch(()=>{});desk();shots();window.__ready=true})();
 /* Safari sends a resize each time its toolbar slides, but svh and lvh stay put, so the picture is only laid out again when the screen itself changes */
-const room=()=>[innerWidth,$('#v').clientHeight,cv.clientHeight]+'';let RM=room();addEventListener('resize',()=>{const r=room();if(r===RM)return;RM=r;measure();S.size();offs();if(ready){build();for(const s of cast.values())if(!s.tex)Promise.resolve(S.load(s.n,dir())).then(t=>{s.tex=t;s.tl=performance.now()}).catch(()=>{});desk();shots()}});
+const room=()=>[innerWidth,$('#v').clientHeight,cv.clientHeight]+'';let RM=room();addEventListener('resize',()=>{const r=room();if(r===RM)return;RM=r;measure();S.size();offs();if(ready){build();__shop?.();for(const s of cast.values())if(!s.tex)Promise.resolve(S.load(s.n,dir())).then(t=>{s.tex=t;s.tl=performance.now()}).catch(()=>{});desk();shots()}});

@@ -19,12 +19,12 @@ const L={
    ['banana',-160,112,176],['eggs',156,84,160],['artichoke',-76,72,128,-8],['pepper',32,64,116,6],['donut',84,150,60,-8],['mushroom',-30,170,66,6],['tomato',-150,-20,130],['watermelon',110,-14,190,-8],['grapes',-20,-54,180,4],['lemon',172,-52,110,10],
    ['radish',-140,-124,130,6],['croissant',-22,-122,120,-8],['orange',82,-94,78],['strawberry',164,-112,72]]},
  shelf:{wide:[
-  [['milk',4,1],['oats',3,.98],['coffee',3,.84,'low'],['boule',2,.72],['oil',4,1.04],['honey',3,.70],['tea',3,.88],['cheese',2,.70],['yoghurt',4,.74],['pasta',3,1],['eggs',2,.76],['jam',3,.72],['rice',3,.9],['tomatoes',3,.8]],
-  [['tomato',3,.68],['pineapple',2,1.12],['pepper',3,.78],['banana',2,.80],['broccoli',2,.86],['peach',3,.72],['lemon',3,.76,'empty'],['artichoke',3,.86],['grapes',2,.60],['apple',4,.68],['watermelon',2,.60],['mango',2,.62],['avocadohalf',3,.74],['aubergine',2,.56]]],
+  [['milk',4,1],['juice',4,.94],['tea',3,.80],['coffee',3,.84,'low'],['oil',4,1.04],['oats',3,.98],['honey',3,.70],['pasta',3,1],['jam',3,.72],['boule',2,.72],['cheese',2,.70],['yoghurt',4,.74],['eggs',2,.76],['rice',3,.9]],
+  [['orange',3,.68],['pepper',3,.78],['pineapple',2,1.12],['peach',3,.72],['banana',2,.80],['broccoli',2,.86],['lemon',3,.76,'empty'],['artichoke',3,.86],['grapes',2,.60],['apple',4,.68],['watermelon',2,.60],['mango',2,.62],['avocadohalf',3,.74],['aubergine',2,.56]]],
   tall:[
-  [['milk',2,1],['coffee',2,.84,'low'],['boule',1,.72],['oil',3,1.02],['tea',2,.88],['eggs',1,.76],['oats',2,.98]],
+  [['coffee',2,.84,'low'],['oil',3,1.02],['oats',2,.98],['honey',2,.70],['milk',2,1],['tea',2,.88],['eggs',1,.76]],
   [['pepper',2,.74],['pineapple',1,1.1],['tomato',2,.64],['lemon',2,.64,'empty'],['artichoke',2,.80],['banana',1,.74],['peach',2,.68]]]},
  rows:{wide:[[446,232],[766,232]],tall:[[478,190],[776,190]]},start:[-60,-34],pack:{milk:.86,oats:.84,tea:.86,coffee:.86,banana:.72,grapes:.80,pineapple:.78,oil:.92,pasta:.86,lemon:.97,yoghurt:.94},
- big:{wide:[-310,-150,900,-8],tall:[0,0,470,-6],low:[-300,-250,800,-8]}, crest:64,   // crest: how much of the lemon rises above the phone on a small screen
+ big:{wide:[-310,-150,900,-8],tall:[0,0,470,-6],low:[-300,-250,800,-8]}, crest:64,   // the shelf keeps the order of the back wall in store.js, so walking up to it is one move. crest: how much of the lemon rises above the phone on a small screen
  zeros:['zorange','zlemon','zwatermelon','zkiwi','ztomato','zlime','zpomegranate'],
  on:[['boule',280],['milk',130],['pepper',180],['carrots',290],['artichoke',200],['eggs',230],['honey',130],['oats',160]]};
