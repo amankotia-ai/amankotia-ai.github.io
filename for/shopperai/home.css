@@ -18,8 +18,8 @@ h1,h2,h3{font-weight:700}h1{font-size:var(--t1);letter-spacing:-.036em;line-heig
 .wall{position:absolute;inset:0;overflow:clip;z-index:1;pointer-events:none}.wall>div{height:calc(100% + var(--in))}#stage{position:sticky;top:0;width:100%;height:var(--in)}@supports not (overflow:clip){.wall>div{height:100%}}
 #v{position:absolute;top:0;width:0;height:100svh;visibility:hidden}
 nav{position:absolute;z-index:5;left:0;right:0;top:0;padding:calc(24*var(--u) + env(safe-area-inset-top)) var(--m) 0;display:flex;justify-content:space-between;align-items:center}nav img{height:max(32px,calc(38*var(--u)));width:auto}
-.pin .in{position:sticky;top:0;height:var(--in);overflow:hidden;z-index:2}.hero,.store,.see,#end{background:var(--paper)}
-.hero{height:calc(205svh + var(--x))}.store{height:calc(395svh + var(--x))}.see{height:calc(390svh + var(--x))}.tell{height:calc(470svh + var(--x))}.nums{height:calc(250svh + var(--x))}#end{height:calc(170svh + var(--x))}
+.pin .in{position:sticky;top:0;height:var(--in);overflow:hidden;z-index:2}.hero,.store,.see,.aisle,#end{background:var(--paper)}
+.hero{height:calc(205svh + var(--x))}.store{height:calc(395svh + var(--x))}.see{height:calc(390svh + var(--x))}.aisle{height:calc(330svh + var(--x))}.tell{height:calc(470svh + var(--x))}.nums{height:calc(250svh + var(--x))}#end{height:calc(170svh + var(--x))}
 
 /* 1: the still life */
 #head{position:absolute;left:0;right:0;top:calc(96*var(--u));text-align:center;user-select:none}.js #head{color:transparent}
@@ -40,9 +40,15 @@ nav{position:absolute;z-index:5;left:0;right:0;top:0;padding:calc(24*var(--u) + 
 .top{position:absolute;left:var(--m);right:var(--m);top:calc(62*var(--u));display:flex;justify-content:space-between;align-items:flex-end;gap:4vw}.top p{width:22em;flex:none;padding-bottom:.5em}
 .shelves{position:absolute;inset:0}.shelves hr{position:absolute;left:0;right:0;border:0;height:2px;background:var(--ink);margin:0}
 .lab{position:absolute;left:0;will-change:transform;white-space:nowrap;font-size:var(--t6);line-height:1;padding-top:.7em;opacity:0;transition:opacity .35s;text-align:center}.lab.on{opacity:1}.lab b{font-weight:500}.lab span{margin-left:.55em;color:var(--soft)}.lab.zero{color:var(--red)}.lab.zero b,.lab.zero span{font-weight:700;color:var(--red)}
+.js .see:not(.on) .lab{opacity:0;transition-duration:.15s}
 .scan{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ink);opacity:0;will-change:transform}
 
 /* 4: the message */
+/* 3b: the market floor. Whoever is reading looks for what is wrong, then the camera does. Everything here sits in the units of the picture: --fx and --fy are its corner, --z its scale */
+.aisle .beat{inset:0}.aisle .beat h2{left:calc(var(--fx) + var(--hx)*var(--z));top:calc(var(--fy) + var(--hy)*var(--z));font-size:calc(var(--hs)*var(--z));line-height:.84;letter-spacing:-.052em;padding:0 .08em .2em 0}.aisle.laid h2{color:transparent}
+.aisle .beat p{left:calc(var(--fx) + var(--px)*var(--z));top:calc(var(--fy) + var(--py)*var(--z));right:auto;transform:none;width:11.6em;max-width:none;font-weight:700;text-wrap:balance}
+.find{position:absolute;left:0;top:0;border-radius:24px;visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}.aisle.on .find{visibility:visible}.find span,.fine{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);white-space:nowrap;padding:.36em .62em .38em;border-radius:99px;background:var(--paper);color:var(--red);font-weight:700;font-size:calc(var(--t5)*1.08);line-height:1;opacity:0;pointer-events:none}.find span{transition:opacity .25s}.find.on span{opacity:1}
+.fine{left:0;color:var(--ink)}
 .tell{background:var(--sky)}.tell .top{display:block;top:calc(64*var(--u))}.tell h2{max-width:5.1em;font-size:calc(124*var(--u));line-height:.88;letter-spacing:-.036em}.tell .top p{position:absolute;right:0;top:auto;bottom:calc(-1*(100svh - 372*var(--u)));width:13.6em;padding:0}
 .tell .iphone{position:absolute;right:calc(var(--m) + max(296*var(--u),226px));top:50svh;transform:translateY(-50%);--pt:min(100svh/1010,calc(.86*var(--u)))}
 .shot{height:calc(168*var(--pt));border-radius:calc(14*var(--pt));background:#fbf8e9;overflow:hidden}.shot canvas{width:100%;height:100%}
@@ -94,6 +100,7 @@ nav img{height:max(29px,calc(32*var(--u)))}nav .btn{min-height:36px;padding:0 16
 #head{top:calc(92*var(--u) + env(safe-area-inset-top) + var(--drop,0px))}.lede{left:50%;transform:translateX(-50%);text-align:center;top:calc(222*var(--u) + env(safe-area-inset-top) + var(--drop,0px));width:19.5em}
 .top{display:block;top:calc(56*var(--u))}.top p{width:auto;max-width:21.5em;margin-top:.9em}.see .in .top{top:calc(48*var(--u) + env(safe-area-inset-top))}
 .beat h2{left:20px;top:calc(46*var(--u) + env(safe-area-inset-top));font-size:calc(55*var(--u))}.beat .s{display:inline}.beat p{left:20px;top:calc(160*var(--u) + env(safe-area-inset-top));transform:none;right:auto;max-width:none;width:17.4em;font-size:calc(15*var(--u))}
+.aisle .beat p{width:10.2em;font-size:clamp(14px,calc(15*var(--u)),21px)}.find span,.fine{font-size:max(14px,calc(14*var(--u)))}
 .tell .top{top:calc(48*var(--u) + env(safe-area-inset-top))}.tell .top p{position:static;width:auto;max-width:21em}.tell h2{font-size:calc(58*var(--u));min-height:1.76em}.tell .iphone{right:auto;left:50%;top:var(--top,calc(300*var(--u)));transform:translateX(-50%);--pt:min(calc(100svh/900),calc(100vw/500))}
 .desk{padding:88px 10px 96px}.desk h2{font-size:calc(62*var(--u))}.onit{height:calc(180*var(--u));margin-top:-6px}.win{border-radius:26px;grid-template-columns:1fr;font-size:15px}.side{padding:20px 18px 6px;overflow:hidden}.side>img{display:none}.blist{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.br{flex:none;width:auto;gap:7px;border:0;min-height:44px}
 .tot{order:1;padding:14px 18px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:end}.tot>span{position:absolute;opacity:0}.tot>b{font-size:148px;margin:12px 0 0 -6px}.tot dl{padding:0;margin:0}.tot dl div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0}.tot dl div:first-child{border:0}.tot dd{font-size:17px}
@@ -103,6 +110,6 @@ nav img{height:max(29px,calc(32*var(--u)))}nav .btn{min-height:36px;padding:0 16
 /* a phone on its side */
 @media(orientation:landscape) and (max-height:520px) and (max-width:960px){:root{--t1:calc(168*var(--u))}nav img{height:28px}nav .btn{min-height:36px;padding:0 16px;font-size:14px}
 #head{top:calc(30*var(--u))}.lede{top:calc(30*var(--u) + 1.06*var(--t1));font-size:14px;width:15em}.tag{line-height:1.1;font-size:11.5px}.tag b{font-size:14px}#end h2{font-size:calc(128*var(--u))}#end .btn{margin-top:14px;min-height:40px}#end p{margin-top:12px;width:26em;font-size:11.5px}#end .in{padding-bottom:calc(54*var(--u) + var(--x))}
-.beat h2{font-size:calc(104*var(--u));top:calc(50*var(--u))}.beat p{left:calc(50% + 474*var(--u));top:calc(276*var(--u));right:var(--m);width:auto;max-width:12.6em;font-size:clamp(12.5px,calc(28*var(--u)),14px)}.tell .top{top:calc(56*var(--u))}.tell .top p{position:static;width:17em;margin-top:1em}.tell .iphone{right:calc(var(--m) + 12px);top:var(--top,22px);transform:none;--pt:calc(100vw/1150)}
+.beat h2{font-size:calc(104*var(--u));top:calc(50*var(--u))}.beat p{left:calc(50% + 474*var(--u));top:calc(276*var(--u));right:var(--m);width:auto;max-width:12.6em;font-size:clamp(12.5px,calc(28*var(--u)),14px)}.find span,.fine{font-size:12.5px}.aisle .beat p{width:10.4em;font-size:12.5px;line-height:1.18;top:calc(var(--fy) + 418*var(--z))}.tell .top{top:calc(56*var(--u))}.tell .top p{position:static;width:17em;margin-top:1em}.tell .iphone{right:calc(var(--m) + 12px);top:var(--top,22px);transform:none;--pt:calc(100vw/1150)}
 .desk{padding-top:56px;padding-bottom:64px}.win{max-width:none;grid-template-columns:138px 1fr 128px;font-size:13.5px;border-radius:20px}.side,.tot{padding:16px 14px}.side>img{height:18px;margin-bottom:12px}.br{min-height:36px;gap:8px}.mid{padding:16px 12px 12px}.mid header{margin-bottom:12px}.cards{gap:8px}.card{padding:10px;border-radius:14px;grid-template-columns:1fr}.card canvas{height:92px;margin-bottom:8px}.card button{min-height:38px;margin-top:8px}.tot>b{font-size:110px;margin-top:14px}.none{padding:70px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
