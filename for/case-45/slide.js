@@ -145,14 +145,17 @@ void main(){
   o = vec4(c, 1.);
 }`;
 
-let gl, glc, U = {}, data = null, bad = false, scale = 1; const views = new Set(), waits = [];
+let gl, glc, prog, more = {}, U = {}, data = null, bad = false, scale = 1; const views = new Set(), waits = [];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function start() {
   glc = document.createElement('canvas'); gl = glc.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
   if (!gl) { bad = true; document.documentElement.classList.add('nogl'); return; }
   const w = new Worker(new URL('slide-worker.js', here)); // first: it grows the slide while the shader compiles
-  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
-  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+  const sh = (t, s, quiet) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!quiet && !gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
+  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); prog = p;
+  /* the microscope views (micro.js) share the helpers and the cells; the browser compiles them side by side while the slide grows */
+  if (window.Micro) for (const n in Micro) { const q = gl.createProgram(); gl.attachShader(q, sh(gl.VERTEX_SHADER, VS, 1)); gl.attachShader(q, sh(gl.FRAGMENT_SHADER, FS.slice(0, FS.indexOf(n === 'scan' || n === 'lens' ? 'mat2 rot(' : 'float ln(')) + Micro[n], 1)); gl.linkProgram(q); more[n] = { q, U: null }; }
+  gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
   for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); U[a.name] = gl.getUniformLocation(p, a.name); }
   w.onmessage = e => { data = e.data; load(); w.terminate(); waits.splice(0).forEach(f => f(data)); views.forEach(v => v.wake()); };
 }
@@ -164,11 +167,15 @@ function load() {
   tex(3, () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NX, NY, 0, gl.RED, gl.FLOAT, data.smooth); filt(gl.LINEAR, gl.LINEAR); });
   ['uCells', 'uFar', 'uDuct', 'uSd'].forEach((n, i) => gl.uniform1i(U[n], i));
 }
+/* a microscope view, picked by name; the first use reads its link status, so any mistake in it is said out loud */
+function pick(n) { const m = more[n]; if (!m) return null; if (!m.U) { if (!gl.getProgramParameter(m.q, gl.LINK_STATUS)) { gl.getAttachedShaders(m.q).forEach(s => console.error(n, gl.getShaderInfoLog(s))); more[n] = null; return null; } gl.useProgram(m.q); m.U = {}; for (let i = 0, k = gl.getProgramParameter(m.q, gl.ACTIVE_UNIFORMS); i < k; i++) { const a = gl.getActiveUniform(m.q, i); m.U[a.name] = gl.getUniformLocation(m.q, a.name); } ['uCells', 'uFar', 'uDuct', 'uSd'].forEach((s, i) => gl.uniform1i(m.U[s] ?? null, i)); } return m; }
 /* paint one camera into a 2D context. cam: x, y in cells, z in css pixels per cell */
 function render(x, X, Y, w, h, D, c) {
   D *= c.fine || 1;
   const W = Math.ceil(w * D), H = Math.ceil(h * D); if (W < 1 || H < 1) return; if (glc.width < W || glc.height < H) { glc.width = Math.max(glc.width, W); glc.height = Math.max(glc.height, H); }
-  gl.viewport(0, glc.height - H, W, H); gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uOrg, 0, H - glc.height); gl.uniform2f(U.uCam, c.x, c.y); gl.uniform1f(U.uZ, c.z * D); gl.uniform1f(U.uD, D);
+  gl.viewport(0, glc.height - H, W, H); const m = c.as && pick(c.as);
+  if (m) { gl.useProgram(m.q); gl.uniform2f(m.U.uRes, W, H); gl.uniform2f(m.U.uOrg, 0, H - glc.height); gl.uniform2f(m.U.uCam, c.x, c.y); gl.uniform1f(m.U.uZ, c.z * D); gl.uniform1f(m.U.uD ?? null, D); gl.uniform1f(m.U.uMeasure ?? null, c.measure || 0); gl.uniform1f(m.U.uGrow ?? null, c.grow || 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(prog); return x.drawImage(glc, 0, 0, W, H, X, Y, w, h); }
+  gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uOrg, 0, H - glc.height); gl.uniform2f(U.uCam, c.x, c.y); gl.uniform1f(U.uZ, c.z * D); gl.uniform1f(U.uD, D);
   gl.uniform1f(U.uStain, c.stain || 0); gl.uniform1f(U.uFront, c.front ?? -9999); gl.uniform1f(U.uMeasure, c.measure || 0); gl.uniform1f(U.uToday, c.today ?? 1e6); gl.uniform1f(U.uGrow, c.grow || 0);
   gl.uniform3fv(U.uInk, c.flip ? WHITE : NAVY); gl.uniform3fv(U.uPaper, c.flip ? NAVY : WHITE); gl.uniform4f(U.uBack, 0, 55 / 255, 138 / 255, c.back ? 1 : 0); gl.uniform1f(U.uArt, c.art || 0); gl.uniform1f(U.uReal, c.real || 0); gl.uniform3f(U.uSel, c.sel ? c.sel[0] : 0, c.sel ? c.sel[1] : 0, c.sel ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3); x.drawImage(glc, 0, 0, W, H, X, Y, w, h);
